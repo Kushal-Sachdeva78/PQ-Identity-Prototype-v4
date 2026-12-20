@@ -313,7 +313,7 @@ Run from the repository root in Git Bash, on AC power, with other work stopped.
   with 1 warm-up block and 5 s settle; wallet sizes 1,000/10 and 4,000/40; output under
   `results/v4/cmp/_smoke/` (gitignored). A smoke run is untimed CPU-heavy work: it holds
   `results/v4/BUSY` (or borrows the window's hold) and the lock `_smoke/SMOKE_LOCK`.
-  `--smoke-no-marker` (for agent tasks that may not write markers) holds only the smoke lock and
+  `--smoke-no-marker` (for tasks that may not write markers) holds only the smoke lock and
   still refuses while a marker exists; `env.json` records which was used. A smoke campaign always
   starts fresh: `cold.ts` and `warm.ts` refuse with `--smoke` when the campaign folder exists.
   `python scripts/cmp/analyze_cmp.py --smoke`.

@@ -161,7 +161,7 @@ Notes:
 - Observed on this host: each java.exe listens only on 127.0.0.1 (one RPC and one P2P TCP port),
   no UDP sockets, about 440 MB working set per node, 2 s block interval, 3 peers per node.
 - Firewall: all sockets are loopback-only, so no inbound rule should be needed. Whether Windows
-  showed a firewall dialog on the desktop cannot be observed from an agent session; check once
+  showed a firewall dialog on the desktop cannot be checked from the command line; check once
   when running `up` in the quiet window and answer "Cancel" / do not allow public networks if asked.
 - `down` stops the nodes (MSYS `kill`, then `taskkill /F /T` on the Windows pid if needed) and
   warns if an RPC port still answers. `clean` = `down` + delete `.scratch-v4/besu/`.
@@ -195,7 +195,7 @@ Notes:
 
 ## Exact commands for the quiet window (full sizes)
 
-Preconditions: no `results/v4/bench/RUNNING`; the mutation campaign and other agents' jobs have
+Preconditions: no `results/v4/bench/RUNNING`; the mutation campaign and any other jobs have
 finished (`tasklist | grep -i "node\|anvil\|java"` shows nothing else); AC power; no other
 applications. Run the Besu network only for the `besu` step (4 JVMs produce a block every 2 s and
 would disturb the other steps).
@@ -226,7 +226,7 @@ so 200 proofs take 17 to 30 min); besu about 5 min plus about 1 min for `up`.
 
 Files in `results/v4/scale/_dry/` (`trees.json` n = 1000 incremental, `trees_bulk.json` n = 1000
 bulk with K = 200, `anchor.json`, `verifier.json` P = 5, `besu.json` R = 5, W = 3). They ran while
-a mutation campaign and other agents used the CPU, and while v4 sources were being edited; the
+a mutation campaign and other jobs used the CPU, and while v4 sources were being edited; the
 `sourceSha256` field says which code each file ran against. Never cite them.
 
 ## Open items

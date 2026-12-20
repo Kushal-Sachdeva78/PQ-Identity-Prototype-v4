@@ -36,7 +36,7 @@ separately. Wallet-verifier network transport is not simulated.
 - Fisher-Yates order from mulberry32 seed 20261031, with canonical condition order
   fixed in code; the complete schedule is saved before setup and before timing.
 - A 600 s settle after setup and before warmups. No app builds/tests/analyses or
-  competing agent jobs during the settle and series. Power readings before and
+  other competing jobs during the settle and series. Power readings before and
   after every block must report AC. The WSL quiet check is recorded for every
   block; it cannot observe Windows load. This limitation remains explicit.
 - Each prover has its own long-lived wallet/verifier instances, with chain IDs
@@ -96,8 +96,8 @@ sum of separately measured medians is presented as a full trace.
 
 ## Run records
 
-`run_wsl.sh smoke` validates the implementation; `run_wsl.sh run` requires the
-coordinating agent's exclusive quiet interval. Outputs are appended only into a
+`run_wsl.sh smoke` validates the implementation; `run_wsl.sh run` requires an
+exclusive quiet interval. Outputs are appended only into a
 new `3.7/experiments/native/runs/<UTC>-<mode>/` folder. `analyze.py` is run only after
 the series and timing marker are released. A local `RUNNING` marker coordinates
 this follow-up; the parent also enforces repository-wide benchmark exclusivity.
