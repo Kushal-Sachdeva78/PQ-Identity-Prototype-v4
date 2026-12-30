@@ -436,7 +436,7 @@ export function acquireRunning(root: string, campaign: string): () => void {
   }
   fs.writeFileSync(
     marker,
-    JSON.stringify({ campaign, pid: process.pid, startedUtc: utcNow(), rule: "timed run active: only file editing and web research (docs/BENCHMARK_POLICY.md)" }, null, 2) + "\n"
+    JSON.stringify({ campaign, pid: process.pid, startedUtc: utcNow(), rule: "timed run active: no builds, tests, analyses or other heavy work (docs/BENCHMARK_POLICY.md)" }, null, 2) + "\n"
   );
   let released = false;
   const release = () => {

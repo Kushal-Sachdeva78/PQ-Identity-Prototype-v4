@@ -1,4 +1,4 @@
-# H1: STARK zkVM prototype with ML-DSA-44 inside the proof (facts and pointers)
+# H1: STARK zkVM prototype with ML-DSA-44 inside the proof
 
 - What it proves (guest `stretch/h1/guest_main.rs`, run inside the RISC Zero zkVM): an ML-DSA-44
   signature by an issuer key over a credential message, the holder's knowledge of the secret
@@ -31,13 +31,13 @@
   Windows) and <!--ledger:vFourBenchWslColdRsProveMedianMs-->159 ms (rapidsnark, WSL2); the two statements differ (v4 also
   proves issuance-tree membership and non-revocation; H1 verifies the ML-DSA signature itself).
 
-## Assumptions compared (facts with sources; the comparison text is the author's)
+## Assumptions compared (with sources)
 
 | Item | v4 (relation R4, Groth16 on BN254) | H1 (RISC Zero zkVM, succinct STARK receipt) |
 |---|---|---|
-| Soundness rests on | pairing-based knowledge soundness (Groth16; AGM attribution in packs/F6_reference_audit.md) [A] | STARK/FRI soundness; RISC Zero states 96 bits (RISC-V prover) and 99 bits (recursion) conjectured, under its "toy problem conjecture" (source 1) [A] |
+| Soundness rests on | pairing-based knowledge soundness (Groth16) [A] | STARK/FRI soundness; RISC Zero states 96 bits (RISC-V prover) and 99 bits (recursion) conjectured, under its "toy problem conjecture" (source 1) [A] |
 | Quantum | discrete log in BN254 falls to Shor, so soundness does not hold against a quantum prover [A] | STARK provers "not known to be vulnerable" to quantum attacks (source 1) [A]; the optional STARK-to-SNARK wrap (Groth16 over BN254) is not quantum-safe (source 1) and is not used here |
-| Setup | circuit-specific trusted setup (dev key now; ceremony later, TASKS I) | none for STARK receipts; the Groth16 wrap would need RISC Zero's ceremony (source 1) |
+| Setup | circuit-specific trusted setup (dev key now; ceremony later) | none for STARK receipts; the Groth16 wrap would need RISC Zero's ceremony (source 1) |
 | Zero knowledge | perfect ZK (Groth16) [A] | "targets perfect zero-knowledge", no written proof (source 1) [A] |
 | Issuer signature | ML-DSA-44 over epoch statements, checked outside the proof; leaves bound by a Poseidon tree inside the proof | ML-DSA-44 over the credential, checked inside the proof |
 | Hashes inside the proof | Poseidon (collision resistance) | SHA-256 (holder commitment, issuer key hash) and the zkVM's own hashes |

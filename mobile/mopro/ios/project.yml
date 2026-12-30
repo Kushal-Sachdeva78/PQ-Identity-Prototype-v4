@@ -6,7 +6,7 @@
 # and copied into the app bundle by Xcode at build time; the repo holds no second copy.
 # MoproiOSBindings/ (mopro.swift + MoproBindings.xcframework) is produced by
 # mobile/mopro/scripts/build_bindings.sh and is gitignored.
-# UNTESTED: written on a Windows host without Xcode or XcodeGen.
+# Not tested yet: never run with Xcode or XcodeGen.
 
 name: PQIDPhone
 options:

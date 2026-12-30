@@ -1,9 +1,9 @@
 /**
  * Batch issuance for the SD-JWT baseline: n independent SD-JWTs with the same claims,
  * fresh salts and a distinct holder key per credential, so that single-use presentations
- * share no per-credential value (RFC 9901 Sec. 10.1 mitigation; research/F5d 1.4).
+ * share no per-credential value (RFC 9901 Sec. 10.1 mitigation).
  * The EU age-verification blueprint recommends 30 attestations per batch
- * (research/F5d 4.3, Architecture Sec. 3.4.1, fetch-summary level).
+ * (Architecture Sec. 3.4.1; read in a summary, not checked against the full text).
  *
  * Key proof: OpenID4VCI-style issuance asks the wallet to prove possession of each key.
  * This file models that step with a small JWT per key ({aud, nonce, iat} signed by the

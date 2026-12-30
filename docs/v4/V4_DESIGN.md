@@ -242,4 +242,4 @@ message starts with that prefix.
 - ML-DSA-44: governance (verifiers and wallets pin its public key), each issuer, each
   verifier (identity), each holder (unused by the relation). ML-KEM-768: each verifier.
 - Dev ceremony: circuit key made the v3 way (one contribution with fresh OS entropy never
-  written to disk, then the public beacon), labelled `dev` everywhere (prompt section 5).
+  written to disk, then the public beacon), labelled `dev` everywhere.

@@ -10,7 +10,7 @@ import { REV_DEPTH, REV_KEY_BITS } from "@pqid/v4/constants";
 import { getPoseidon, poseidonBig, imtLeafHash } from "@pqid/v4/encoding";
 
 /**
- * B2 (TASKS B2, review finding T8; docs/v4/B2_REVOCATION_CAPACITY.md).
+ * B2 (review finding T8; docs/v4/B2_REVOCATION_CAPACITY.md).
  *
  * 1. Compiles every revocation gadget in circuits/v4/research/ with circom 2.2.3 at --O2
  *    and --O1 and reads the constraint counts with snarkjs r1cs info [M]. The .r1cs files
@@ -561,7 +561,7 @@ async function main(): Promise<void> {
   const chosenDepth = chosen["depth"] as number;
 
   // 5. v3 cross-check (depth-32 SMT)
-  const review = { fiftyPercentPoint: 77_000, failedInsertionsPerMillion: 116, source: "2.0/Review.txt finding T8 (specialist quote)" };
+  const review = { fiftyPercentPoint: 77_000, failedInsertionsPerMillion: 116, source: "review finding T8" };
   const v3 = (bits: number, seed: [number, number, number, number]): Record<string, unknown> => ({
     pathBits: bits,
     fiftyPercentPointExact: fiftyPercentPoint(bits),
@@ -574,7 +574,7 @@ async function main(): Promise<void> {
 
   const result = {
     schema: "pqid.v4.revocation_capacity/1",
-    item: "B2 (TASKS.md), review finding T8",
+    item: "B2, review finding T8",
     generatedBy: "harness/v4/revocation_capacity.ts",
     labels: {
       "[M]": "measured: circom/snarkjs constraint counts and witness-generator/R1CS checks on this host",
@@ -608,7 +608,7 @@ async function main(): Promise<void> {
         placement: "circomlibjs stores a key at the first level where its path prefix (key bits, least significant first) is unique; two keys sharing their low j bits sit at depth j + 1",
         circuitLimit:
           "circomlib SMTLevIns(nLevels) requires siblings[nLevels-1] = 0, so SMTVerifier(d) handles leaves at depth <= d - 1: effective path bits b = d - 1 (measured, see smtDepthBoundary)",
-        nominalModel: "b = d path bits (the model in the review and in the B2 task text)",
+        nominalModel: "b = d path bits (the model in the review)",
         perInsertion: "P(new key shares all b path bits with one of n existing keys) <= n / 2^b",
         cumulative: "P(some pair among n keys shares all b path bits) <= n(n-1) / 2^(b+1); Poisson approximation 1 - exp(-n(n-1)/2^(b+1))",
         expectedFailures: "expected failed insertions among n inserts = n - 2^b (1 - (1 - 2^-b)^n) (occupancy)",

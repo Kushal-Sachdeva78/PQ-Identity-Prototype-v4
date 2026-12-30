@@ -26,7 +26,7 @@ export interface PowerReading {
 }
 
 /**
- * Windows rule (brief): AC iff every Win32_Battery.BatteryStatus == 2. No battery object
+ * Windows rule: AC iff every Win32_Battery.BatteryStatus == 2. No battery object
  * (desktop) counts as AC with code "no-battery". Any other code, or a failed query, is
  * NOT AC (the run is discarded and repeated).
  */

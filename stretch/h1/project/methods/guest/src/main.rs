@@ -1,4 +1,4 @@
-// H1 guest (TASKS H1): inside the RISC Zero zkVM, check an issuer's ML-DSA-44 signature over a
+// H1 guest: inside the RISC Zero zkVM, check an issuer's ML-DSA-44 signature over a
 // credential, the holder's knowledge of the secret behind the credential's holder commitment,
 // expiry and an age-at-least predicate. The journal (public output) holds only the SHA-256 of
 // the issuer public key, the date, the threshold, the credential type and the verifier's

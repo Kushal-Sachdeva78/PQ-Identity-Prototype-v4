@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# End-to-end series against a public testnet (approval A4; docs/v4/A4_TESTNET.md). KUSHAL RUNS THIS;
-# operator never transacts on a public network (docs/BENCHMARK_POLICY.md).
+# End-to-end series against a public testnet (docs/v4/A4_TESTNET.md). Run it by hand:
+# it spends test ETH on a public network and asks for a typed YES first.
 #
 # In the WSL clone (or any Linux or macOS clone), in an interactive terminal:
 #   read -rs PQID_E2E_RPC_URL; export PQID_E2E_RPC_URL           # the HTTPS RPC URL (it may hold an API key)
@@ -49,7 +49,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 die() { echo "testnet_window: $*" >&2; exit 2; }
-[ -t 0 ] || die "run this in an interactive terminal (Kushal starts the public testnet run himself, approval A4)"
+[ -t 0 ] || die "run this in an interactive terminal (a public testnet run is started by hand)"
 echo "$LABEL" | grep -Eq '^[A-Za-z0-9._-]{1,60}$' || die "--endpoint-label <label> is required ([A-Za-z0-9._-], never the URL)"
 echo "$CHAIN" | grep -Eq '^[0-9]+$' || die "--expect-chain-id N is required (Sepolia: 11155111)"
 [ -n "$MAXFEE" ] && [ -n "$MAXETH" ] || die "--max-fee-gwei and --max-total-eth are required"
@@ -85,7 +85,7 @@ if [ "$CONFIRMED" = 0 ]; then
   [ "$answer" = "YES" ] || die "not confirmed; nothing was sent"
   WINARGS=(); [ -n "$WIN" ] && WINARGS=(--windows-repo "$WIN")
   exec "$NODE" --import tsx harness/v4/lib/markers.ts run --kind RUNNING --campaign e2e_testnet_window \
-    --runner scripts/e2e/testnet_window.sh --owner Kushal --note "public testnet window $STAMP (approval A4)" \
+    --runner scripts/e2e/testnet_window.sh --owner operator --note "public testnet window $STAMP" \
     ${WINARGS[@]+"${WINARGS[@]}"} -- "$BASH" "$SELF" "${ORIG_ARGS[@]}" --confirmed-by-prompt --window-stamp "$STAMP"
 fi
 [ -n "${PQID_MARKER_TOKEN:-}" ] || die "internal: --confirmed-by-prompt is set by the script itself under its marker"

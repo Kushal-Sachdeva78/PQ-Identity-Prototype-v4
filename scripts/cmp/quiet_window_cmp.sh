@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Quiet window of the comparable benchmark series (docs/v4/CMP.md, "Order of work and commands").
 # Windows host, Git Bash, from the repository root, on AC power, with nothing else running (no
-# agents, tests, builds or WSL work). Run it after the key ceremony, after
+# tests, builds or WSL work). Run it after the key ceremony, after
 # `harness/v4/cmp/inputs.ts` has pinned the inputs with the same v4 key, and after the code, the
 # addendum, the pins and the input lock are committed (the runners refuse otherwise).
 #
@@ -26,7 +26,7 @@
 # output aside (harness/v4/cmp/smoke_reset.ts), then runs inputs (--smoke, same v4 key environment
 # as the window), inputs_check, warm_cmp, wallet_cmp and cold_cmp with --smoke inside ONE hold of
 # results/v4/BUSY, then analyze and check; output and logs under results/v4/cmp/_smoke/.
-# PQID_CMP_SMOKE_NO_MARKER=1 adds --smoke-no-marker (only the smoke lock, no BUSY; for agent tasks
+# PQID_CMP_SMOKE_NO_MARKER=1 adds --smoke-no-marker (only the smoke lock, no BUSY; for runs
 # that may not write markers).
 #
 # Usage: bash scripts/cmp/quiet_window_cmp.sh [--from STEP]

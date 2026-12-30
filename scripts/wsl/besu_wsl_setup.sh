@@ -2,8 +2,8 @@
 # WSL2 toolchain for the D-034 series (chain reads, end-to-end): user space only, no sudo, one
 # script shared by every WSL series (DECISIONS D-034, docs/v4/CHAINREAD.md section 3).
 #
-#   1. Linux Temurin JDK 25.0.4.1+1 x64 from the official Adoptium release (download approved by
-#      Kushal in D-034). The tarball must match BOTH the sha256 that Adoptium publishes next to the
+#   1. Linux Temurin JDK 25.0.4.1+1 x64 from the official Adoptium release
+#      (D-034). The tarball must match BOTH the sha256 that Adoptium publishes next to the
 #      asset (<asset>.sha256.txt) and the value pinned below (read from api.adoptium.net on
 #      2026-10-01). Extracted to ~/pqid-tools/jdk25/jdk-25.0.4.1+1.
 #   2. Besu 26.9.0: copied from the Windows download <Windows home>/pqid-tools/dl/besu.zip through

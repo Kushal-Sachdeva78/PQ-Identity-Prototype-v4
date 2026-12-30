@@ -56,7 +56,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$CAMPAIGN" ] || die "--campaign <name> is required"
 echo "$CAMPAIGN" | grep -Eq '^[a-z][a-z0-9_]{0,39}$' || die "campaign must match ^[a-z][a-z0-9_]{0,39}$"
-[ "$SMOKE" = 1 ] || [ "$CONFIRM" = 1 ] || die "a timed campaign needs --confirm-quiet (AC power, other applications closed, no other agent jobs, no WSL work)"
+[ "$SMOKE" = 1 ] || [ "$CONFIRM" = 1 ] || die "a timed campaign needs --confirm-quiet (AC power, other applications closed, no other jobs, no WSL work)"
 if [ -n "$FROM" ]; then
   case " ${STEP_NAMES[*]} " in *" $FROM "*) ;; *) die "--from must be one of: ${STEP_NAMES[*]} (got '$FROM')" ;; esac
 fi

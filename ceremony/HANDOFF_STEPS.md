@@ -1,8 +1,8 @@
-# Real v4 ceremony: Kushal's steps and contributors' steps
+# v4 ceremony: the coordinator's steps and the contributors' steps
 
-For the frozen v4 circuit, after the IRIS snapshot. operator does not run these steps, contact
-anyone or publish anything. Background and design: `ceremony/README.md`.
-All coordinator commands run in PowerShell from the repo folder (`PQ-Identity-v4`).
+For the frozen v4 circuit, after the IRIS snapshot. The coordinator runs these steps by hand; no
+script contacts anyone or publishes anything. Background and design: `ceremony/README.md`.
+All coordinator commands run in PowerShell from the repository folder.
 Handout and incoming files live in sibling folders outside the repo (`..\ceremony_handouts`,
 `..\ceremony_incoming`) so they are never committed.
 
@@ -11,7 +11,7 @@ Handout and incoming files live in sibling folders outside the repo (`..\ceremon
 | Check | Command | Expected |
 |---|---|---|
 | IRIS snapshot taken | `git tag -l iris-snapshot` | prints `iris-snapshot` |
-| Circuit frozen (TASKS B7) | `Get-FileHash circuits\build\v4\credential_auth_v4.r1cs` | the SHA-256 listed in `docs\v4\FREEZE.md` |
+| Circuit frozen | `Get-FileHash circuits\build\v4\credential_auth_v4.r1cs` | the SHA-256 listed in `docs\v4\FREEZE.md` |
 | No timed benchmark running | `Test-Path results\v4\bench\RUNNING` | `False` |
 | Kit works today | `node ceremony/rehearse.mjs` | last line `REHEARSAL PASS` |
 | Contributors lined up | (people) | 3 or more, each on their own computer with Node.js 20+; at least one outside the project, two or more is better |
@@ -44,7 +44,7 @@ node ceremony/coordinator.mjs beacon-plan --kind drand --at 2026-MM-DDT12:00:00Z
 - It prints the drand round number N, its expected time and `https://api.drand.sh/public/N`.
 - Announce exactly: the drand default network (League of Entropy mainnet), round N,
   `https://api.drand.sh/public/N`, expected at <time> UTC, beacon value = the `randomness` field,
-  2^10 iterations. Where to announce (guide, contributors, repo, a public post) is your decision.
+  2^10 iterations. Where to announce (guide, contributors, repo, a public post) is up to the coordinator.
 - Bitcoin instead of drand: `node ceremony/coordinator.mjs beacon-plan --kind bitcoin --height <H> --announced "..."`
   with H well above the current tip (check two block explorers).
 - The plan cannot be changed afterwards. `accept` refuses contributions once round N is due.
@@ -135,7 +135,7 @@ node ceremony/coordinator.mjs audit --transcript ceremony/v4/final/ceremony_tran
   `node coordinator.mjs audit --transcript ceremony_transcript.json --zkey credential_auth_v4_final.zkey --r1cs credential_auth_v4.r1cs --ptau powersOfTau28_hez_final_15.ptau --my-hash <their hash>`
   or checks that the transcript lists their hash under their name.
 
-## 6. What could be published (your decision; operator publishes nothing)
+## 6. What could be published (nothing is published automatically)
 
 | File | Size | Contains | Note |
 |---|---|---|---|
@@ -143,23 +143,23 @@ node ceremony/coordinator.mjs audit --transcript ceremony/v4/final/ceremony_tran
 | `final/verification_key.json`, `final/Groth16Verifier.sol`, `final/SHA256SUMS.txt` | small | public key material | needed by verifiers |
 | `final/credential_auth_v4_final.zkey` | about 11 MB | proving key | needed by provers and auditors |
 | `ceremony/v4/credential_auth_v4_000*.zkey` | about 11 MB each | intermediate keys | optional; lets anyone re-verify every step |
-| `circuits/build/v4/credential_auth_v4.r1cs` | about 8 MB | the constraint system | auditors need it; check the private-terms rule (DECISIONS D-030) before publishing circuit material |
+| `circuits/build/v4/credential_auth_v4.r1cs` | about 8 MB | the constraint system | auditors need it; already in this repository |
 | Hermez ptau | 38 MB | phase 1 | link the Hermez URL and SHA-256 from `setup/pins.json` instead of re-hosting |
 | `*.receipt.json` | small | contributor name, hashes, OS type | only with the contributor's consent |
 | `ceremony/v4/ceremony_state.json` | small | the coordinator log | optional; no secrets |
 
-- Order: the private repo first (HANDOFF Approval A1), any public release later.
+- Order: the repository first, any separate release later.
 - Anonymous builds (IRIS): the transcript holds contributor names; keep it out of anonymised material.
 
-## 7. Hand back to operator (Phase I)
+## 7. After the ceremony: replace the development key
 
-- Tell the next session: `Resume v4. Ceremony done: ceremony/v4/final.` Also say which
-  contribution numbers came from people outside the project.
-- Phase I (operator, `docs/v4/CEREMONY_FOLLOWUP.md`), in this order:
+- Note which contribution numbers came from people outside the project; the follow-up needs them
+  as `--external <indexes>`.
+- Follow-up (`docs/v4/CEREMONY_FOLLOWUP.md`), in this order:
   - `bash scripts/ceremony/followup.sh --check-only --external <indexes>`;
   - then `bash scripts/ceremony/followup.sh --external <indexes>`: audit again, install the key
     under `setup/out/v4/` labelled `ceremony` (the dev files stay), pin it in the new file
     `setup/pins_v4_ceremony.json` (`setup/pins_v4.json` keeps its six dev entries), re-run the C1
-    suite and the C3 mutation campaign with it into `results/v4/ceremony/`, add new ledger keys,
-    and decide with you which `ceremony/v4/` files to commit.
+    suite and the C3 mutation campaign with it into `results/v4/ceremony/`; then choose which
+    `ceremony/v4/` files to commit.
 - Keep the final files with LF line ends; a CRLF copy is not installed.

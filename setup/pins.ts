@@ -20,7 +20,7 @@ export function writePins(pins: Pins): void {
 /**
  * Verify `actualSha256` against the pin for `name`. If no pin exists yet the
  * hash is recorded (trust-on-first-use; pins.json is committed so any later
- * drift aborts the run, per the security requirements).
+ * drift aborts the run).
  */
 export function verifyOrPin(name: string, actualSha256: string, extra?: Omit<PinEntry, "sha256">): void {
   const pins = readPins();

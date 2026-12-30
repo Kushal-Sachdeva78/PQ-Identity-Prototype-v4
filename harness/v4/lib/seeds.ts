@@ -13,7 +13,7 @@ export interface SeedEntry {
   /** Stable id, `<row>.<use>`. */
   id: string;
   seed: number;
-  /** Work-table row of D-034. */
+  /** Measurement series of D-034. */
   row: "chainRead" | "robustness" | "endToEnd" | "comparable" | "analysis";
   /** What the seed drives. */
   use: string;

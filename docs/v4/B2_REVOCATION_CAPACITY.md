@@ -1,6 +1,6 @@
 # B2: revocation capacity (indexed Merkle tree vs deeper SMT)
 
-Engineering record for TASKS item B2 and review finding T8. Facts and pointers only.
+Engineering record for experiment B2 (review finding T8).
 
 - Results: `results/v4/revocation_capacity.json` (schema `pqid.v4.revocation_capacity/1`).
 - Script: `harness/v4/revocation_capacity.ts`. Rerun: `npx tsx harness/v4/revocation_capacity.ts`
@@ -91,8 +91,8 @@ limit below.
   - Cumulative over n insertions: at most n(n-1) / 2^(b+1) (birthday union bound;
     Poisson approximation 1 - exp(-n(n-1) / 2^(b+1)) also recorded).
   - Expected failed insertions among n inserts: n - 2^b (1 - (1 - 2^-b)^n).
-- Two models are reported for the SMT: "nominal" b = d (the review's model and the B2
-  task text) and "circuit limit" b = d - 1 (measured above). The decision uses the
+- Two models are reported for the SMT: "nominal" b = d (the review's
+  model) and "circuit limit" b = d - 1 (measured above). The decision uses the
   circuit limit.
 - Minimum path bits at n = 10^9:
   - A: ceil(log2(10^9) + 40) = 70.
@@ -127,7 +127,7 @@ and smt_d70 meets A; everything else is unchanged.
 
 ## Cross-check of review finding T8 (v3, depth-32 SMT) [S]
 
-Review figures (2.0/Review.txt, T8): 50 percent failure chance at about 77,000
+Review figures (T8): 50 percent failure chance at about 77,000
 revocations; about 116 failed insertions per million.
 
 | Quantity | Review | Nominal model, b = 32 | Circuit limit, b = 31 |

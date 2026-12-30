@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Second quiet window (TASKS D, DECISIONS D-031): the rapidsnark series inside WSL2 Ubuntu on
+# Second quiet window (DECISIONS D-031): the rapidsnark series inside WSL2 Ubuntu on
 # the same laptop. Run from the WSL clone (~/pqid-v4) with PQID_RAPIDSNARK set, nothing else
 # running. Campaigns (docs/v4/BENCH_PROTOCOL.md, Deviations, 2026-09-29):
 #   warm_wsl     v2, v3, v4 x snarkJS, rapidsnark, interleaved blocks (same-environment speedups)

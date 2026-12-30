@@ -11,7 +11,7 @@ import { SOL_V4, KEY_LABEL_V4 } from "@pqid/v4/paths";
 import { DEFAULT_TYPE_ID, MIN_ANCHOR_INTERVAL_SEC } from "@pqid/v4/constants";
 
 /**
- * v4 gas on a local Anvil chain (TASKS Part 3: "v4 Solidity verifier gas measured").
+ * v4 gas on a local Anvil chain.
  *   - verifyProof: the v4 Groth16 Solidity verifier (setup/out/v4/Groth16VerifierV4_dev.sol,
  *     8 public signals) called with a REAL presentation from an honest wallet; staticCall must
  *     return true; the gas of a direct transaction (receipt.gasUsed, includes 21,000 intrinsic).

@@ -1,8 +1,7 @@
 # v4 security suite: route catalogue (C1)
 
 Engineering spec for `harness/v4/security_suite.ts`. Each route records attacker, goal,
-expected stopping layer, and the named check or constraint group. Layers (prompt
-section 5):
+expected stopping layer, and the named check or constraint group. Layers:
 
 - `circuit`: the attacker builds its witness with its own generator (`harness/v4/r1cs_tools.ts`:
   every `// @check` removed, --O0, mapped to the real layout by name); the real R1CS is

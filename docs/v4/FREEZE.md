@@ -22,7 +22,7 @@ Frozen on 2026-09-27 (IST), after mutation campaign 5 and suite run 10.
   60bfc96 HEAD` on both source files and `setup/pins_v4.json` is empty. The only later files
   under `circuits/` are research harnesses in `circuits/v4/research/`, which are not part of R4.
 - Key: dev (one secret contribution, entropy discarded, then the public beacon). The ceremony
-  key replaces it later (TASKS B8 kit, I); the ceremony runs on exactly the r1cs above.
+  key replaces it later (`ceremony/README.md`); the ceremony runs on exactly the r1cs above.
 
 ## Evidence that Phase C passed on this circuit
 

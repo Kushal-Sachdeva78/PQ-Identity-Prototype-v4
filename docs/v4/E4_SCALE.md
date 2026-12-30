@@ -1,6 +1,6 @@
 # E4: scale and ledger (how to run, what is measured)
 
-Engineering notes for TASKS S53 to S58 (experiment E4). Facts, commands and file pointers only.
+Engineering notes for experiment E4.
 Labels: [M] measured, [S] estimate from stated arithmetic, [A] assumption, [F] future work.
 
 ## Files
@@ -14,7 +14,6 @@ Labels: [M] measured, [S] estimate from stated arithmetic, [A] assumption, [F] f
 | `scripts/besu/setup_qbft.sh` | 4-validator Besu QBFT network on 127.0.0.1: `up`, `status`, `down`, `clean` |
 | `results/v4/scale/<subcommand>.json` | full-size results (written in the quiet window) |
 | `results/v4/scale/_dry/` | dry runs (small sizes, busy machine): script checks only, never cited |
-| `packs/E4_ledger_vs_log.md` | evidence bullets: ledger rather than a transparency log |
 
 No package code changed: `packages/v4/src/*`, `packages/issuer`, `packages/ledger` and the contracts are
 used as they are. Instrumentation wraps objects at run time only.
@@ -131,7 +130,7 @@ Notes:
 - Windows host: no pinning. docs/BENCHMARK_POLICY.md allows v4 tooling one Windows-specific call (the power-state
   query), so `harness/v4/scale_lib.ts` refuses to pin there. Run the verifier series with
   `--no-pin`; the result records `pinned: false` and the series is labelled unpinned. The pinned
-  series runs on Linux after HANDOFF K1.
+  series runs on Linux.
 - Launch with `node --import tsx` (a clean execArgv), not `npx tsx`.
 
 ## besu (S57)
@@ -242,9 +241,9 @@ a mutation campaign and other jobs used the CPU, and while v4 sources were being
   (`verifier.json`; `vFourScaleVerifierNoStallMinMs` next to the as-shipped
   `vFourScaleVerifierMinMs`) and `vFourScaleAnvilNoStall*Ms`, `vFourScaleBesuNoStall*Ms`
   (`besu.json`, the six reads; their as-shipped counterparts are `vFourScaleAnvil*Ms`,
-  `vFourScaleBesu*Ms`), printed in `packs/E4_ledger_vs_log.md` section 4 (provenance audit,
+  `vFourScaleBesu*Ms`) (provenance audit,
   2026-10-01; DECISIONS D-034). The no-stall measurements always follow the as-shipped ones in a
   fixed order (not randomised). The RPC request counts are JSON-RPC payload elements (a batch
   counts each element); HTTP round trips are not recorded.
-- No transparency log was run; the ledger-versus-log comparison in `packs/E4_ledger_vs_log.md`
+- No transparency log was run; any ledger-versus-log comparison
   is qualitative for the log side [F].

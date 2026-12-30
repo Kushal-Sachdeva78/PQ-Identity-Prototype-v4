@@ -1,4 +1,4 @@
-// H1 host (TASKS H1): runs the guest of guest_main.rs in the RISC Zero zkVM on the CPU and
+// H1 host: runs the guest of guest_main.rs in the RISC Zero zkVM on the CPU and
 // records cycles, proving time, receipt size and verification time as [M] measurements, plus
 // negative controls (a tampered signature, an under-age holder, a wrong holder secret) that the
 // guest must refuse. Copied into host/src/main.rs by run_h1.sh.

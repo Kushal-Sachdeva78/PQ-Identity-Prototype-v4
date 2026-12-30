@@ -1,4 +1,4 @@
-# v4 artifact container (TASKS F2). Build from the repository root:
+# v4 artifact container. Build from the repository root:
 #   docker build -f artifact/Dockerfile -t pqid-v4 .
 #   docker run --rm pqid-v4                      # full rebuild + checks (artifact/rebuild.sh)
 #   docker run --rm pqid-v4 bash artifact/rebuild.sh --quick

@@ -39,7 +39,7 @@ import { PRESENTATION_VARIANTS, READSET_VARIANTS, READ_CLIENTS, CLIENTS } from "
  *   node --import tsx harness/v4/chainread/run.ts --target anvil|besu --campaign <name> [options]
  *
  * Timed run (writes results/v4/chainread/<campaign>/<target>/): needs --confirm-quiet (the
- * operator states: AC power, other applications closed, no other agent jobs; in WSL also the
+ * operator states: AC power, other applications closed, no other jobs; in WSL also the
  * Windows side idle), holds results/v4/bench/RUNNING through harness/v4/lib/markers.ts (D-034),
  * refuses while RUNNING or BUSY exists in any repository it checks, refuses when the code under
  * test differs from E4's recorded hashes, pins in WSL/Linux (harness CPU 0, Anvil CPU 1, Besu
@@ -114,7 +114,7 @@ async function main(argv: string[]): Promise<number> {
   const confirmQuiet = flag(argv, "confirm-quiet");
   if (!smoke && !confirmQuiet) {
     throw new Error(
-      "a timed run needs --confirm-quiet: the operator states that the laptop is on AC power, other applications are closed (Windows timer resolution can be raised by other programs), no other agent jobs or chain nodes run, and in WSL that the Windows side is idle (D-034)"
+      "a timed run needs --confirm-quiet: the operator states that the laptop is on AC power, other applications are closed (Windows timer resolution can be raised by other programs), no other jobs or chain nodes run, and in WSL that the Windows side is idle (D-034)"
     );
   }
   if (expectNode && process.version !== `v${expectNode}`) throw new Error(`Node ${process.version} is not the expected v${expectNode} (D-034 toolchain)`);
@@ -172,7 +172,7 @@ async function main(argv: string[]): Promise<number> {
     options: { series, sizes, guard, holders, settleSec, port, besuRpc, expectAnvil, expectNode, pin, topology: pin ? topology : null, windowsRepoGiven: windowsRepo !== undefined },
     conditions: {
       operatorConfirmedQuiet: confirmQuiet,
-      statement: "--confirm-quiet: AC power, other applications closed, no other agent jobs or chain nodes, Windows side idle during a WSL window (operator statement; Windows processes are not read, docs/BENCHMARK_POLICY.md)",
+      statement: "--confirm-quiet: AC power, other applications closed, no other jobs or chain nodes, Windows side idle during a WSL window (operator statement; Windows processes are not read, docs/BENCHMARK_POLICY.md)",
       powerAtStart: readPower(),
     },
     marker: {

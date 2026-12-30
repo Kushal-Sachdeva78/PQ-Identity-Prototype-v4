@@ -65,7 +65,7 @@ import {
 } from "./scale_lib.ts";
 
 /**
- * Experiment E4: scale and ledger (TASKS S53-S57; docs/v4/E4_SCALE.md).
+ * Experiment E4: scale and ledger (docs/v4/E4_SCALE.md).
  *
  *   node --import tsx harness/v4/scale.ts <trees|anchor|verifier|besu> [--n N[,N...]] [--dry] [options]
  *

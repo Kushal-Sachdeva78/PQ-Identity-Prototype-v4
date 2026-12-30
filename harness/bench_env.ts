@@ -9,7 +9,7 @@ import { hostMeta, wslMeta, type HostMeta, type WslMeta } from "@pqid/common/met
  *       source, fs basis, quiesce report) into the results JSON;
  *   (3) run ≥3 independent invocations and report inter-run stats.
  *
- * Affinity policy (documented deviation from §B2's literal wording):
+ * Affinity policy (deviates from the single-core pinning rule, for this reason):
  * rapidsnark v0.0.8 is MULTI-threaded (pthread pool, nproc threads — verified
  * via nm: 0 OpenMP / 7 pthread symbols). A live probe (recorded below) shows
  * single-vCPU pinning makes it ~2.7× slower (≈677 ms vs ≈250 ms free), so a

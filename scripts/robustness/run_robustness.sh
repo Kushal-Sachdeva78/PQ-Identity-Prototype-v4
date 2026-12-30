@@ -55,7 +55,7 @@ case "$MODE" in fuzz|load|smoke) ;; *) die "usage: run_robustness.sh fuzz|load|s
 [ "$MODE" = smoke ] && [ -z "$CAMPAIGN" ] && CAMPAIGN="smoke"
 [ -n "$CAMPAIGN" ] || die "--campaign <name> is required"
 echo "$CAMPAIGN" | grep -Eq '^[A-Za-z0-9_.-]{1,64}$' || die "campaign must match ^[A-Za-z0-9_.-]{1,64}$"
-[ "$MODE" != load ] || [ "$CONFIRM" = 1 ] || die "the load test is a timed series: pass --confirm-quiet (AC power, other applications closed, no other agent jobs, no WSL work)"
+[ "$MODE" != load ] || [ "$CONFIRM" = 1 ] || die "the load test is a timed series: pass --confirm-quiet (AC power, other applications closed, no other jobs, no WSL work)"
 
 # ---------------------------------------------------------------- toolchain
 OS_KIND=linux

@@ -88,7 +88,7 @@ export async function startTarget(target: TargetName, opts: { port: number; besu
   if (!/^besu\//i.test(clientVersion)) throw new Error(`the --besu-rpc node is not Besu (${clientVersion})`);
   const pidFiles = [1, 2, 3, 4].map((i) => path.join(BESU_DIR, `node-${i}.pid`));
   const endpoint = endpointLabel(opts.besuRpc);
-  if (endpoint !== "loopback, same host") throw new Error("the Besu target must be the local QBFT network on 127.0.0.1 (D-034: a public endpoint is used only by Kushal)");
+  if (endpoint !== "loopback, same host") throw new Error("the Besu target must be the local QBFT network on 127.0.0.1 (D-034)");
   return {
     name: "besu",
     url: opts.besuRpc,

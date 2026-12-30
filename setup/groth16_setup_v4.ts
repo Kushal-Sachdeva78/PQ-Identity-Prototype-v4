@@ -34,7 +34,7 @@ import { readPins } from "./pins.ts";
  * this script) exists only in this process's memory and is never written or logged.
  * Soundness of this key rests on that single contribution staying unknown; it is a dev
  * key, labelled "dev" in every file name, pin and transcript, and is replaced by the
- * ceremony key later (TASKS B8, K items).
+ * ceremony key later (ceremony/README.md).
  *
  * The key is randomized, so it is not byte-reproducible. Audit mode checks instead:
  *   - snarkjs zkey verify: the zkey derives from the built r1cs and the pinned ptau;
@@ -130,7 +130,7 @@ async function checkPtauCapacity(): Promise<{ needed: number; capacity: number }
       `circuit v4 needs ${needed} > 2^${PTAU_POWER} = ${capacity} (nConstraints + nPublic + 1). ` +
         `The committed ${PTAU_PIN_NAME} is too small. Operator action (not done by this script): ` +
         `fetch the Hermez powersOfTau28_hez_final_16.ptau to ${rel(PTAU_16)}, check its SHA-256 ` +
-        `against the hash published by the Hermez/iden3 ceremony, pin it, and point this script at it (TASKS S23).`
+        `against the hash published by the Hermez/iden3 ceremony, pin it, and point this script at it.`
     );
   }
   return { needed, capacity };

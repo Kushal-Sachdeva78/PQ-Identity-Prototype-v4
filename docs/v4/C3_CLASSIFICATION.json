@@ -106,7 +106,7 @@
     "backedBy": [
       "circuit:G15_epoch_window"
     ],
-    "reason": "turns a date outside the anchored statement's dates into a named refusal before the predicate is evaluated; without it the wallet evaluates the predicate at that date and refuses with predicateHolds (predicate false) or, after witness generation fails on G15, with proofFailed (predicate true); either way no reply is sealed, and the date was already reserved by the date check (D-026). Verified by the C3 review (the one refutation was not confirmed)."
+    "reason": "turns a date outside the anchored statement's dates into a named refusal before the predicate is evaluated; without it the wallet evaluates the predicate at that date and refuses with predicateHolds (predicate false) or, after witness generation fails on G15, with proofFailed (predicate true); either way no reply is sealed, and the date was already reserved by the date check (D-026). Verified by the C3 review (one objection was raised and not confirmed)."
   },
   "wallet:issuerPop": {
     "class": "redundant",
@@ -144,7 +144,7 @@
     "backedBy": [
       "circuit:G10_standard_threshold"
     ],
-    "reason": "the C3 review (two skeptics, one confirmation) showed that without it the refusal kind at a non-standard threshold depends on the birth date (observation model D-026); route TP-c now exercises it. G10 still stops any proof."
+    "reason": "the C3 review (one of its two checks) showed that without it the refusal kind at a non-standard threshold depends on the birth date (observation model D-026); route TP-c now exercises it. G10 still stops any proof."
   },
   "wallet:typeHeld": {
     "class": "robustness",

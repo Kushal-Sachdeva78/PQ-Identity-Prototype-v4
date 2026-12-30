@@ -17,7 +17,7 @@ import type { KeyChecksResult } from "./key_checks.ts";
 import type { RekeyProbe } from "./rekey_probe.ts";
 
 /**
- * Ceremony follow-up (TASKS I; docs/v4/CEREMONY_FOLLOWUP.md). After Kushal's multi-party
+ * Ceremony follow-up (docs/v4/CEREMONY_FOLLOWUP.md). After the multi-party
  * ceremony (ceremony/HANDOFF_STEPS.md), from the repository root on Windows (Git Bash):
  *
  *   bash scripts/ceremony/followup.sh --check-only --external <i[,j]>   (first: verify and keys only, minutes)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # User-space tool installs used by the v4 run on the native Windows host (DECISIONS D-001, D-009).
 # No admin, no installers: portable archives into ~/pqid-tools. Re-runnable (skips existing).
-# Rust, circomspect and Tectonic were installed earlier the same way (WORKLOG 2026-09-27 08:59).
+# Rust, circomspect and Tectonic were installed earlier the same way.
 set -euo pipefail
 T="$HOME/pqid-tools"; D="$T/dl"; mkdir -p "$D"
 get() { # url file

@@ -77,7 +77,7 @@ import { SetupFailed, endpointRecord, rpc, setupCustom, setupLocal, type E2eSetu
  *        [--windows-repo /mnt/c/.../PQ-Identity-v4] [--anvil-bin PATH] [--key-spec FILE | --allow-dev-key]
  *        [--device-label TEXT] [--results-root DIR] [--smoke]
  *   node --import tsx harness/v4/e2e/campaign.ts --mode warm --campaign e2e_warm_wsl --endpoints anvil,besu ...
- *   custom endpoint (public testnet; Kushal only, interactive terminal): --endpoints custom --endpoint-label L
+ *   custom endpoint (public testnet; started by hand, interactive terminal): --endpoints custom --endpoint-label L
  *        --expect-chain-id N --max-fee-gwei X --max-total-eth Y --confirm-public-testnet
  *        [--rpc env:NAME | --rpc <url without path or query> | --rpc-env PQID_E2E_RPC_URL] [--funder-env PQID_E2E_FUNDER_KEY]
  *
@@ -479,7 +479,7 @@ async function main(): Promise<number> {
   const roots = markerRoots({ ...(o.windowsRepo ? { windowsRepo: o.windowsRepo } : {}), ...(o.smoke ? { allowLocalOnlyInWsl: true } : {}) });
   let marker: MarkerHandle | null = null;
   if (o.smoke) assertMarkersFree(roots, "RUNNING");
-  else marker = acquireMarker({ kind: "RUNNING", campaign: o.campaign, runner: RUNNER, owner: o.endpoints.includes("custom") ? "Kushal" : "operator", roots, exitOnSignal: false });
+  else marker = acquireMarker({ kind: "RUNNING", campaign: o.campaign, runner: RUNNER, owner: "operator", roots, exitOnSignal: false });
   const markerRecord = marker
     ? {
         kind: marker.kind,
@@ -516,10 +516,10 @@ async function main(): Promise<number> {
     if (o.custom.maxFeeGwei === undefined || o.custom.maxTotalEth === undefined) throw new Error("custom endpoint: --max-fee-gwei and --max-total-eth required");
     const cls = classifyUrl(customUrl);
     if (cls.reach === "internet") {
-      // operator never transacts on a public network (docs/BENCHMARK_POLICY.md): a public endpoint needs
-      // https, an interactive terminal and an explicit confirmation flag (approval A4).
+      // No series uses a public network by default: a public endpoint needs
+      // https, an interactive terminal and an explicit confirmation flag.
       if (cls.scheme !== "https") throw new Error("a custom endpoint on the internet must use https");
-      if (!o.custom.confirmPublic || !process.stdin.isTTY) throw new Error("a public custom endpoint needs --confirm-public-testnet and an interactive terminal (approval A4: Kushal starts this run himself)");
+      if (!o.custom.confirmPublic || !process.stdin.isTTY) throw new Error("a public custom endpoint needs --confirm-public-testnet and an interactive terminal (start this run by hand)");
       if (o.custom.finality !== "finalized") throw new Error("a public custom endpoint always waits for the 'finalized' block");
     } else if (cls.scheme !== "https" && !o.custom.allowHttp) {
       throw new Error(`custom endpoint on ${cls.reach === "lan" ? "the local network" : "loopback"} over http: pass --allow-http-custom`);

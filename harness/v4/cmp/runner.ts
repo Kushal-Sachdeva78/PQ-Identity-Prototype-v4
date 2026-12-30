@@ -75,7 +75,7 @@ export function holdSmokeLock(smokeRoot: string, campaign: string): () => void {
  * runner borrow the hold of a wrapping `markers.ts run` (PQID_MARKER_TOKEN).
  *
  * Smoke runs are untimed CPU-heavy work: by default they hold results/v4/BUSY (own or borrowed)
- * and the smoke lock. With `smokeNoMarker` (--smoke-no-marker, for agent tasks that may not write
+ * and the smoke lock. With `smokeNoMarker` (--smoke-no-marker, for runs that may not write
  * markers) they only check that no marker exists and hold the smoke lock.
  */
 export function holdWork(opts: {

@@ -1,8 +1,8 @@
-# Phone protocol (TASKS E1): native Mopro path and Safari path
+# Phone protocol: native Mopro path and Safari path
 
-Written 2026-09-27, before any phone run. Steps, definitions and rules only; no results.
+Written 2026-09-27, before any phone run; it contains no results.
 Labels: [M] measured, [S] estimate, [A] assumption or protocol choice, [VERIFY] a value only the
-student's device, Mac or lab set-up can supply. The kit is untested on macOS and on an iPhone
+test device, Mac or lab set-up can supply. The kit is untested on macOS and on an iPhone
 (section 10 lists what was checked on the Windows host).
 
 ## 0. Scope and reporting rules
@@ -18,7 +18,7 @@ student's device, Mac or lab set-up can supply. The kit is untested on macOS and
   `[M-sim] ... NOT a phone measurement` and go to `results/v4/phone/ci/`.
 - Key: the v4 dev key (`setup/out/v4/credential_auth_v4_dev.zkey`, pinned in
   `setup/pins_v4.json`). Every result carries `keyLabel: "dev"` until the ceremony key replaces
-  it (TASKS I). Runs for the paper happen after the B7 freeze; a re-key or circuit change means
+  it. Runs for the paper happen after the circuit freeze; a re-key or circuit change means
   new inputs (`make_input.ts`), a new key size file and new runs.
 - Statement proved: the fixed honest input of the laptop Phase D series
   (`harness/v4/bench/inputs.ts` `buildFixtureProofInputV4()`), so phone and laptop prove the same
@@ -39,7 +39,7 @@ student's device, Mac or lab set-up can supply. The kit is untested on macOS and
 | Key and download sizes | `mobile/scripts/key_size.mjs` -> `mobile/results/key_size.json` |
 | Mopro project | `mobile/mopro/Config.toml`, `mobile/mopro/rust/circuit_glue.rs`, `mobile/mopro/rust/build.rs`, `mobile/mopro/scripts/{scaffold.sh, patch_template.py, build_bindings.sh, pick_simulator.py}` |
 | iOS app | `mobile/mopro/ios/project.yml` (XcodeGen), `mobile/mopro/ios/PQIDPhone/*.swift`, test `mobile/mopro/ios/PQIDPhoneTests/ProofTests.swift` |
-| CI | `.github/workflows/ios-mopro.yml` (manual only; after HANDOFF Approval A1) |
+| CI | `.github/workflows/ios-mopro.yml` (manual only) |
 | Safari page and server | `mobile/safari-fallback/{index.html, app.js, serve.ts}` |
 | Analysis | `mobile/scripts/phone_summary.py` (timing, memory), `mobile/scripts/energy_analysis.py` (energy) |
 | Results | `results/v4/phone/native_<utc>_<session>.json`, `results/v4/phone/safari_<utc>.json`, `results/v4/phone/summary.json`, `results/v4/phone/energy_*.json`, `results/v4/phone/ci/` |
@@ -89,12 +89,12 @@ place and Xcode copies it into the app bundle at build time; `build.rs` reads th
 ## 3. Controls (both paths)
 
 Every item is recorded per proof by the native app (`before`/`after` snapshots) where iOS allows
-it; the student records the rest in the session notes.
+it; the rest goes into the session notes.
 
 | Control | Rule [A] | Recorded by |
 |---|---|---|
 | Device | One iPhone for all series of a campaign | native log `device`; Safari `env.userAgent` |
-| Charging state and battery path | Timing and memory series on battery, unplugged; battery level 50 % to 100 % at the start; energy series follow section 7 | native `batteryState`, `batteryLevel`; Safari: student notes |
+| Charging state and battery path | Timing and memory series on battery, unplugged; battery level 50 % to 100 % at the start; energy series follow section 7 | native `batteryState`, `batteryLevel`; Safari: session notes |
 | Low Power Mode | Off | native `lowPowerMode`; Safari: notes |
 | Thermal state | Native: each proof starts only at `nominal`; the app waits up to 600 s in 5 s steps, then runs and flags the proof (`thermalNotNominalAtStart`); flagged proofs are excluded and repeated. Safari: no API; keep the same idle times; note any warmth | native `thermalState` before/after |
 | Phone placement | Out of its case, on a table, not in the hand; room temperature noted [VERIFY] | notes |
@@ -116,7 +116,7 @@ Needs [VERIFY]: a Mac with Xcode and its command-line tools, Homebrew, the iPhon
    cargo install mopro-cli --version 0.3.7 --locked
    brew install xcodegen cmake
    ```
-2. Get the repo on the Mac (after Approval A1: clone the private repo; before it: copy the folder).
+2. Clone the repository on the Mac.
    The wasm, the zkey and `mobile/` are tracked files.
 3. From the repo root:
    ```
@@ -149,7 +149,7 @@ Needs [VERIFY]: a Mac with Xcode and its command-line tools, Homebrew, the iPhon
    or the share buttons in the app. Copy the JSON files to `results/v4/phone/` on the laptop.
 10. Summary: `python mobile/scripts/phone_summary.py` -> `results/v4/phone/summary.json`.
 
-### 4b. CI simulator (after HANDOFF Approval A1; no phone numbers)
+### 4b. CI simulator (no phone numbers)
 
 - GitHub, Actions, "ios-mopro (manual)", Run workflow (runner macos-15 by default, mopro-cli
   0.3.7, warm runs 0).
@@ -198,7 +198,7 @@ Needs [VERIFY]: a Mac with Xcode and its command-line tools, Homebrew, the iPhon
 - Order [A]: native cold, native warm, Safari cold, Safari warm, on one day, same room, same
   settings. Cross-path interleaving is not practical (app switching); this is a known limit.
 
-## 7. Energy per proof (the student's lab set-up; instrument values unknown here)
+## 7. Energy per proof (lab set-up; instrument values still to be filled in)
 
 Every instrument-specific value is [VERIFY]; fill each one from the energy paper's set-up before
 the first energy run and keep them in the session notes.
@@ -237,7 +237,7 @@ the first energy run and keep them in the session notes.
   API)". CI simulator rows only as "builds, proves, verifies" (no numbers).
 - The laptop comparison uses the Phase D series on the same input (`results/v4/bench/summary.json`
   after the timed campaigns).
-- Numbers reach the paper only through the claims ledger (`ledger/`), from the results files above.
+- Numbers for the paper are taken only from the results files above.
 
 ## 9. Known limits [A]
 
@@ -260,7 +260,7 @@ the first energy run and keep them in the session notes.
   `setup/pins_v4.json`. The Mopro-form input has the same 25 signals and values.
 - `node mobile/scripts/key_size.mjs` -> `mobile/results/key_size.json`.
 - `python mobile/mopro/scripts/check_pins.py`: all checks ok.
-- Safari page and server in the desktop Chromium browser pane against `serve.ts` on 127.0.0.1
+- Safari page and server in desktop Chromium against `serve.ts` on 127.0.0.1
   with a scratch output folder: 5 cold proofs (including a 2-run automatic-reload campaign), all
   verified with matching public signals, all posted. A functional check only: Chromium is not
   Safari, the tab was hidden, and no timing from it is a result.

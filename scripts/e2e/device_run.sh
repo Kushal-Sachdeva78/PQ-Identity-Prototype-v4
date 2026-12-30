@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# End-to-end series on a device (DECISIONS D-031 K3 and D-034; docs/v4/A4_TESTNET.md "Devices").
-# KUSHAL RUNS THIS ON THE DEVICE: an ARM64 Linux board, an Apple Silicon Mac, or an Android phone
+# End-to-end series on a device (DECISIONS D-031 and D-034; docs/v4/A4_TESTNET.md "Devices").
+# Run it on the device itself: an ARM64 Linux board, an Apple Silicon Mac, or an Android phone
 # under Termux. Emulation is never a device measurement: the orchestrator refuses a non-smoke run
 # when the process architecture disagrees with the CPU the OS reports.
 #
@@ -10,12 +10,12 @@
 #   options: --power-rule ac|record-only (phones: record-only; laptops and boards on mains: ac)
 #            --smoke (a short check first: cold n 1, warm 1 + 2 blocks, output under _smoke/)
 #            --endpoint custom -- <custom-endpoint flags of campaign.ts> (a phone without Anvil: the
-#              public testnet, approval A4, or a laptop node on the local network). The read-only
+#              public testnet, or a laptop node on the local network). The read-only
 #              harness/v4/e2e/testnet_check.ts runs first with the same flags; for an internet
 #              endpoint you then type YES before anything is sent from the funder account.
 # Output: results/v4/e2e_device_<id>/ (cold and warm campaigns, logs scrubbed of user name, host
-# name and home paths) and e2e_device_<id>.tar.gz with its .sha256 in the repository root: send
-# those two files back.
+# name and home paths) and e2e_device_<id>.tar.gz with its .sha256 in the repository root: copy
+# those two files to the laptop.
 set -u
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -123,13 +123,13 @@ for MODE in cold warm; do
   [ "$rc" = 0 ] || { FAILED=1; break; }
 done
 
-# pack what to send back (results only: no keys, no URL; the campaign scanned every line, the
+# pack the results (results only: no keys, no URL; the campaign scanned every line, the
 # logs are scrubbed above)
 if [ "$SMOKE" = 0 ]; then
   for f in "results/v4/e2e_device_$ID"/logs/*/*.log; do [ -f "$f" ] && scrub "$f"; done
   TGZ="e2e_device_$ID.tar.gz"
   tar --exclude=_smoke -czf "$TGZ" "results/v4/e2e_device_$ID"
   if command -v sha256sum > /dev/null; then sha256sum "$TGZ" > "$TGZ.sha256"; else shasum -a 256 "$TGZ" > "$TGZ.sha256"; fi
-  echo "device_run: send back $TGZ and $TGZ.sha256 (failed=$FAILED)"
+  echo "device_run: wrote $TGZ and $TGZ.sha256; copy both to the laptop (failed=$FAILED)"
 fi
 exit "$FAILED"

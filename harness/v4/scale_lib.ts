@@ -239,7 +239,7 @@ export async function relaunchPinned(script: string, args: string[], env: NodeJS
   let method: string;
   if (process.platform === "win32") {
     // docs/BENCHMARK_POLICY.md allows v4 tooling one Windows-specific call (the power-state query), so the
-    // Windows host does not pin; the pinned verifier series runs on Linux (HANDOFF K1).
+    // Windows host does not pin; the pinned verifier series runs on Linux.
     throw new Error("CPU pinning is not used on the Windows host (docs/BENCHMARK_POLICY.md host rule): run with --no-pin (labelled unpinned) or on Linux");
   }
   if (process.platform === "linux") {

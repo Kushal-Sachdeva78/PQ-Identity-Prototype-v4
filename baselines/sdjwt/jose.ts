@@ -4,7 +4,7 @@
  * - JWS compact serialization: BASE64URL(header) "." BASE64URL(payload) "." BASE64URL(sig),
  *   signature computed over the US-ASCII bytes of the signing input (RFC 7515).
  * - "ML-DSA-44": pure ML-DSA-44 (FIPS 204), empty context, raw 2420-byte signature, JWK kty
- *   "AKP" with "alg" and "pub" (RFC 9964; facts in research/F5d_sdjwt_mdoc_shadowpath.md 1.8).
+ *   "AKP" with "alg" and "pub" (RFC 9964).
  *   Provided by Node 24.18 / OpenSSL 3.5.7 (DECISIONS D-003).
  * - "ES256": ECDSA P-256 with SHA-256, raw r||s (64 bytes, RFC 7518 3.4). Classical reference
  *   only, used to measure the PQ cost against a classical SD-JWT on the same code path.

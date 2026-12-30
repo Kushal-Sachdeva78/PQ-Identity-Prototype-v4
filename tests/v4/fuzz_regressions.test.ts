@@ -14,7 +14,7 @@ import { DEFAULT_TYPE_ID } from "@pqid/v4/constants";
  * 1. fz1 T-wallet-req (failure d684e06eec1c, 13 cases: 5 undefined roots, 8 null roots):
  *    HolderWalletV4.checkRequest, and present() through it, threw a TypeError on a null or
  *    undefined request instead of WalletRefusal("requestShape").
- * 2. Triage second opinion on the fz1 "incomplete" finding: requestShapeErrors spread the
+ * 2. Second look at the fz1 "incomplete" finding: requestShapeErrors spread the
  *    policy's error list into push(), so a JSON request whose policy had about 125,000 or more
  *    extra keys threw RangeError (call stack) in requestShapeErrors, checkRequest and present.
  *

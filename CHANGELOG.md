@@ -10,6 +10,12 @@ All notable changes to this repository are recorded here. The format follows
 - `CONTRIBUTING.md`, issue forms (`.github/ISSUE_TEMPLATE/`) and this changelog. These files are not part
   of the sealed publication package listed in `MANIFEST.sha256.tsv`.
 
+### Changed
+
+- Documentation, comments and messages tidied: run instructions reworded for any reader, references to
+  internal planning files removed or explained, and the v3 review rounds described as internal rather than
+  independent. File hashes refreshed. No change to the protocol, circuits, keys or recorded results.
+
 ## [4.0.0] - 2026-10-10
 
 ### Added

@@ -11,7 +11,7 @@ import { IndexedMerkleTree } from "@pqid/v4/imt";
 /**
  * E3: privacy measured instead of asserted.
  *
- * Anonymity set (prompt definition): the credentials in the current epoch that satisfy the
+ * Anonymity set (as defined here): the credentials in the current epoch that satisfy the
  * verifier's policy. Every other number here is a leak in bits, computed from the stated
  * model; labels: [M] measured by this script (sizes of real serialized blobs, rebuild times),
  * [S] computed from a stated population or behaviour model.

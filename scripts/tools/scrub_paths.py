@@ -1,7 +1,7 @@
 """Replace this machine's absolute repo and home paths in tool outputs with <repo> / <home>.
 
 Usage: python scripts/tools/scrub_paths.py <file> [<file> ...]
-Results must record the environment without usernames, hostnames or home paths (docs/BENCHMARK_POLICY.md).
+Results must record the environment without usernames, hostnames or home paths.
 """
 import os
 import sys
@@ -23,7 +23,7 @@ def variants(p: str) -> list[str]:
         "/" + fwd[0].lower() + fwd[2:] if len(fwd) > 2 and fwd[1] == ":" else fwd,
         fwd.replace(" ", "%20"),
     ]
-    # relative forms tools print (for example ../../../IRIS%2026-27/Kushal/...): the path
+    # relative forms tools print (for example ../../../My%20Projects/app/...): the path
     # below the drive and the last two parent folder names, plain and URL-encoded
     parts = fwd.split("/")
     for k in (2, 3):

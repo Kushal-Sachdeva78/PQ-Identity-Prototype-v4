@@ -10,7 +10,7 @@ import { walletSealReply } from "@pqid/v4/session";
 import { circuitRoute, heldOf } from "../harness/v4/suite_lib.ts";
 
 /**
- * Offline v4 demo (TASKS G). One command, local only (Anvil on 127.0.0.1, no network):
+ * Offline v4 demo. One command, local only (Anvil on 127.0.0.1, no network):
  *   npx tsx demo/v4_demo.ts [--pace SECONDS] [--out FILE]
  *
  * Steps: governance, issuer and verifier set up on a local chain; two holders get

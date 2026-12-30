@@ -112,7 +112,7 @@ class Analyse(unittest.TestCase):
         self.assertEqual(s["aux"]["firstVerificationInWorker"]["0"]["ms"], 500.0)
         md = A.markdown(s)
         self.assertIn("never verifier capacity", md)
-        self.assertNotIn(chr(0x2014), md)  # no em dashes in generated text
+        self.assertTrue(md.isascii())
 
     def test_amplification_formats_small_ratios(self) -> None:
         s = A.analyse(self.dir, B=300, seed=20260927)
@@ -193,7 +193,7 @@ class ErrorItemsAndDiscards(unittest.TestCase):
         self.assertEqual(s["errorsThroughputCells"]["errors"], 2)
         self.assertEqual(s["correctness"]["sessionsChecked"], 6)
         self.assertEqual(s["aux"]["firstVerificationInWorker"]["0"]["ms"], 7000.0)
-        self.assertNotIn(chr(0x2014), A.markdown(s))
+        self.assertTrue(A.markdown(s).isascii())
 
 
 if __name__ == "__main__":

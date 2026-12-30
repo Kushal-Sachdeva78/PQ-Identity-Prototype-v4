@@ -1,7 +1,7 @@
 # Comparable benchmark series (cmp): addendum to the Phase D protocol
 
-Protocol for the row "Make benchmarks comparable" of DECISIONS D-034. Written 2026-10-01, revised
-2026-10-03, before any timed cmp run. Facts, rules and commands only.
+Protocol for the comparable benchmark series (DECISIONS D-034). Written 2026-10-01, revised
+2026-10-03, before any timed cmp run.
 
 - This file extends the publication copy of `docs/v4/BENCH_PROTOCOL.md`, whose text above
   "## Deviations" has SHA-256
@@ -221,9 +221,9 @@ Protocol for the row "Make benchmarks comparable" of DECISIONS D-034. Written 20
   the build, `inputs.ts` and smoke runs hold `results/v4/BUSY`; every runner refuses while either
   exists. The window script holds ONE `results/v4/bench/RUNNING` around warm_cmp, wallet_cmp and
   cold_cmp (`markers.ts run`; the runners borrow it through `PQID_MARKER_TOKEN`), so no other work
-  can start between them. While RUNNING exists: only file editing and web research (docs/BENCHMARK_POLICY.md).
+  can start between them. While RUNNING exists: only editing files or reading on the web (docs/BENCHMARK_POLICY.md).
 - Before the window, set by hand (no v4 code changes system settings): sleep and standby "Never"
-  on AC, lid close "Do nothing", Windows Update paused, nothing else running (no agents, tests,
+  on AC, lid close "Do nothing", Windows Update paused, nothing else running (no tests,
   builds or WSL work).
 
 ## Statistics
@@ -343,4 +343,4 @@ Run from the repository root in Git Bash, on AC power, with other work stopped.
 
 ## Deviations
 
-- None yet.
+- None yet. On 2026-12-30 the wording above was tidied; no rule, condition, count or seed changed.

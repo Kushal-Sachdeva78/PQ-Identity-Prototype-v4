@@ -353,7 +353,7 @@ export async function setupLocal(rpcUrl: string, endpoint: EndpointRecord, meta:
 }
 
 // ---------------------------------------------------------------------------------------
-// custom endpoint (public testnet; started by Kushal only)
+// custom endpoint (public testnet; started by hand only)
 // ---------------------------------------------------------------------------------------
 
 export interface CustomOptions {

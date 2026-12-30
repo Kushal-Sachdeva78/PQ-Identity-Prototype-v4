@@ -1,4 +1,4 @@
-# Ceremony kit (TASKS B8): operator guide
+# Ceremony kit: operator guide
 
 Multi-party Groth16 phase-2 setup for the frozen v4 circuit, run with snarkjs 0.7.4.
 Exact commands for the real run: `ceremony/HANDOFF_STEPS.md`. Contributor sheet: `ceremony/CONTRIBUTE.md`.
@@ -44,19 +44,19 @@ Exact commands for the real run: `ceremony/HANDOFF_STEPS.md`. Contributor sheet:
   in `setup/pins.json`. The snarkjs README describes those files as having 54 contributions and a
   beacon (`node_modules/snarkjs/README.md` line 170) [A: not re-verified here].
 - The v4 dev key (`setup/out/v4/*_dev.*`) has one secret contribution by the project itself; it
-  stays labelled `dev` and is replaced by the ceremony key in Phase I.
+  stays labelled `dev` until the ceremony key replaces it (`docs/v4/CEREMONY_FOLLOWUP.md`).
 
 ## Timeline (relative to the start day S)
 
 | When | Step |
 |---|---|
-| before S | circuit frozen (`docs/v4/FREEZE.md` lists the r1cs SHA-256; TASKS B7), IRIS snapshot taken, rehearsal passes |
+| before S | circuit frozen (`docs/v4/FREEZE.md` lists the r1cs SHA-256), IRIS snapshot taken, rehearsal passes |
 | before S | contributors recruited: at least three, including at least one external (more is better) |
 | S | `init`; `beacon-plan` with a round or block after the last planned contribution; announce the plan |
 | S to S+n | one contributor at a time: `kit` -> send -> contributor runs the script -> `accept` |
 | before the beacon time | last contribution accepted (`accept` refuses once an announced drand round is due) |
 | beacon time | beacon value becomes public; `beacon`; `finalize`; `audit` |
-| after | contributors check their hashes; the author decides what to publish; Phase I installs the key |
+| after | contributors check their hashes; the coordinator chooses what to publish; the follow-up installs the key |
 
 - Contributions are sequential: each contributor starts from the previous accepted file, so the
   schedule is one slot per contributor. The dev-key contribution on this laptop took 1,960 ms
@@ -83,7 +83,7 @@ Exact commands for the real run: `ceremony/HANDOFF_STEPS.md`. Contributor sheet:
 | coordinator -> contributor | SHA-256 of the input zkey | a second route (message, phone, in person) |
 | contributor -> coordinator | output zkey + `.receipt.json` | any file transfer |
 | contributor -> coordinator (or public) | `CONTRIBUTION_HASH` | a second route, or posted publicly by the contributor |
-| coordinator -> everyone | transcript, final zkey, vkey, verifier, SHA256SUMS | the author's decision (see HANDOFF_STEPS.md) |
+| coordinator -> everyone | transcript, final zkey, vkey, verifier, SHA256SUMS | the coordinator's choice (see HANDOFF_STEPS.md) |
 
 - The transfer channel does not need to be trusted for soundness: `accept` re-verifies every file
   from the r1cs and ptau, and refuses files that do not extend the current head by exactly one
@@ -182,4 +182,4 @@ Label `ceremony` refuses `--no-pin`, `--allow-unfrozen` and `--allow-past`, and 
 - `SHA256SUMS.txt` and `kitFilesSha256` hash the files as checked out; `.gitattributes` gives
   `*.ps1` CRLF, so hashes of `contribute.ps1` differ between checkouts with different line endings.
 - If the circuit outgrows 2^15 (v4 needs 17,459 of 32,768: `circuits/build/v4/circuit_info.json`),
-  the 2^16 Hermez file must be fetched, checked and pinned first (TASKS S23), then passed with `--ptau`.
+  the 2^16 Hermez file must be fetched, checked and pinned first, then passed with `--ptau`.

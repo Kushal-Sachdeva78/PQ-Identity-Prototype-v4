@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recorded fallback for the offline demo (TASKS G): render a demo transcript as an MP4.
+"""Recorded fallback for the offline demo: render a demo transcript as an MP4.
 
 Each transcript line appears at its own timestamp (scaled by --pace-factor so the video can
 be slower than the run), in a monospace font on a dark background, 1280x720, H.264. No

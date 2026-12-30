@@ -170,9 +170,10 @@ each later one, once per epoch rather than per presentation.
 
 ## Adversarial review
 
-Three review rounds ran against v3: independent attackers with separate focus areas, a skeptic
-re-checking every finding, and (round 1) a completeness critic. None found a way to make v3 accept
-a forged, never-issued, other-holder or other-issuer credential after the round-1 fixes.
+Three internal review rounds ran against v3; this was not an external audit. Each round attacked
+separate areas of the design and re-checked every finding, and round 1 added a completeness pass.
+None found a way to make v3 accept a forged, never-issued, other-holder or other-issuer
+credential after the round-1 fixes.
 
 - **Round 1 (27 confirmed).** Fixed:
   - the `isOld0` revocation forgery (critical);
@@ -212,7 +213,7 @@ a forged, never-issued, other-holder or other-issuer credential after the round-
   - the gas margin on anchors;
   - sparse-array and unknown-policy input handling;
   - several reporting inaccuracies.
-  These round-3 fixes were verified by the suite and tests above, but not by a further independent round.
+  These round-3 fixes were verified by the suite and tests above, but not by a further review round.
 
 ## What v3 does not solve
 

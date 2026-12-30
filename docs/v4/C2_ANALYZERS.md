@@ -44,8 +44,8 @@ Picus runs (wall-clock limit set by `timeout`):
 
 ## Follow-ups
 
-- Linux CI job with cvc5 finite-field Picus once the private repository exists (HANDOFF
-  Approvals A1); rerun `--strong` there without the Windows z3 limit.
+- A Linux CI job with cvc5 finite-field Picus, to rerun `--strong` without the Windows z3
+  limit.
 - A Picus harness that exposes the gadget's decision as an output would turn the default
   check into a meaningful one; not done in this round (tool research, not needed for v4,
   whose IMT gadget replaces the SMT).

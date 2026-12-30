@@ -1,6 +1,6 @@
 # Mopro CLI project config for the PQ-Identity v4 phone kit (docs/v4/PHONE_PROTOCOL.md).
 #
-# Pinned CLI: mopro-cli 0.3.7 (research/TOOLS_iris_rules_and_feasibility.md, section 2.10).
+# Pinned CLI: mopro-cli 0.3.7.
 # Field names follow the Config struct of mopro cli/src/config.rs (build_mode, target_adapters,
 # target_platforms, ios, android, react_native, update, auto_update), read on 2026-09-27 from
 # https://raw.githubusercontent.com/zkmopro/mopro/main/cli/src/config.rs [VERIFY against the

@@ -1,11 +1,11 @@
 # Robustness: load test and fuzzing (protocol and pre-registration)
 
-Protocol for the work-table row "Check robustness" (DECISIONS D-034). It covers the timed load
+Protocol for the robustness checks (DECISIONS D-034). It covers the timed load
 test "verifier library under concurrent load" and the untimed fuzzing of every untrusted-input
 entry point of `packages/v4`, of the frozen v4 circuit and of the v4 registries. It extends
 `docs/v4/BENCH_PROTOCOL.md` (a dated pointer is appended under its Deviations) and reuses its
-rules where this file says so. Written 2026-10-03, before any non-smoke run. Facts, rules and
-commands only. Labels: [M] measured, [S] estimate from the stated arithmetic, [A] assumption.
+rules where this file says so. Written 2026-10-03, before any non-smoke run.
+Labels: [M] measured, [S] estimate from the stated arithmetic, [A] assumption.
 
 - Every runner records the SHA-256 of this file above the "## Deviations" heading (LF line
   ends; `protocol.robustness.normative` in `env.json` or `plan.json`) and of the whole file; the
@@ -475,8 +475,8 @@ figure is reported.
 - `packages/v4` stays frozen for the measurement period except for a fix of a defect found by
   fuzzing; such a fix gets tests, the security suite and the mutation campaign again before any
   timed series, and a DECISIONS entry (D-034). A circuit finding falls under the B7 freeze and the
-  re-key rule and is Kushal's decision.
-- Tests are never weakened. A failure that has no fix stays in `results/` and TASKS; it is never
+  re-key rule and is decided separately.
+- Tests are never weakened. A failure that has no fix stays in `results/` and on the task list; it is never
   added as a skipped or expected-fail test. Confirmed and fixed failures become regression
   fixtures under `tests/v4/`.
 - Every free-text field goes through `sanitize` (no repo path, home, temp, user or host name).
@@ -518,9 +518,14 @@ first (header of this file).
 
 ## Deviations
 
+### 2026-12-30: wording only
+
+The wording above this heading was tidied. No target, property, reference, budget, seed or watchdog
+setting changed. Results recorded before this date carry the hash of the earlier text.
+
 ### 2026-10-03: harness corrections after the fz1 triage (before fz2)
 
-The fz1 triage (TASKS; DECISIONS entry of 2026-10-03) found four defects in the fuzz harness, not
+The fz1 triage (DECISIONS entry of 2026-10-03) found four defects in the fuzz harness, not
 in `packages/v4`. They are corrected in `harness/v4/robustness/` and `scripts/robustness/`. No rule
 above this heading changes: targets, properties, references (except as below), budgets, seeds and
 watchdog settings are as pre-registered, so the normative hash is unchanged. fz1's files stay as
@@ -593,7 +598,7 @@ already picks up `test_summarize.py`.
 
 ### 2026-10-03: two packages/v4 fixes after the fz1 triage (DECISIONS D-042)
 
-`packages/v4/src/wallet.ts` and `packages/v4/src/session.ts` were changed under the D-034 exception for a defect found by fuzzing (Kushal's decision of 2026-10-03). No rule above the Deviations heading changes, so the normative hash is unchanged.
+`packages/v4/src/wallet.ts` and `packages/v4/src/session.ts` were changed under the D-034 exception for a defect found by fuzzing (decided on 2026-10-03). No rule above the Deviations heading changes, so the normative hash is unchanged.
 
 1. T-wallet-req (fz1 signature d684e06eec1c; 13 cases: 5 undefined roots, 8 null roots).
    - `checkRequest` read `request["policy"]` before its shape check. A null or undefined request

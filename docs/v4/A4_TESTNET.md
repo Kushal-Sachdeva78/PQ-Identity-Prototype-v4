@@ -1,7 +1,7 @@
-# Approval A4: the end-to-end series on a public testnet, and on a device
+# The end-to-end series on a public testnet, and on a device
 
-Steps for Kushal. operator never transacts on a public network (docs/BENCHMARK_POLICY.md), so Kushal starts
-both runs described here himself. Protocol: `docs/v4/E2E.md` (sections 11 and 15). Labels: [M]
+How to run the two series below. Both are started by hand, and the testnet run also needs an
+interactive terminal. Protocol: `docs/v4/E2E.md` (sections 11 and 15). Labels: [M]
 measured, [S] estimate from the stated arithmetic, [A] assumption, [VERIFY] check before relying
 on it.
 
@@ -34,8 +34,8 @@ the lower bound labelled "loopback, same host".
    Pick an `--endpoint-label` that contains no part of the URL's host name (for example
    `sepolia-a` rather than the provider's name when the host is `<name>.example.com`): every
    record carries the label and the secret scan would stop the run.
-5. On the laptop: the WSL clone `~/pqid-v4` at the commit that contains this harness (operator
-   fast-forwards it), and the key spec of the ceremony key (D-034; or use `--allow-dev-key`, which
+5. On the laptop: the WSL clone `~/pqid-v4`, fast-forwarded to the commit that contains this
+   harness, and the key spec of the ceremony key (D-034; or use `--allow-dev-key`, which
    labels every record "dev key").
 
 ## 3. Costs [S]
@@ -107,7 +107,7 @@ unset PQID_E2E_RPC_URL PQID_E2E_FUNDER_KEY
   funding transfer that is still pending when the sweep runs is not swept (its value arrives on a
   role account whose key is gone); the funder's own pending deploy or funding transaction only
   costs its gas when it is mined later.
-- Afterwards, tell operator that it finished. Nothing else to send: the results are in
+- Afterwards there is nothing to copy by hand: the results are in
   `results/v4/e2e/e2e_cold_testnet/` and `e2e_warm_testnet/` in the Windows repository.
 
 ## 5. Privacy notes
@@ -131,12 +131,12 @@ unset PQID_E2E_RPC_URL PQID_E2E_FUNDER_KEY
   anonymised IRIS export (recommended), or use a faucet without sign-in.
 - The RPC provider sees your IP address and every request (which registry is read, when).
 
-## 6. Devices (D-031 K3)
+## 6. Devices (D-031)
 
 Emulation is never a device measurement: the orchestrator refuses a non-smoke run when the process
 architecture disagrees with the CPU the OS reports, and a non-x64 run needs `--device-label`. A
-GitHub-hosted arm64 runner (after approval A2) is a virtual machine; its runs would be labelled
-"CI VM, not a phone". Device results stay out of IRIS submission material until you decide.
+GitHub-hosted arm64 runner is a virtual machine; its runs would be labelled
+"CI VM, not a phone". Device results stay out of the IRIS submission material.
 
 ### 6a. Apple Silicon Mac or ARM64 Linux board (the full series)
 
@@ -148,7 +148,7 @@ Install:
    with it before it packs them, and refuses to start without it).
 3. Foundry's anvil 1.5.1 for the device (the darwin_arm64 or linux_arm64 asset of the v1.5.1
    release; check the asset's published sha256 [VERIFY the asset name]). Note its path.
-4. A clone of the private repository at the e2e commit (`git clone`, `git checkout <commit>`), then
+4. A clone of this repository at the commit to measure (`git clone`, `git checkout <commit>`), then
    `npm ci` in it.
 
 Run (repository root on the device; first a short smoke check, then the series):
@@ -165,11 +165,11 @@ bash scripts/e2e/device_run.sh --label <id> --device-label "<model, RAM>" --anvi
 - On a Mac, prefix the second command with `caffeinate -i` so the Mac does not sleep; keep it on
   the charger (the AC rule reads `pmset -g batt`). A board on mains counts as AC.
 - Duration [S]: 30 cold runs x about 10.5 min = about 5.3 h, plus about 25 min warm.
-- Send back the two files it prints: `e2e_device_<id>.tar.gz` and `e2e_device_<id>.tar.gz.sha256`
+- Copy the two files it prints to the laptop: `e2e_device_<id>.tar.gz` and its `.sha256` file
   (results only: schedule, runs, the local chain's dev addresses, logs, and an environment record
   with CPU model, cores, RAM, OS, kernel, Node and OpenSSL versions; no keys). Add a short note:
-  power state, room temperature, anything unusual. operator checks the SHA-256 and the emulation
-  flag and runs `python scripts/e2e/analyze_e2e.py --root results/v4/e2e_device_<id>`.
+  power state, room temperature, anything unusual. On the laptop, check the SHA-256 and the
+  emulation flag, then run `python scripts/e2e/analyze_e2e.py --root results/v4/e2e_device_<id>`.
 
 ### 6b. Android phone (Termux)
 
@@ -196,7 +196,7 @@ unset PQID_E2E_RPC_URL PQID_E2E_FUNDER_KEY
 ```
 
 - The laptop's node over the local network: start Anvil on the laptop bound to its LAN address on
-  port 8790 (this needs a firewall rule and your approval; the runs are labelled "local network,
+  port 8790 (this needs a firewall rule; the runs are labelled "local network,
   another host"), then on the phone, with `PQID_E2E_FUNDER_KEY` set to Anvil's public dev key #0:
 
 ```
@@ -211,7 +211,7 @@ bash scripts/e2e/device_run.sh --label <id> --device-label "<model, RAM>" --allo
   100 % at the start, battery saver off, out of its case on a table, other apps closed, Do Not
   Disturb on, screen on with a fixed brightness, Wi-Fi on (the presentation reads the chain);
   `termux-wake-lock` while it runs [VERIFY]. Record the battery level and room temperature in the
-  note you send back.
+  note kept with the two files.
 
 ### 6c. iPhone
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bootstrap the Linux-native v4 toolchain inside WSL2 Ubuntu (HANDOFF K1).
+# Bootstrap the Linux-native v4 toolchain inside WSL2 Ubuntu.
 # Run from the repo root inside Ubuntu:   bash scripts/wsl/bootstrap_v4.sh
 #
 # What it does (everything except the apt line installs in user space under ~/pqid-native):
@@ -10,8 +10,8 @@
 #   4. prints the environment line the v4 benchmark runner needs:
 #        export PQID_RAPIDSNARK=$HOME/pqid-native/rapidsnark/bin/prover
 # It never calls wsl.exe and never touches the Windows side except reading this repo.
-# Afterwards tell operator "Resume v4": it runs the rapidsnark benchmark series
-# (docs/v4/BENCH_PROTOCOL.md) with PQID_RAPIDSNARK set.
+# Afterwards run the rapidsnark benchmark series (docs/v4/BENCH_PROTOCOL.md) with
+# PQID_RAPIDSNARK set.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 REPO="$(pwd)"

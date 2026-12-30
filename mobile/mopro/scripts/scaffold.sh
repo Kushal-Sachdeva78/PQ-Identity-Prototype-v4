@@ -10,7 +10,7 @@
 # src/bin/*) come from the installed CLI and are not copied into this repo.
 #
 # Needs: mopro-cli (cargo install mopro-cli --version 0.3.7 --locked), python3 >= 3.11.
-# UNTESTED: written on a Windows host without mopro-cli (docs/v4/PHONE_PROTOCOL.md).
+# Not tested yet: never run with mopro-cli (docs/v4/PHONE_PROTOCOL.md).
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"

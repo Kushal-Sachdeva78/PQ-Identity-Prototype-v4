@@ -770,7 +770,7 @@ export function urlCarriesNoSecret(url: string): boolean {
 
 /**
  * The custom endpoint's URL from `--rpc <value>` or `--rpc-env <NAME>` (the hook for a public
- * testnet run that Kushal starts). `--rpc env:NAME` reads the variable NAME; `--rpc <url>` is
+ * testnet run). `--rpc env:NAME` reads the variable NAME; `--rpc <url>` is
  * accepted only for a loopback or local-network URL that cannot carry a secret
  * (urlCarriesNoSecret): an internet URL always comes from the environment, because some
  * providers put the API key in the host name and argv lands in shell history. `--rpc-env NAME`

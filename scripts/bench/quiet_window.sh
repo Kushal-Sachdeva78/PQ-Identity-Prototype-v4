@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Unattended quiet window (TASKS D, E2, E3, E4): every timed measurement, one after another,
-# in the order of docs/v4/BENCH_PROTOCOL.md and PLAN.md. Start it only after the B7 freeze,
-# with nothing else running (no tests, builds, agents or campaigns). Each step writes
+# Unattended quiet window (Phase D, E2, E3, E4): every timed measurement, one after another,
+# in the order of docs/v4/BENCH_PROTOCOL.md. Start it only after the circuit freeze,
+# with nothing else running (no tests, builds or campaigns). Each step writes
 # verification/v4/qw_<step>.log; the step list with exit codes and times goes to
 # verification/v4/quiet_window.log. A failed step is recorded and the next step still runs
 # (each runner guards its own preconditions). While a bench runner holds

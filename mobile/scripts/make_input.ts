@@ -6,7 +6,7 @@ import { publicSignalsOfInputV4, type CircuitInputV4 } from "@pqid/v4/witness";
 import { buildFixtureProofInputV4, V4_FIXTURE } from "../../harness/v4/bench/inputs.ts";
 
 /**
- * Honest v4 circuit input for the phone kit (docs/v4/PHONE_PROTOCOL.md, TASKS E1).
+ * Honest v4 circuit input for the phone kit (docs/v4/PHONE_PROTOCOL.md).
  *
  * The input is the Phase D laptop input: buildFixtureProofInputV4() of
  * harness/v4/bench/inputs.ts, imported read-only. So the phone (native Mopro and Safari)

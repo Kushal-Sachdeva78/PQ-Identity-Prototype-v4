@@ -3,7 +3,7 @@ import { opt } from "../bench/lib.ts";
 import { classifyUrl, estimateSetupCost, findSecrets, redactSecrets, resolveRpcArg, secretNeedles, urlNeedles, urlSha256, SETUP_GAS, type SecretNeedle } from "./lib.ts";
 
 /**
- * Read-only check of a public testnet endpoint before Kushal's run (docs/v4/A4_TESTNET.md).
+ * Read-only check of a public testnet endpoint before the run (docs/v4/A4_TESTNET.md).
  * It SENDS NOTHING: no transaction, no signature. The funder key is read from the environment
  * only to derive its public address; the URL only to call read methods. Neither is printed.
  *

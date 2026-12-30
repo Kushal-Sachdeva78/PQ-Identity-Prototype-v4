@@ -13,7 +13,6 @@
  *   SHA-256 of everything before the KB-JWT (issuer JWT, "~", each disclosure and "~").
  * - Issuer JWT header typ "dc+sd-jwt" and claim "vct" follow SD-JWT VC
  *   (draft-ietf-oauth-sd-jwt-vc-19); iss, iat, exp, vct, cnf are always visible.
- * Facts and section numbers: research/F5d_sdjwt_mdoc_shadowpath.md sections 1.2 to 1.8.
  *
  * Linkability: the issuer-signed JWT (signature, digests, cnf key) is byte-identical in
  * every presentation of one SD-JWT (RFC 9901 Sec. 10.1). Unlinkability across verifiers

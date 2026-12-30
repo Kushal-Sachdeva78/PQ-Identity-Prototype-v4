@@ -88,4 +88,4 @@ python 3.7/experiments/native/analyze.py artifact/out/native-reanalysis
 python 3.7/experiments/native/audit.py artifact/out/native-reanalysis
 ```
 
-Historical hashes describe the original experiment snapshot. Publication comment and metadata normalization may differ, while measurements remain unchanged. Setup pins identify the unchanged cryptographic artifacts; `MANIFEST.sha256.tsv` pins the publication files. A new timing run produces new host-dependent results and is not expected to reproduce every historical decimal exactly.
+Historical hashes describe the original experiment snapshot. Publication comment, message-text and metadata normalization may differ, while measurements remain unchanged. Setup pins identify the unchanged cryptographic artifacts; `MANIFEST.sha256.tsv` pins the publication files. A new timing run produces new host-dependent results and is not expected to reproduce every historical decimal exactly.

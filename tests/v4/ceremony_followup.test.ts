@@ -455,7 +455,7 @@ describe("names, dates, ports and code paths", () => {
 
   it("the record label names only the steps that completed, and says when a run is not a result", () => {
     expect(L.recordLabel("real", "ceremony", ["verify", "keys", "install"])).toBe(
-      "[M] ceremony follow-up (TASKS I): ceremony key: verified (transcript rules, kit audit, snarkjs zkey verify); key checks (proof round trip, same circuit and phase 1 as the dev key, no public-beacon trapdoor); installed on new paths and pinned in its own pins file"
+      "[M] ceremony follow-up: ceremony key: verified (transcript rules, kit audit, snarkjs zkey verify); key checks (proof round trip, same circuit and phase 1 as the dev key, no public-beacon trapdoor); installed on new paths and pinned in its own pins file"
     );
     expect(L.recordLabel("real", "ceremony", [])).toMatch(/no step completed/);
     expect(L.recordLabel("real", "ceremony", ["suite", "mutation"])).toMatch(/C1 security suite re-run with it under the rekey loader; C3 mutation campaign/);

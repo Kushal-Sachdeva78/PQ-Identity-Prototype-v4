@@ -23,7 +23,7 @@ import {
  * - The build used by the dev key and every v4 prover: --O2 --r1cs --wasm --sym --inspect
  *   into circuits/build/v4.
  * - A second compile at --O1 (r1cs only, temp dir, deleted afterwards) records the
- *   constraint count without full linear simplification (TASKS T9).
+ *   constraint count without full linear simplification.
  *
  * Writes circuits/build/v4/circuit_info.json: O2 and O1 counts, public/private input
  * counts, the r1cs SHA-256, the 2^15 ptau fit and the constraint groups found by scanning
@@ -167,7 +167,7 @@ async function main(): Promise<void> {
       nConstraints: infoO1.nConstraints,
       nWires: infoO1.nVars,
       circomSummary: parseSummary(o1.stdout),
-      note: "compiled to a temp dir only to record the count (TASKS T9); the O1 build is not used",
+      note: "compiled to a temp dir only to record the count; the O1 build is not used",
     },
     ptau: {
       power: 15,

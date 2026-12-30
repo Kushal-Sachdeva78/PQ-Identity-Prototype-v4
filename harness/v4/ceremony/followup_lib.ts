@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { rekeyedNames, checkLabel } from "./rekey_rewrite.mjs";
 
 /**
- * Pure helpers of the ceremony follow-up (docs/v4/CEREMONY_FOLLOWUP.md, TASKS I): transcript
+ * Pure helpers of the ceremony follow-up (docs/v4/CEREMONY_FOLLOWUP.md): transcript
  * checks, the snarkjs `zkey verify` log parser, pin-file text that never rewrites an existing
  * entry, install targets, dated output names, the verdict comparisons against the dev-key
  * suite (run 10) and mutation campaign (campaign 5), and the list of series that use the key.
@@ -502,7 +502,7 @@ export function failed(checks: readonly Check[]): Check[] {
 /**
  * The contribution list for records: index, hash, declared role and the coordinator's checks.
  * Names are left out (they are in the transcript and inside the zkey; whether to publish them is
- * the author's decision, and anonymised builds must not carry them).
+ * decided separately, and anonymised builds must not carry them).
  */
 export function contributionsForRecord(t: CeremonyTranscript, external: readonly number[]) {
   return (t.contributions ?? []).map((c) => ({
@@ -828,7 +828,7 @@ export function keyUsers(label: string): KeyUse[] {
     { series: "cmp cold_cmp, warm_cmp (results/v4/cmp/prove/)", where: "Windows snarkJS", keyBefore: "not run yet", afterCeremony: `v4 condition uses the ${label} key`, how: `node --import tsx harness/v4/cmp/inputs.ts ${shellJoin(cmpKeyFlags(label))} (then the same with --check); ${envText} bash scripts/cmp/quiet_window_cmp.sh` },
     { series: "cmp wallet_cmp", where: "Windows", keyBefore: "no key", afterCeremony: "not affected", how: "-" },
     { series: "e2e e2e_cold_wsl, e2e_warm_wsl (results/v4/e2e/)", where: "WSL, loopback Anvil and Besu", keyBefore: "not run yet (D-034: after the ceremony)", afterCeremony: `uses the ${label} key`, how: `scripts/e2e/quiet_window_e2e_wsl.sh --confirm-quiet --key-spec ${keySpecRel(label)} (started from Windows as docs/v4/E2E.md says; the WSL clone needs the key files, the pins file and the key spec at the same commit)` },
-    { series: "e2e testnet and device campaigns", where: "the author (approval A4) / devices", keyBefore: "not run yet", afterCeremony: `use the ${label} key`, how: `--key-spec ${keySpecRel(label)}` },
+    { series: "e2e testnet and device campaigns", where: "public testnet / devices", keyBefore: "not run yet", afterCeremony: `use the ${label} key`, how: `--key-spec ${keySpecRel(label)}` },
     { series: "chain-read campaign (S4 verifier reads)", where: "WSL and Windows", keyBefore: "dev key (D-034: before the ceremony)", afterCeremony: "stays dev, labelled dev; not repeated", how: "-" },
     { series: "robustness load test and fuzzing", where: "Windows", keyBefore: "dev key (D-034: before the ceremony)", afterCeremony: "stays dev, labelled dev; not repeated", how: "-" },
     { series: "E4 verifier throughput (results/v4/scale/)", where: "Windows", keyBefore: "dev key", afterCeremony: "stays dev; not repeated", how: "-" },
@@ -1278,7 +1278,7 @@ export function recordLabel(kind: RunKind, label: string, ran: readonly string[]
     return `[M] ${FIXCHECK_RUN_LABEL}, ${DEV_KEY_TEXT}${partial ? `, PARTIAL (${partial})` : ""}: ${parts.length ? parts.join("; ") : "no step completed"}`;
   }
   const parts = ran.map((s) => STEP_TEXT[s]).filter((x): x is string => typeof x === "string");
-  return `[M] ceremony follow-up (TASKS I): ${label} key${parts.length ? `: ${parts.join("; ")}` : ": no step completed"}`;
+  return `[M] ceremony follow-up: ${label} key${parts.length ? `: ${parts.join("; ")}` : ": no step completed"}`;
 }
 
 /** Label of the mutation table of a run; a post-fix rerun with --only says PARTIAL and names the defences. */

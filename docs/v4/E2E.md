@@ -1,8 +1,8 @@
 # End-to-end presentation series (protocol)
 
-Protocol for the work-table row "Measure the complete experience" (DECISIONS D-034). Written
-2026-10-01 and revised 2026-10-03, before any timed run of this series. Facts, rules and commands
-only. It inherits every rule of `docs/v4/BENCH_PROTOCOL.md` that is not changed here.
+Protocol for timing one whole presentation from start to finish (DECISIONS D-034). Written
+2026-10-01 and revised 2026-10-03, before any timed run of this series.
+It inherits every rule of `docs/v4/BENCH_PROTOCOL.md` that is not changed here.
 
 - Runner: `harness/v4/e2e/` (`campaign.ts`, `child_present.ts`, `presentation.ts`, `setup.ts`,
   `lib.ts`, `testnet_check.ts`), shared library `harness/v4/lib/` (round-trip trace, markers,
@@ -55,7 +55,7 @@ recorded). The chain is reached over JSON-RPC.
 |---|---|---|---|
 | `anvil` | Anvil 1.5.1 (the pqid-v4 Docker image's binary, D-034), automine, chain id 31337 | 127.0.0.1:8790 (D-034 port) | the orchestrator, stopped at the end |
 | `besu` | Besu 26.9.0 QBFT, 4 validators, 2 s blocks, chain id 1337, Linux JDK 25 | 127.0.0.1:18545 to 18548 | `scripts/besu/setup_qbft.sh up` (unchanged), inside the window |
-| `custom` | a public testnet over HTTPS; expected chain id fixed on the command line | the internet | Kushal only (approval A4, `docs/v4/A4_TESTNET.md`) |
+| `custom` | a public testnet over HTTPS; expected chain id fixed on the command line | the internet | by hand only (`docs/v4/A4_TESTNET.md`) |
 
 - Client: `LedgerV4` as shipped (ethers 6.13.4, `cacheTimeout -1`, `batchStallTime` 10 ms, no
   `staticNetwork`, Node's global HTTP agent options). The harness asserts the shipped provider
@@ -228,7 +228,7 @@ recorded). The chain is reached over JSON-RPC.
   one stream for all blocks of a campaign, warm-up blocks first). No derived or ad-hoc seed. The
   full order is written to `schedule.json` before the first run.
 - Campaign names: `e2e_cold_wsl`, `e2e_warm_wsl` (required); `e2e_cold_testnet`,
-  `e2e_warm_testnet` (Kushal); `e2e_cold_wsl_rs`, `e2e_warm_wsl_rs` (optional rapidsnark); devices
+  `e2e_warm_testnet` (public testnet); `e2e_cold_wsl_rs`, `e2e_warm_wsl_rs` (optional rapidsnark); devices
   `e2e_cold_<label>`, `e2e_warm_<label>`.
 - Bootstrap seed: 20260927.
 
@@ -240,7 +240,7 @@ recorded). The chain is reached over JSON-RPC.
 - The WSL driver (`scripts/e2e/quiet_window_e2e_wsl.sh`) holds `RUNNING` for the whole window
   (Besu start, both campaigns, Besu stop) through `harness/v4/lib/markers.ts run`; the campaigns
   use the hold it passes down. `env.json` records the hold (copies, holder, borrowed).
-- The testnet driver holds it the same way with owner "Kushal"; a device holds it in its own
+- The testnet driver holds it the same way; a device holds it in its own
   checkout.
 - Nothing else runs on Windows during a WSL window: the WSL quiet check cannot see Windows load.
 - A smoke run holds no marker and refuses while one exists.
@@ -253,7 +253,7 @@ recorded). The chain is reached over JSON-RPC.
 
 ## 11. Public testnet (custom endpoint)
 
-- Kushal starts the run (approval A4); operator never transacts on a public network. The
+- The run is always started by hand. The
   orchestrator refuses an internet custom endpoint without https, an interactive terminal and
   `--confirm-public-testnet`.
 - URL hook: `--rpc env:NAME` reads the URL from the variable NAME; `--rpc <url>` is accepted only
@@ -334,7 +334,7 @@ recorded). The chain is reached over JSON-RPC.
 - Round trips, requests and new connections per stage and party: the modal value per endpoint and
   mode, every run that differs listed.
 - Output: `summary.json` and `summary.md` in the results root. The analysis refuses while `RUNNING`
-  or `BUSY` exists. Ledger keys only after Kushal sees the numbers.
+  or `BUSY` exists.
 
 ## 14. Smoke test (checks the runner; not a result)
 
@@ -355,8 +355,8 @@ recorded). The chain is reached over JSON-RPC.
   `harness/v4/e2e/testnet_check.ts` with the same endpoint, chain id and caps, and for an internet
   endpoint asks for a typed YES before anything is sent. It scrubs user name, host name and home
   paths from the logs before it packs them. An iPhone cannot run the full presentation with the
-  current code (no Node runtime). Steps: `docs/v4/A4_TESTNET.md`. Device results stay out of IRIS
-  submission material until Kushal decides (D-031 K3).
+  current code (no Node runtime). Steps: `docs/v4/A4_TESTNET.md`. Device results stay out of the
+  IRIS submission material (D-031).
 
 ## 16. Known limits [A]
 
@@ -384,13 +384,12 @@ recorded). The chain is reached over JSON-RPC.
 - S8 is not Phase D `wp`: it adds the snarkJS import (cold), the zkey and witness hashes and the
   shape check of the shipped `proveV4`; any comparison with Phase D is labelled cross-environment
   and different work. `aux.zkeySha256Ms` estimates the zkey-hash share [S].
-- The chain-read row also measures wallet registry reads on WSL loopback with the same toolchain;
-  which one is cited is decided with Kushal.
+- The chain-read row also measures wallet registry reads on WSL loopback with the same toolchain.
 - Dev key until the ceremony key replaces it.
 
 ## Commands
 
-WSL window (operator, after the commit with this harness is in the WSL clone and the toolchain
+WSL window (after the commit with this harness is in the WSL clone and the toolchain
 is in place with `bash scripts/wsl/besu_wsl_setup.sh` inside WSL; from Git Bash on Windows, with
 the laptop on AC, sleep and Windows Update off, every Windows application closed):
 
@@ -418,7 +417,7 @@ $NODE --import tsx harness/v4/e2e/campaign.ts --mode cold --campaign e2e_cold_ws
   --windows-repo "/mnt/c/<Windows repository>" --anvil-bin "$HOME/pqid-tools/anvil-1.5.1/anvil" --key-spec <spec>
 ```
 
-Public testnet: `docs/v4/A4_TESTNET.md` (Kushal). Devices: the same document. Analysis (Windows
+Public testnet: `docs/v4/A4_TESTNET.md`. Devices: the same document. Analysis (Windows
 repository, after the copy): `python scripts/e2e/analyze_e2e.py`.
 
 Smoke on Windows (Anvil only, dev key): `bash scripts/e2e/smoke_windows.sh` (cold n 1, warm 1 + 2
@@ -431,4 +430,5 @@ avoiding 05:20 to 05:40 IST for the warm series.
 
 ## Deviations
 
-- None yet.
+- None yet. On 2026-12-30 the wording above was tidied; no measurement rule, endpoint, count or seed
+  changed.

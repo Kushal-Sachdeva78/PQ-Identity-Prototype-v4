@@ -445,8 +445,7 @@ describe("--dev-rerun labels", () => {
     expect(lines[helpEnd]?.startsWith("#")).toBe(false);
     const doc = fs.readFileSync(repo("docs/v4/CEREMONY_FOLLOWUP.md"), "utf8");
     for (const s of ["--dev-rerun", "post-fix rerun (D-034)", "dev key", "results/v4/fixcheck/", "verification/v4/fixcheck_"]) expect(doc, s).toContain(s);
-    expect(doc).not.toContain("\u2014");
-    expect(doc).not.toContain("\u2013");
+    expect([...doc].every((c) => c.charCodeAt(0) < 128)).toBe(true); // plain ASCII
   });
 });
 

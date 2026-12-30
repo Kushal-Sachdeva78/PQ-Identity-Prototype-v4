@@ -1,7 +1,7 @@
-# Phone kit (TASKS E1)
+# Phone kit
 
-Protocol, definitions and every step: `docs/v4/PHONE_PROTOCOL.md`. Longfellow facts:
-`packs/E1_longfellow_comparison.md`. Two paths, always reported separately: native (Mopro) and
+Protocol, definitions and every step: `docs/v4/PHONE_PROTOCOL.md`.
+Two paths, always reported separately: native (Mopro) and
 Safari (snarkJS). Dev key until the ceremony.
 
 | Folder / file | Purpose | Runs on | Tested here (Windows, 2026-09-27) |
@@ -27,5 +27,5 @@ bash mobile/mopro/scripts/build_bindings.sh mobile/mopro/_work/pqid_v4_mopro dev
 python mobile/scripts/phone_summary.py
 ```
 
-CI: `.github/workflows/ios-mopro.yml`, manual only, after HANDOFF Approval A1 (simulator; no
+CI: `.github/workflows/ios-mopro.yml`, manual only (simulator; no
 phone numbers).

@@ -37,7 +37,7 @@ import { REPO_ROOT, sanitize, utcNow, opt, flag } from "../bench/lib.ts";
  * Windows command resolution (`run`, `exec-if-free`): the command is resolved through PATH and
  * PATHEXT before the marker is taken and spawned by its absolute path. A command that starts
  * WSL (wsl.exe, or the bash.exe launcher in System32 or WindowsApps, which a plain `bash`
- * finds first from PowerShell) is refused: v4 code never calls wsl.exe (docs/BENCHMARK_POLICY.md). Run the
+ * finds first from PowerShell) is refused: v4 code never calls wsl.exe. Run the
  * driver from Git Bash or pass the absolute path of Git's bash.exe.
  */
 
@@ -51,7 +51,7 @@ export const MARKER_REL: Readonly<Record<MarkerKind, string>> = Object.freeze({
 });
 
 export const MARKER_RULE: Readonly<Record<MarkerKind, string>> = Object.freeze({
-  RUNNING: "timed series active (D-034): only file editing and web research (docs/BENCHMARK_POLICY.md); every runner refuses to start",
+  RUNNING: "timed series active (D-034): no builds, tests, analyses or other heavy work (docs/BENCHMARK_POLICY.md); every runner refuses to start",
   BUSY: "untimed CPU-heavy work active (D-034): no timed series and no other heavy work may start; every runner refuses to start",
 });
 
@@ -69,7 +69,7 @@ export interface MarkerRecord {
   campaign: string;
   /** Repo-relative script path or a short label of the runner. */
   runner: string;
-  /** Optional label of who started it (for example "operator" or "Kushal"); never a user name read from the OS. */
+  /** Optional label of who started it (for example "operator"); never a user name read from the OS. */
   owner: string | null;
   note: string | null;
   startedUtc: string;
@@ -604,7 +604,7 @@ async function runChild(file: string, args: readonly string[], env: NodeJS.Proce
 function commandOrExit(cmd: readonly string[]): string | number {
   const res = resolveSpawnCommand(cmd[0] as string);
   if (res.kind === "refused") {
-    console.error(sanitize(`markers.ts: refusing to start ${res.file}: ${res.reason}. v4 code never calls wsl.exe (docs/BENCHMARK_POLICY.md); run from Git Bash or pass the absolute path of Git's bash.exe.`));
+    console.error(sanitize(`markers.ts: refusing to start ${res.file}: ${res.reason}. v4 code never calls wsl.exe; run from Git Bash or pass the absolute path of Git's bash.exe.`));
     return 2;
   }
   if (res.kind === "not-found") {

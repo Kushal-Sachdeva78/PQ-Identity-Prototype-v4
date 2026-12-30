@@ -1,10 +1,10 @@
-# Ceremony follow-up: replacing the development key (TASKS I)
+# Ceremony follow-up: replacing the development key
 
-What operator runs after Kushal's multi-party ceremony (`ceremony/HANDOFF_STEPS.md`). Written
-2026-10-01 to 2026-10-03, before the ceremony. Facts, rules and commands only.
+What to run after the multi-party ceremony (`ceremony/HANDOFF_STEPS.md`). Written
+2026-10-01 to 2026-10-03, before the ceremony.
 
-- Kit and the ceremony itself: `ceremony/README.md`, `ceremony/HANDOFF_STEPS.md` (Kushal runs them;
-  operator contacts no one and publishes nothing).
+- Kit and the ceremony itself: `ceremony/README.md`, `ceremony/HANDOFF_STEPS.md` (run by hand
+  by the coordinator; the follow-up contacts no one and publishes nothing).
 - Entry: `scripts/ceremony/followup.sh` (Git Bash, Windows host). Driver:
   `harness/v4/ceremony/followup.ts`. Pure rules: `harness/v4/ceremony/followup_lib.ts`. Key checks in
   a child process: `harness/v4/ceremony/key_checks.ts`. Rekey loader: `harness/v4/ceremony/rekey.mjs`
@@ -20,7 +20,7 @@ What operator runs after Kushal's multi-party ceremony (`ceremony/HANDOFF_STEPS.
 | Check | How | Expected |
 |---|---|---|
 | Ceremony finished | `ceremony/v4/final/` | `ceremony_transcript.json`, `credential_auth_v4_final.zkey`, `verification_key.json`, `Groth16Verifier.sol` (HANDOFF_STEPS step 4) |
-| At least three contributors, including one external | transcript, plus Kushal's answer | 3 or more non-beacon contributions under 3 or more distinct names; Kushal names the index of each contribution made by a person outside the project on their own computer (`--external 2` or `--external 2,3`) |
+| At least three contributors, including one external | transcript, plus the coordinator's declaration | 3 or more non-beacon contributions under 3 or more distinct names; the coordinator names the index of each contribution made by a person outside the project on their own computer (`--external 2` or `--external 2,3`) |
 | Kit audit passed | HANDOFF_STEPS step 5 | `[audit] ALL CHECKS PASSED` |
 | Check-only run passed | `followup.sh --check-only --external <i>` | `followup.sh: PASS` (or REVIEW with only warnings a person has looked at) |
 | Follow-up code committed | the driver checks `git status` (read only) | nothing uncommitted under `followup_lib.ts` `CODE_PATHS`; otherwise the real run refuses |
@@ -29,8 +29,8 @@ What operator runs after Kushal's multi-party ceremony (`ceremony/HANDOFF_STEPS.
 | Ports free | 127.0.0.1 | 8800 and the defence ports of the selected steps; the preflight probes them and refuses before writing anything |
 | Dry run passed on the same commit | see "Dry run" | `followup.sh: PASS` |
 
-- The transcript cannot show who is outside the project. The external count rests on Kushal's
-  declaration [A]; the record says so (`options.externalSource`).
+- The transcript cannot show who is outside the project. The external count rests on the
+  coordinator's declaration [A]; the record says so (`options.externalSource`).
 - Distinct names are a floor, not proof of distinct people: names are compared trimmed,
   whitespace-collapsed and case-folded, and only the count is recorded.
 
@@ -224,7 +224,7 @@ unverified key is never installed, and the suite and mutation steps never run af
 | cmp `cold_cmp`, `warm_cmp` | Windows snarkJS | not run yet | v4 condition with the ceremony key |
 | cmp `wallet_cmp` | Windows | no key | not affected |
 | e2e `e2e_cold_wsl`, `e2e_warm_wsl` | WSL, loopback Anvil and Besu | not run yet (D-034: after the ceremony) | ceremony key |
-| e2e testnet and device campaigns | approval A4, devices | not run yet | ceremony key |
+| e2e testnet and device campaigns | public testnet, devices | not run yet | ceremony key |
 | chain-read campaign (S4 verifier reads) | WSL and Windows | dev key (D-034: before the ceremony) | stays dev, labelled dev; not repeated |
 | robustness load test and fuzzing | Windows | dev key (D-034: before the ceremony) | stays dev, labelled dev; not repeated |
 | E4 verifier throughput (`results/v4/scale/`) | Windows | dev key | stays dev; not repeated |
@@ -422,16 +422,13 @@ bash scripts/ceremony/followup.sh --dev-rerun
 
 ## Open points
 
-1. `ceremony/README.md` does not say "at least three contributors, including one external" in
-   one place: the Roles table says "3 or more people", the outside contributor appears only in the
-   timeline and in HANDOFF_STEPS. Wording fix proposed to Kushal.
-2. `ceremony/HANDOFF_STEPS.md` step 7 says the key is pinned in `setup/pins_v4.json`; it goes to the
-   new `setup/pins_v4_ceremony.json`, and operator needs the external contribution indexes.
-3. Anonymised export and snapshot: `artifact/export_public.py` keeps `setup/out/v4/` and the exact
-   path `setup/pins_v4.json`; the installed transcript copy and the zkey carry contributor names,
-   and `setup/pins_v4_ceremony.json` and `setup/key_spec_v4_ceremony.json` (which pin the key and
-   which the cmp and e2e commands need) are not in its allow-list or in the snapshot list of
-   `scripts/snapshot/make_snapshot.py`. Decide both together before the next export.
+1. Closed: the Roles table of `ceremony/README.md` says "at least three, including at least one
+   external".
+2. Closed: `ceremony/HANDOFF_STEPS.md` step 7 names the new `setup/pins_v4_ceremony.json` and asks
+   for the external contribution indexes.
+3. Anonymised copies: the installed transcript copy and the zkey carry contributor names, and
+   `setup/pins_v4_ceremony.json` and `setup/key_spec_v4_ceremony.json` pin that key. Choose which
+   of these files an anonymised copy may contain before one is made.
 4. The suite's fixed "dev key" label text and the dev beacon of route T1 (frozen harness).
 5. No runner for the WSL v4 Phase D repeat with a non-dev key: the Phase D runners name the dev
    key (`harness/v4/bench/lib.ts`, `inputs.lock.json`), and the cmp runners are snarkJS on Windows.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# H1 (TASKS H1): STARK zkVM prototype with ML-DSA-44 verification inside the proof.
+# H1: STARK zkVM prototype with ML-DSA-44 verification inside the proof.
 # Runs inside WSL2 Ubuntu from the repository root, in user space (no sudo):
 #   1. rustup (stable) and the RISC Zero toolchain via rzup, if missing
 #   2. the official project template (cargo risczero new) in stretch/h1/project, with the guest

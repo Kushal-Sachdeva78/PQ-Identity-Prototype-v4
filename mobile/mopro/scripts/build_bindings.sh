@@ -9,7 +9,7 @@
 #
 # The Rust side is always built in release mode (the proving code); the Swift app's build
 # configuration is chosen in Xcode (use Release for device timing, docs/v4/PHONE_PROTOCOL.md).
-# UNTESTED: written on a Windows host without Xcode or mopro-cli.
+# Not tested yet: never run with Xcode or mopro-cli.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"

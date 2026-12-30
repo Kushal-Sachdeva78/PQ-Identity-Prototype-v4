@@ -100,7 +100,7 @@ sum of separately measured medians is presented as a full trace.
 exclusive quiet interval. Outputs are appended only into a
 new `3.7/experiments/native/runs/<UTC>-<mode>/` folder. `analyze.py` is run only after
 the series and timing marker are released. A local `RUNNING` marker coordinates
-this follow-up; the parent also enforces repository-wide benchmark exclusivity.
+this follow-up; only one benchmark runs in the repository at a time.
 
 ## Deviations
 
@@ -118,3 +118,5 @@ adapter was added before any measured run. The failure is itself an integration
 result and remains reportable; the later variant must not be called a passed
 shipped-native path. The adapter records only its input/output key names and action,
 never witness material or proof coordinates.
+
+On 2026-12-30 the wording above was tidied; no rule, count or setting changed.

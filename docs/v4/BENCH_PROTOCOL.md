@@ -242,15 +242,15 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
 
 ## Deviations
 
-- 2026-09-27: the series run earlier than PLAN.md's schedule (the freeze came earlier); the order
+- 2026-09-27: the series run earlier than planned (the freeze came earlier); the order
   is unchanged: inputs, warm (v2, v3, v4), cold v4, then the E2, E3 and E4 quiet-window
   measurements, then cold v2/v3, then analysis, all from `scripts/bench/quiet_window.sh`.
 - rapidsnark is unavailable on this host (DECISIONS D-002): its conditions are recorded as
   blocked by the runners, not measured; every analysed number is snarkJS.
 - The inputs' fixture calendar is fixed (`V4_FIXTURE.today` 2026-09-27), so the v4 input is a
   true statement on that date whatever day the series runs; proving time does not depend on it.
-- 2026-09-29: rapidsnark became available in WSL2 Ubuntu 24.04 on the same laptop (HANDOFF K1,
-  DECISIONS D-031; rapidsnark v0.0.8 commit 81eddf1 built by docker/provision-wsl.sh). Two
+- 2026-09-29: rapidsnark became available in WSL2 Ubuntu 24.04 on the same laptop (DECISIONS
+  D-031; rapidsnark v0.0.8 commit 81eddf1 built by docker/provision-wsl.sh). Two
   further campaigns run there under this protocol: `warm_wsl` (v2, v3, v4 x snarkJS and
   rapidsnark, interleaved blocks) and `cold_rs_wsl` (v2, v3, v4 x rapidsnark, 30 cold runs each).
   They are analysed on their own (`results/v4/bench_wsl/`), so every ratio inside that summary
@@ -370,7 +370,7 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
   DECISIONS D-034 (one RUNNING marker in the Windows repository; nothing else runs on Windows during
   a WSL window).
 
-- 2026-10-03: chain-read campaign (work-table row "Check the chain-read bottleneck", DECISIONS
+- 2026-10-03: chain-read campaign (DECISIONS
   D-034). Protocol addendum: `docs/v4/CHAINREAD.md`. Every env.json records that file's hash above
   its own "Deviations" heading and its whole-file hash, next to this file's hashes. Campaigns:
   - `cr_wsl`: WSL2, pinned, primary (harness CPU 0, Anvil CPU 1, Besu JVMs CPUs 4-7; every thread's
@@ -421,19 +421,19 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
   untimed and hold `results/v4/BUSY`. Their per-call times are slow-input flags, not timings. Smoke
   output under `results/v4/robustness/_smoke/` is never quoted.
 
-- 2026-10-03: end-to-end presentation series (DECISIONS D-034 work-table row "Measure the complete
-  experience"). Protocol: `docs/v4/E2E.md` (written 2026-10-01, revised 2026-10-03, before any timed
+- 2026-10-03: end-to-end presentation series (DECISIONS
+  D-034). Protocol: `docs/v4/E2E.md` (written 2026-10-01, revised 2026-10-03, before any timed
   run of the series; its normative SHA-256 is recorded next to this file's in every e2e env.json).
   Runner `harness/v4/e2e/`, drivers `scripts/e2e/`, analysis `scripts/e2e/analyze_e2e.py`. Results:
   `results/v4/e2e/` (WSL2 with the D-034 toolchain only) and `results/v4/e2e_device_<label>/`
-  (devices). Steps for Kushal: `docs/v4/A4_TESTNET.md`. The series inherits this protocol except
+  (devices). Steps: `docs/v4/A4_TESTNET.md`. The series inherits this protocol except
   where E2E.md says otherwise:
   - The timed unit is one whole presentation over JSON-RPC (stages S1 to S11, verifier request to
     verifier decision), not proving alone. S8 is the shipped proveV4: in a cold process it includes
     the snarkJS import, and it always includes the zkey and witness hashes and the shape check. It
     is not Phase D wp.
   - Endpoints: Anvil 1.5.1 on 127.0.0.1:8790 and Besu QBFT-4 on 127.0.0.1:18545 to 18548, both
-    labelled "loopback, same host". A public testnet is started by Kushal only (approval A4).
+    labelled "loopback, same host". A public testnet run is started by hand only.
   - Cold means a fresh process per presentation that holds both parties, so both parties are cold
     ("one-process cold"). Warm means one long-lived process ("one-process warm") with one
     uninstrumented control iteration per endpoint per block.
@@ -496,8 +496,8 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
   - Ratios against the campaigns of this file are cross-campaign consistency checks only. The WSL
     cmp campaign is not run (D-034).
 
-- 2026-10-03 (conventions of D-034, 2026-10-01): ceremony key (TASKS I;
-  docs/v4/CEREMONY_FOLLOWUP.md). After Kushal's ceremony, `scripts/ceremony/followup.sh`
+- 2026-10-03 (conventions of D-034, 2026-10-01): ceremony key
+  (docs/v4/CEREMONY_FOLLOWUP.md). After the ceremony, `scripts/ceremony/followup.sh`
   (`harness/v4/ceremony/followup.ts`) first runs a check-only pass (verify and key checks, not a
   result). The real run then verifies the key, installs it on new paths
   (`setup/out/v4/*_ceremony.*`), pins it in the new file `setup/pins_v4_ceremony.json` (label

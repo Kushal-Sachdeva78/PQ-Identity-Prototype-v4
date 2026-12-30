@@ -1,4 +1,4 @@
-// H1 fixture (TASKS H1): an ML-DSA-44 signature, made by Node's OpenSSL exactly as the v4
+// H1 fixture: an ML-DSA-44 signature, made by Node's OpenSSL exactly as the v4
 // issuer signs (packages/v4/src/pqc.ts: pure ML-DSA-44, empty context), over the credential
 // message the zkVM guest rebuilds. The issuer key is a throwaway made here and discarded: the
 // fixture holds only the public key and the signature. The holder secret is a random throwaway.

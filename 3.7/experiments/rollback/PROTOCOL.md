@@ -34,4 +34,4 @@ The launcher hashes this protocol and runner before execution and saves that pre
 
 The local mock clock uses a future, fixed UTC day to avoid midnight and host-date changes. This is a functional fixture, not a claim about natural elapsed time or the current deployment date. Role keys are randomly generated in memory; case selection and expected outcomes are fixed. Source-file and build-artifact hashes, rather than random key bytes, define the reproducible code under test.
 
-The repository's original BUSY/RUNNING markers are read before starting. Per the current user request to keep all experiment writes inside 3.7, this series records its own local marker and never writes an original-results marker. It reports no timing statistic and must not overlap an existing timed run.
+The repository's original BUSY/RUNNING markers are read before starting. All writes of this series stay inside 3.7, so it records its own local marker and never writes an original-results marker. It reports no timing statistic and must not overlap an existing timed run.

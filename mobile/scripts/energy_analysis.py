@@ -2,7 +2,7 @@
 """Energy per proof from a power trace and proof markers (docs/v4/PHONE_PROTOCOL.md, "Energy").
 
 The instrument, its sampling rate, units and the way proof start/end are placed in the trace
-are the student's lab set-up (all [VERIFY] in the protocol). This script only integrates.
+depend on the lab set-up (all [VERIFY] in the protocol). This script only integrates.
 
 Inputs
   --trace TRACE.csv    power trace. A time column plus either a power column, or a voltage

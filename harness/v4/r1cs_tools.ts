@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { REPO_ROOT } from "@pqid/common/paths";
 
 /**
- * R1CS-level tooling for the v4 security suite (prompt section 5, "fail at R1CS level").
+ * R1CS-level tooling for the v4 security suite (attacks must fail at R1CS level).
  *
  * The attacker does not use the reference witness generator. It builds its witness with
  * its OWN generator: the v4 circuit with every `// @check` line removed, compiled at
