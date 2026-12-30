@@ -479,7 +479,7 @@ async function main(): Promise<number> {
   const roots = markerRoots({ ...(o.windowsRepo ? { windowsRepo: o.windowsRepo } : {}), ...(o.smoke ? { allowLocalOnlyInWsl: true } : {}) });
   let marker: MarkerHandle | null = null;
   if (o.smoke) assertMarkersFree(roots, "RUNNING");
-  else marker = acquireMarker({ kind: "RUNNING", campaign: o.campaign, runner: RUNNER, owner: "operator", roots, exitOnSignal: false });
+  else marker = acquireMarker({ kind: "RUNNING", campaign: o.campaign, runner: RUNNER, owner: "local", roots, exitOnSignal: false });
   const markerRecord = marker
     ? {
         kind: marker.kind,

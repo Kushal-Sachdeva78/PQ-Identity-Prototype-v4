@@ -69,7 +69,7 @@ import { compileV3Without } from "./attacker_circuit.ts";
 
 /**
  * v2 vs v3 SECURITY SUITE (review findings 9.1-9.3, plus the findings of the
- * adversarial review of v3 itself).
+ * security review of v3 itself).
  *
  * Every attack runs against the published v2 circuit AND the v3 circuit on the
  * same host, the same local EVM and the same issuers, through the real Verifier
@@ -829,7 +829,7 @@ async function main(): Promise<void> {
       record({
         id: "A6",
         title: "Honest v3 proof with a tampered, foreign, missing or re-encoded root attestation",
-        finding: "v3 verifier checks (v); review setup-1 / verifier-3",
+        finding: "v3 verifier checks (v); v3 review, round 1",
         kind: "attack",
         attempts: [
           await attempt("v3", "attestation epoch changed after signing", async (nonce) => ({
@@ -856,7 +856,7 @@ async function main(): Promise<void> {
       });
     }
 
-    // ------------------------------------------------ A7 DID squatting (review verifier-1)
+    // ------------------------------------------------ A7 DID squatting (v3 review, round 1)
     {
       // Issuer C announces its DID; the attacker registers that DID string with
       // ITS OWN key first; governance later accredits the DID string.
@@ -883,7 +883,7 @@ async function main(): Promise<void> {
       record({
         id: "A7",
         title: "Attacker registers an accredited issuer's DID string with its own key first",
-        finding: "review verifier-1",
+        finding: "v3 review, round 1",
         kind: "attack",
         attempts: [
           await attempt("v3", "self-consistent credential signed by the squatter's key under issuer C's DID", async (nonce) => ({
@@ -1017,7 +1017,7 @@ async function main(): Promise<void> {
       });
     }
 
-    // ------------------------------------ KL1 relay (review critic-2), known limitation
+    // ------------------------------------ KL1 relay (v3 review, round 1), known limitation
     {
       // The attacker opens a session at the verifier and forwards the request
       // unchanged to a victim's honest wallet; the returned proof is valid for
@@ -1027,7 +1027,7 @@ async function main(): Promise<void> {
       record({
         id: "KL1",
         title: "Relay: an intermediary forwards a verifier's request to a victim's honest wallet",
-        finding: "review critic-2 (same in v2)",
+        finding: "v3 review, round 1 (same in v2)",
         kind: "known-limitation",
         attempts: [
           await attempt("v2", "victim's honest wallet answers the relayed request", async (nonce) => ({
@@ -1046,7 +1046,7 @@ async function main(): Promise<void> {
       });
     }
 
-    // -------------------------- PV privacy: identical views, no covert tags (review privacy-*)
+    // -------------------------- PV privacy: identical views, no covert tags (v3 review)
     {
       const names = ["adult", "victim", "filler0", "filler1"];
       const views: Record<Circuit, string[]> = { v2: [], v3: [] };
@@ -1094,7 +1094,7 @@ async function main(): Promise<void> {
       record({
         id: "PV2",
         title: "Issuer tags one holder with re-signed signature bytes for the current root",
-        finding: "review privacy-3; round-2 circuit2-1",
+        finding: "v3 review, rounds 1 and 2",
         kind: "privacy",
         attempts: [
           resigned === w.attestation.signature
@@ -1108,7 +1108,7 @@ async function main(): Promise<void> {
       record({
         id: "PV4",
         title: "Issuer tags one holder through the attestation object or an unanchored root",
-        finding: "round-2 verifier2-2 / privacy2-1 / circuit2-1",
+        finding: "v3 review, round 2",
         kind: "privacy",
         attempts: [
           refused(await attempt("v3", "attestation served with an extra per-holder field", (nonce) =>
@@ -1133,7 +1133,7 @@ async function main(): Promise<void> {
       record({
         id: "PV5",
         title: "Key order of the served attestation does not reach the verifier",
-        finding: "round-2 verifier2-2",
+        finding: "v3 review, round 2",
         kind: "privacy",
         attempts: [{ ...pv5, pass: pv5.accepted && permutedView === views.v3[0], detail: `view identical to other holders': ${permutedView === views.v3[0]}` }],
       });
@@ -1153,7 +1153,7 @@ async function main(): Promise<void> {
       record({
         id: "PV6",
         title: "Issuer re-anchors immediately to give one holder a fresh epoch",
-        finding: "round-2 privacy2-3",
+        finding: "v3 review, round 2",
         kind: "privacy",
         attempts: [
           {
@@ -1189,7 +1189,7 @@ async function main(): Promise<void> {
       record({
         id: "PV7",
         title: "Issuer tags one holder with its own revocation root",
-        finding: "round-3 walletpriv-1 / evidence3-1",
+        finding: "v3 review, round 3",
         kind: "privacy",
         attempts: [
           {
@@ -1214,7 +1214,7 @@ async function main(): Promise<void> {
       record({
         id: "PV8",
         title: "Issuer issues one holder's credential from its own unaccredited per-holder DID",
-        finding: "round-3 walletpriv-2",
+        finding: "v3 review, round 3",
         kind: "privacy",
         attempts: [
           refused(await attempt("v3", "holder's wallet checks the issuer's accreditation before presenting", (nonce) =>
@@ -1310,7 +1310,7 @@ async function main(): Promise<void> {
         record({
           id: "A3",
           title: "Revoked holder tries to keep authenticating",
-          finding: "9.2 (D) + paper A.5 (B, C) + v3 review circuit-1/2 (E, F, G)",
+          finding: "9.2 (D) + paper A.5 (B, C) + v3 review, round 1 (E, F, G)",
           kind: "attack",
           attempts: [
             await attempt("v2", "B: stale opening against the current root", async (nonce) => ({
@@ -1388,7 +1388,7 @@ async function main(): Promise<void> {
       record({
         id: "C2",
         title: "Honest holders keep presenting through open batches and signing windows; refreshed paths work",
-        finding: "control (reviews lifecycle-2, lifecycle2-2)",
+        finding: "control (v3 review, rounds 1 and 2)",
         kind: "control",
         attempts: [
           during,
@@ -1413,7 +1413,7 @@ async function main(): Promise<void> {
       record({
         id: "PV3",
         title: "Holder offered a path to an older root after a newer one is anchored",
-        finding: "reviews privacy-1 / lifecycle-1; round-2 privacy2-2",
+        finding: "v3 review, rounds 1 and 2",
         kind: "privacy",
         attempts: [{ ...stale, pass: stale.outcome === "no proof: honest component refused" }],
       });

@@ -75,7 +75,7 @@ listed so the count is not read as covering it).
 | A3-F | revoked holder | the revoked key's own leaf as low leaf (lowValue = key) | circuit G07 |
 | A3-G | revoked holder | a real leaf that does not bracket the key | circuit G07 |
 | A3-H | revoked holder (added after C3: verifier revRoot was untested) | current statement, valid proof against the pre-revocation revRoot | verifier revRoot |
-| A3-E | (v2/v3 revocation-gadget route, details under embargo) | not applicable to the IMT; v2/v3 results carried into the matrix | n/a |
+| A3-E | v2/v3 revocation-gadget route (`docs/CIRCUIT_V3.md`) | not applicable to the IMT; v2/v3 results carried into the matrix | n/a |
 
 ## New routes (one or more per new defence)
 | ID | Attacker, goal | Route | Expected layer / check |

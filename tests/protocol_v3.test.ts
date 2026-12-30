@@ -402,7 +402,7 @@ describe("v3 verifier", () => {
   });
 });
 
-describe("attacks v3 closes (review 9.1, 9.2; v3 review verifier-1)", () => {
+describe("attacks v3 closes (review 9.1, 9.2; v3 review, round 1)", () => {
   it("malicious-wallet probe: a never-issued credential yields no proof against the signed root", async () => {
     const attacker = await createWallet();
     const forged = {

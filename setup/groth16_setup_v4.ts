@@ -128,7 +128,7 @@ async function checkPtauCapacity(): Promise<{ needed: number; capacity: number }
   if (needed > capacity) {
     throw new Error(
       `circuit v4 needs ${needed} > 2^${PTAU_POWER} = ${capacity} (nConstraints + nPublic + 1). ` +
-        `The committed ${PTAU_PIN_NAME} is too small. Operator action (not done by this script): ` +
+        `The committed ${PTAU_PIN_NAME} is too small. To do by hand (not done by this script): ` +
         `fetch the Hermez powersOfTau28_hez_final_16.ptau to ${rel(PTAU_16)}, check its SHA-256 ` +
         `against the hash published by the Hermez/iden3 ceremony, pin it, and point this script at it.`
     );

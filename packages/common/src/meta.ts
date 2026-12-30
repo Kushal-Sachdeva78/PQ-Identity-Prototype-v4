@@ -13,8 +13,8 @@ export interface HostMeta {
 }
 
 /**
- * Host metadata embedded into every results/*.json file, per the integrity
- * rules (CPU model, OS build, toolchain versions are mandatory provenance).
+ * Host metadata embedded into every results/*.json file: CPU model, OS
+ * build and toolchain versions, so a number can be traced to its machine.
  */
 export function hostMeta(): HostMeta {
   let osBuild = os.release();

@@ -2,7 +2,7 @@
 # End-to-end presentation series in WSL2: the quiet window of docs/v4/E2E.md ("Commands"),
 # DECISIONS D-034 conventions.
 #
-# Usage, from Git Bash on Windows (the operator's one call into WSL; v4 code never calls wsl.exe):
+# Usage, from Git Bash on Windows (the only call into WSL; v4 code never calls wsl.exe):
 #   MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-24.04 -- bash /mnt/c/<repo>/scripts/e2e/quiet_window_e2e_wsl.sh \
 #       --confirm-quiet --key-spec <repo-relative key spec> [--from STEP] [--cold-only | --warm-only]
 #   ... --allow-dev-key instead of --key-spec: a run labelled "dev key" (D-034 runs this series
@@ -131,7 +131,7 @@ fi
 STAMP_GIVEN=1; [ -n "$STAMP" ] || { STAMP="$(date -u +%Y%m%dT%H%M%SZ)"; STAMP_GIVEN=0; }
 if [ "$SMOKE" = 0 ] && [ "$COPY_ONLY" = 0 ] && [ -z "${PQID_MARKER_TOKEN:-}" ]; then
   exec "$NODE" --import tsx harness/v4/lib/markers.ts run --kind RUNNING --campaign e2e_wsl_window \
-    --runner scripts/e2e/quiet_window_e2e_wsl.sh --owner "operator" --note "end-to-end WSL window $STAMP" \
+    --runner scripts/e2e/quiet_window_e2e_wsl.sh --owner "local" --note "end-to-end WSL window $STAMP" \
     --windows-repo "$WIN" -- "$BASH" "$SELF" "${ORIG_ARGS[@]}" --windows-repo "$WIN" --window-stamp "$STAMP"
 fi
 

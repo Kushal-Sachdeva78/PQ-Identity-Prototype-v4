@@ -413,7 +413,7 @@ async function run(argv: string[]): Promise<void> {
   let release: () => void = () => undefined;
   if (smoke) assertMarkersFree(roots, "BUSY");
   else {
-    const hnd = acquireMarker({ kind: "BUSY", campaign: `robustness/circuit_fuzz/${campaign}`, runner: "harness/v4/robustness/circuit_fuzz.ts", owner: "operator", roots });
+    const hnd = acquireMarker({ kind: "BUSY", campaign: `robustness/circuit_fuzz/${campaign}`, runner: "harness/v4/robustness/circuit_fuzz.ts", owner: "local", roots });
     release = () => hnd.release();
   }
   const log = (s: string) => console.log(`[circuit-fuzz] ${sanitize(s)}`);

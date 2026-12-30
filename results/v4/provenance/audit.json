@@ -37,8 +37,8 @@
    "severity": "warn",
    "paths": [
     "results/v4/analyzers/picus_imt_d4.json",
-    "results/v4/analyzers/picus_[detail withheld, D-030]_fixed.json",
-    "results/v4/analyzers/picus_[detail withheld, D-030]_plain.json",
+    "results/v4/analyzers/picus_smt_harness_fixed.json",
+    "results/v4/analyzers/picus_smt_harness_plain.json",
     "results/v4/analyzers/picus_v2_main.json",
     "results/v4/analyzers/picus_v3_main.json",
     "results/v4/analyzers/picus_v4_main.json"
@@ -166,8 +166,8 @@
   {
    "severity": "info",
    "paths": [
-    "results/v4/analyzers/picus_[detail withheld, D-030]_fixed_strong.json",
-    "results/v4/analyzers/picus_[detail withheld, D-030]_plain_strong.json"
+    "results/v4/analyzers/picus_smt_harness_fixed_strong.json",
+    "results/v4/analyzers/picus_smt_harness_plain_strong.json"
    ],
    "finding": "Empty result files (0 bytes).",
    "evidence": "Tool runs that timed out (docs/v4/C2_ANALYZERS.md).",
@@ -4340,7 +4340,7 @@
    "notes": []
   },
   {
-   "path": "results/v4/analyzers/circomspect_[detail withheld, D-030]_fixed.sarif",
+   "path": "results/v4/analyzers/circomspect_smt_harness_fixed.sarif",
    "status": "tracked",
    "exists": true,
    "sha256": "0691b251815010c4489cde47d61e4931be10bdd88f9eb1630e04ddb9faafb48b",
@@ -4383,7 +4383,7 @@
    ]
   },
   {
-   "path": "results/v4/analyzers/circomspect_[detail withheld, D-030]_plain.sarif",
+   "path": "results/v4/analyzers/circomspect_smt_harness_plain.sarif",
    "status": "tracked",
    "exists": true,
    "sha256": "fe1a5962a1aed1f90b86792ca5575d8a19e7efe0ad3d395caead03a67d1398c4",
@@ -4616,7 +4616,7 @@
    ]
   },
   {
-   "path": "results/v4/analyzers/picus_[detail withheld, D-030]_fixed.json",
+   "path": "results/v4/analyzers/picus_smt_harness_fixed.json",
    "status": "tracked",
    "exists": true,
    "sha256": "44b52224f6ef11c13be71541d0f32c8ec8872f969062842197f5b07bcd4cfa62",
@@ -4677,7 +4677,7 @@
    ]
   },
   {
-   "path": "results/v4/analyzers/picus_[detail withheld, D-030]_fixed_strong.json",
+   "path": "results/v4/analyzers/picus_smt_harness_fixed_strong.json",
    "status": "tracked",
    "exists": true,
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4720,7 +4720,7 @@
    ]
   },
   {
-   "path": "results/v4/analyzers/picus_[detail withheld, D-030]_plain.json",
+   "path": "results/v4/analyzers/picus_smt_harness_plain.json",
    "status": "tracked",
    "exists": true,
    "sha256": "641fc4b8136153549c90d928bca19dc8501023836347275471d1c689edff782f",
@@ -4781,7 +4781,7 @@
    ]
   },
   {
-   "path": "results/v4/analyzers/picus_[detail withheld, D-030]_plain_strong.json",
+   "path": "results/v4/analyzers/picus_smt_harness_plain_strong.json",
    "status": "tracked",
    "exists": true,
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

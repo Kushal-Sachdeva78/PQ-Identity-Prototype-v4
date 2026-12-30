@@ -176,7 +176,7 @@ async function main(argv: string[]): Promise<number> {
   let release: () => void = () => undefined;
   if (smoke) assertMarkersFree(roots, "BUSY");
   else {
-    const h = acquireMarker({ kind: "BUSY", campaign: `robustness/forge/${campaign}`, runner: "harness/v4/robustness/forge_fuzz.ts", owner: "operator", roots });
+    const h = acquireMarker({ kind: "BUSY", campaign: `robustness/forge/${campaign}`, runner: "harness/v4/robustness/forge_fuzz.ts", owner: "local", roots });
     release = () => h.release();
   }
   const build = path.join(os.tmpdir(), `pqid-v4-forge-${randomBytes(4).toString("hex")}`);

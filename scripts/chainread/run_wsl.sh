@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Chain-read campaign in WSL2, the primary pinned campaign (docs/v4/CHAINREAD.md, DECISIONS D-034).
 #
-# Usage, from Git Bash on Windows (the only call into WSL is this one, made by the operator):
+# Usage, from Git Bash on Windows (the only call into WSL):
 #   MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-24.04 -- bash /mnt/c/<repo>/scripts/chainread/run_wsl.sh \
 #       --campaign cr_wsl --confirm-quiet [--from STEP] [--deviation "<text>"] [--allow-source-drift]
 #   ... --campaign smoke_wsl --smoke [--with-besu]
@@ -144,7 +144,7 @@ if [ -z "${PQID_MARKER_TOKEN:-}" ]; then
   KIND=RUNNING; NOTE="chain-read campaign (docs/v4/CHAINREAD.md)"
   [ "$SMOKE" = 1 ] && { KIND=BUSY; NOTE="chain-read smoke (untimed)"; }
   exec "$NODE" --import tsx harness/v4/lib/markers.ts run --kind "$KIND" --campaign "$CAMPAIGN" \
-    --runner scripts/chainread/run_wsl.sh --owner "operator" --note "$NOTE" \
+    --runner scripts/chainread/run_wsl.sh --owner "local" --note "$NOTE" \
     --windows-repo "$WIN" --write explicit-only -- "$BASH" "$SELF" "${ORIG_ARGS[@]}" --windows-repo "$WIN"
 fi
 

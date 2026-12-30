@@ -67,7 +67,7 @@ else
 fi
 [ -d "$WIN_HOME/pqid-tools/dl" ] || die "no pqid-tools/dl in the Windows home (set PQID_WIN_HOME)"
 
-# ------------------------------------------------------------------ 1. JDK 25 (approved download)
+# ------------------------------------------------------------------ 1. JDK 25
 jdk_ok() { [ -x "$JDK_DIR/bin/java" ] && "$JDK_DIR/bin/java" -version 2>&1 | grep -q "\"25.0.4.1\""; }
 if jdk_ok; then
   log "1/3 JDK $JDK_VERSION already in $(tilde "$JDK_DIR")"

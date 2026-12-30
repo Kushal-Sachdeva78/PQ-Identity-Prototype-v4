@@ -85,7 +85,7 @@ if [ "$CONFIRMED" = 0 ]; then
   [ "$answer" = "YES" ] || die "not confirmed; nothing was sent"
   WINARGS=(); [ -n "$WIN" ] && WINARGS=(--windows-repo "$WIN")
   exec "$NODE" --import tsx harness/v4/lib/markers.ts run --kind RUNNING --campaign e2e_testnet_window \
-    --runner scripts/e2e/testnet_window.sh --owner operator --note "public testnet window $STAMP" \
+    --runner scripts/e2e/testnet_window.sh --owner local --note "public testnet window $STAMP" \
     ${WINARGS[@]+"${WINARGS[@]}"} -- "$BASH" "$SELF" "${ORIG_ARGS[@]}" --confirmed-by-prompt --window-stamp "$STAMP"
 fi
 [ -n "${PQID_MARKER_TOKEN:-}" ] || die "internal: --confirmed-by-prompt is set by the script itself under its marker"

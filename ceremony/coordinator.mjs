@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Coordinator for the PQ-Identity Groth16 phase-2 ceremony (snarkjs 0.7.4 from node_modules).
-// Operator guide: ceremony/README.md. Exact steps for the real v4 ceremony: ceremony/HANDOFF_STEPS.md.
+// Guide: ceremony/README.md. Exact steps for the v4 ceremony: ceremony/PROCEDURE.md.
 //
 // Commands (all take --dir <ceremony folder>, default ceremony/v4):
 //   init         r1cs + ptau -> <circuit>_0000.zkey; records r1cs/ptau sha256, checks the ptau pin
@@ -213,7 +213,7 @@ async function cmdInit(a) {
   } else if (a["allow-unfrozen"]) {
     freeze = { source: null, match: false, note: "rehearsal: no freeze applies" };
   } else {
-    throw new Error(`${rec(FREEZE_FILE)} does not exist: the circuit is not frozen (TASKS B7). Freeze first.`);
+    throw new Error(`${rec(FREEZE_FILE)} does not exist: the circuit is not frozen. Freeze first.`);
   }
 
   const { logger } = captureLogger(false);
@@ -487,7 +487,7 @@ async function cmdBeaconPlan(a) {
       kind: "bitcoin",
       height,
       valueRule: "beacon value = the block hash at this height as block explorers show it (64 hex, lowercase, no 0x)",
-      note: "operator checks the current tip is well below this height when announcing",
+      note: "check that the current tip is well below this height when announcing",
     };
   } else {
     throw new Error("--kind must be drand or bitcoin");
@@ -543,7 +543,7 @@ async function cmdBeacon(a) {
       if (value.length !== 64) throw new Error("a Bitcoin block hash is 32 bytes (64 hex)");
       if (Number(a.height) !== plan.height) throw new Error(`--height ${a.height} differs from the announced ${plan.height}`);
       source = { ...plan, blockHash: value };
-      check = "operator copied the block hash at the announced height; anyone re-checks it on two block explorers";
+      check = "block hash copied by hand at the announced height; anyone can re-check it on two block explorers";
       beaconName = `beacon: bitcoin block ${plan.height}`;
     }
     if (a.source) source.operatorNote = a.source;

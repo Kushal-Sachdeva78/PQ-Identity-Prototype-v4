@@ -46,7 +46,7 @@
       "wires": 36964,
       "labels": 54616
     },
-    "note": "compiled to a temp dir only to record the count (TASKS T9); the O1 build is not used"
+    "note": "compiled to a temp dir only to record the count; the O1 build is not used"
   },
   "ptau": {
     "power": 15,

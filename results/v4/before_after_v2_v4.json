@@ -1,6 +1,6 @@
 {
   "schema": "pqid.v4.before_after/1",
-  "item": "F7 (TASKS.md): before/after table, v2 (published) vs v4",
+  "item": "F7: before/after table, v2 (published) vs v4",
   "generatedBy": "scripts/changelog/before_after.py",
   "label": "derived: every cell copies a value from the file named in its sources; nothing is measured here",
   "labels": {

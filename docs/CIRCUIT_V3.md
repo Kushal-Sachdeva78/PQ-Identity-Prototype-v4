@@ -168,14 +168,14 @@ gas varies by a few dozen units between proofs (calldata zero bytes).
 Anchoring an epoch statement costs the issuer 120,504 gas for its first epoch and 52,330 gas for
 each later one, once per epoch rather than per presentation.
 
-## Adversarial review
+## Security review
 
 Three internal review rounds ran against v3; this was not an external audit. Each round attacked
 separate areas of the design and re-checked every finding, and round 1 added a completeness pass.
 None found a way to make v3 accept a forged, never-issued, other-holder or other-issuer
 credential after the round-1 fixes.
 
-- **Round 1 (27 confirmed).** Fixed:
+- **Round 1 (27 findings).** Fixed:
   - the `isOld0` revocation forgery (critical);
   - DID-to-key binding;
   - the per-holder issuance root that let colluding verifiers link presentations (fixed by the
@@ -189,7 +189,7 @@ credential after the round-1 fixes.
   - blind spots in the setup audit;
   - a vacuous predicate test;
   - test routes that counted an attacker-controlled refusal as a defence.
-- **Round 2 (25 confirmed, no circuit break).** Fixed:
+- **Round 2 (25 findings, no circuit break).** Fixed:
   - issuer tagging through unchecked attestation data (the honest wallet now checks it against the
     chain; the verifier checks the exact shape);
   - per-holder epochs through rapid re-anchoring (registry cadence);
@@ -201,7 +201,7 @@ credential after the round-1 fixes.
   - suite verdicts that failed open;
   - CI not running v3;
   - lint.
-- **Round 3 (17 confirmed, no circuit break).** Fixed:
+- **Round 3 (17 findings, no circuit break).** Fixed:
   - per-holder revocation roots (`revRoot` now belongs to the anchored, ML-DSA-signed epoch
     statement, so it follows the cadence and cannot be rolled back);
   - credentials from unaccredited per-holder DIDs (the wallet checks accreditation);

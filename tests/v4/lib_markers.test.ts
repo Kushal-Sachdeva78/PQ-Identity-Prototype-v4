@@ -91,7 +91,7 @@ describe("markers: D-034 paths and record", () => {
   });
 
   it("writes who and when, with no user name, host name or path", () => {
-    const h = acquireMarker({ kind: "RUNNING", campaign: "cr_test", runner: "harness/v4/chainread.ts", owner: "operator", roots, ...QUIET });
+    const h = acquireMarker({ kind: "RUNNING", campaign: "cr_test", runner: "harness/v4/chainread.ts", owner: "local", roots, ...QUIET });
     try {
       const text = fs.readFileSync(file(local, "RUNNING"), "utf8");
       const rec = JSON.parse(text) as Record<string, unknown>;
@@ -100,7 +100,7 @@ describe("markers: D-034 paths and record", () => {
         kind: "RUNNING",
         campaign: "cr_test",
         runner: "harness/v4/chainread.ts",
-        owner: "operator",
+        owner: "local",
         pid: process.pid,
         pidNamespace: currentPidNamespace(),
         writtenVia: "local repository",

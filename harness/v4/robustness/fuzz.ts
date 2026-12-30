@@ -612,7 +612,7 @@ async function parent(argv: string[]): Promise<number> {
   let step: StepResult;
   if (smoke) assertMarkersFree(roots, "BUSY");
   else {
-    const h = acquireMarker({ kind: "BUSY", campaign: `robustness/fuzz/${campaign}`, runner: "harness/v4/robustness/fuzz.ts", owner: "operator", roots });
+    const h = acquireMarker({ kind: "BUSY", campaign: `robustness/fuzz/${campaign}`, runner: "harness/v4/robustness/fuzz.ts", owner: "local", roots });
     release = () => h.release();
   }
   try {

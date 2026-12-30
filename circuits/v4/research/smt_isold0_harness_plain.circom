@@ -1,5 +1,5 @@
 pragma circom 2.2.3;
-// C2 harness (embargoed material, DECISIONS D-008): the minimal non-membership caller of
+// C2 harness: the minimal non-membership caller of
 // circomlib's SMTVerifier with a prover-chosen isOld0, as in v2. Variant "plain":
 // plain = isOld0 unconstrained (v2 pattern); fixed = isOld0 * (isOld0 - 1) === 0 (v3 fix).
 include "../../../node_modules/circomlib/circuits/smt/smtverifier.circom";

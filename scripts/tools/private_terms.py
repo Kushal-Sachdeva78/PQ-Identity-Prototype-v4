@@ -1,9 +1,7 @@
-"""Extra lint terms kept outside git (DECISIONS D-030), in private/lint_terms.txt.
+"""Optional extra terms for the name and path scrubbing, read from private/lint_terms.txt.
 
-No tracked file carries the terms: they live in the gitignored private/ folder. Writers of
-public outputs (the IRIS paper build, the snapshot, the export) require the file and fail
-closed without it. Other generators use the list when it exists and say so when it does not
-(a fresh clone or CI has no private/ folder and publishes nothing).
+The file is local (a fresh clone has none). Scripts that need it pass required=True and stop
+without it; the others use the list when it exists.
 """
 
 from __future__ import annotations
@@ -13,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TERMS_FILE = ROOT / "private" / "lint_terms.txt"
-NEUTRAL = "[detail withheld, D-030]"
+NEUTRAL = "[redacted]"
 
 
 def available() -> bool:
@@ -23,7 +21,7 @@ def available() -> bool:
 def terms(required: bool = False) -> tuple[str, ...]:
     if not TERMS_FILE.exists():
         if required:
-            raise SystemExit("private term list missing (private/lint_terms.txt): refusing to write a public output (D-030)")
+            raise SystemExit("term list missing: private/lint_terms.txt")
         return ()
     return tuple(
         line.strip().lower()
@@ -38,7 +36,7 @@ def hits(text: str, required: bool = False) -> list[str]:
 
 
 def redact(text: str, required: bool = False) -> str:
-    """Replace every private term (case-insensitive) with the neutral marker."""
+    """Replace every listed term (case-insensitive) with the marker."""
     out = text
     for t in sorted(terms(required), key=len, reverse=True):
         out = re.sub(re.escape(t), NEUTRAL, out, flags=re.IGNORECASE)

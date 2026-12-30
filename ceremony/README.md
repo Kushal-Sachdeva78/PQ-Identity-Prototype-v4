@@ -1,7 +1,7 @@
-# Ceremony kit: operator guide
+# Ceremony kit: coordinator guide
 
 Multi-party Groth16 phase-2 setup for the frozen v4 circuit, run with snarkjs 0.7.4.
-Exact commands for the real run: `ceremony/HANDOFF_STEPS.md`. Contributor sheet: `ceremony/CONTRIBUTE.md`.
+Exact commands for the real run: `ceremony/PROCEDURE.md`. Contributor sheet: `ceremony/CONTRIBUTE.md`.
 
 ## Files
 
@@ -83,7 +83,7 @@ Exact commands for the real run: `ceremony/HANDOFF_STEPS.md`. Contributor sheet:
 | coordinator -> contributor | SHA-256 of the input zkey | a second route (message, phone, in person) |
 | contributor -> coordinator | output zkey + `.receipt.json` | any file transfer |
 | contributor -> coordinator (or public) | `CONTRIBUTION_HASH` | a second route, or posted publicly by the contributor |
-| coordinator -> everyone | transcript, final zkey, vkey, verifier, SHA256SUMS | the coordinator's choice (see HANDOFF_STEPS.md) |
+| coordinator -> everyone | transcript, final zkey, vkey, verifier, SHA256SUMS | the coordinator's choice (see PROCEDURE.md) |
 
 - The transfer channel does not need to be trusted for soundness: `accept` re-verifies every file
   from the r1cs and ptau, and refuses files that do not extend the current head by exactly one

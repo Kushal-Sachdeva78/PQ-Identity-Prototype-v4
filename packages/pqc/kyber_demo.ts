@@ -2,7 +2,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:
 import { kyberKeygen, kyberEncap, kyberDecap } from "./src/index.ts";
 
 /**
- * Raw Kyber-512 (ML-KEM-512) encap/decap session-key demo (allowed scope).
+ * Raw Kyber-512 (ML-KEM-512) encap/decap session-key demo.
  * NOT PQ-TLS — a real Kyber-based TLS handshake is [F]. This shows the KEM
  * establishing a shared secret that keys an AES-256-GCM channel, and that
  * tampering with the ciphertext breaks decapsulation agreement.

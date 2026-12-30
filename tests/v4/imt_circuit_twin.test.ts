@@ -13,8 +13,8 @@ import { patchWitnessWire, r1csSatisfied } from "../../harness/v3/wtns_tamper.ts
 /**
  * Circuit twin of the v4 revocation IMT (circuits/v4/research/imt_nonmembership_d4.circom,
  * the same ImtNonMembership template as circuits/v4/lib_v4.circom) and the B2 check of
- * circomlib SMTVerifier's depth limit. Split from imt.test.ts so the JS tree tests carry no
- * reference to the v3 tamper helpers (public export, DECISIONS D-030).
+ * circomlib SMTVerifier's depth limit. Split from imt.test.ts so the JS tree tests do
+ * not depend on the v3 tamper helpers.
  */
 
 let poseidon: Poseidon;

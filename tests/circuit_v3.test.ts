@@ -289,7 +289,7 @@ describe("credential_auth_v3 circuit", () => {
   });
 });
 
-describe("revocation opening forgery (v3 review circuit-1)", () => {
+describe("revocation opening forgery (v3 review, round 1)", () => {
   let inc: Awaited<ReturnType<typeof revokedInclusion>>;
   const revokedId = sha3_256(Buffer.from("pqid-revoked-subject", "utf8"));
 

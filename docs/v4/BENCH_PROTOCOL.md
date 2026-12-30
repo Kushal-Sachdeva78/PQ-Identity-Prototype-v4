@@ -1,7 +1,6 @@
 # Phase D benchmark protocol (v2, v3, v4 proving and verification)
 
-Protocol for TASKS item D and review finding T6. Written 2026-09-27, before any timed run.
-Facts, rules and commands only.
+Protocol for the Phase D benchmarks (review finding T6). Written 2026-09-27, before any timed run.
 
 - Runner: `harness/v4/bench/` (`inputs.ts`, `child_prove.ts`, `warm.ts`, `cold_campaign.ts`,
   `guard.ts`, `lib.ts`). Analysis: `scripts/bench/analyze.py` (numpy only).
@@ -33,8 +32,8 @@ Facts, rules and commands only.
 - Artifacts are the committed files. Before a campaign starts, each artifact is hashed and
   compared with its pin (`setup/pins.json` for v2/v3, `setup/pins_v4.json` for v4; the v2 wasm
   has no pin and is hashed only). Any mismatch stops the campaign. All hashes go to `env.json`.
-- v4 results carry the label `dev key` until the ceremony key replaces it (Phase I). A re-key
-  or circuit change after B7 means new pinned inputs and new v4 campaigns.
+- v4 results carry the label `dev key` until the ceremony key replaces it. A re-key
+  or circuit change after the circuit freeze means new pinned inputs and new v4 campaigns.
 
 ## One OS
 
@@ -148,7 +147,7 @@ Clock: `process.hrtime.bigint()` (monotonic, ns), reported in ms.
 ## Quiet machine
 
 - While a timed series runs, `results/v4/bench/RUNNING` exists (created at the start, removed at
-  the end or on interrupt). Rule (docs/BENCHMARK_POLICY.md): only file editing and web research; no builds,
+  the end or on interrupt). Rule (docs/BENCHMARK_POLICY.md): light use only (editing files, reading on the web); no builds,
   tests, compiles, LaTeX runs or analyses. A runner refuses to start while a live runner holds
   the marker; a stale marker (dead pid) is replaced.
 - Guard reading (`guard.ts`): machine-wide CPU busy percent from `os.cpus()` tick counters over
@@ -230,7 +229,7 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
 - Warm iterations share one process and are not independent; the bootstrap treats them as
   independent, so warm-based CIs are conditional on that process.
 - Cold v4 and cold v2/v3 are separate campaigns on different dates (order fixed by the IRIS
-  cutoff, PLAN.md), so cold v4/v2 and v4/v3 ratios compare non-interleaved campaigns
+  cutoff), so cold v4/v2 and v4/v3 ratios compare non-interleaved campaigns
   (`sameCampaign = false` in the summary). The warm series interleaves all three versions in
   one session.
 - The host is an interactive laptop with ambient background load; the guard reads CPU load but
@@ -238,7 +237,7 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
 - snarkjs uses one worker thread per logical core; timings depend on the scheduler's placement
   across performance and efficiency cores, which is not controlled.
 - v4 timings use the dev key; a ceremony key has the same circuit and size, so timings should
-  carry over, but that is not measured until Phase I.
+  carry over, but that is not measured until that key exists.
 
 ## Deviations
 

@@ -69,7 +69,7 @@ export interface MarkerRecord {
   campaign: string;
   /** Repo-relative script path or a short label of the runner. */
   runner: string;
-  /** Optional label of who started it (for example "operator"); never a user name read from the OS. */
+  /** Optional label of who started it (for example "local"); never a user name read from the OS. */
   owner: string | null;
   note: string | null;
   startedUtc: string;

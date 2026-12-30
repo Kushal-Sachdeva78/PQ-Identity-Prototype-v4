@@ -1,7 +1,7 @@
-"""Cross-implementation interop for ML-DSA-44 (Gap 7 requirement).
+"""Cross-implementation interop for ML-DSA-44.
 
-dilithium-py 1.4.0 is allowed in the E2E harness issuance step only; this test
-enforces that its ML-DSA-44 is byte-compatible with liboqs 0.15.0 in both
+dilithium-py 1.4.0 is used in the E2E harness issuance step only; this test
+checks that its ML-DSA-44 is byte-compatible with liboqs 0.15.0 in both
 directions, so mixing the implementations cannot silently diverge.
 
 Run inside the WSL venv:

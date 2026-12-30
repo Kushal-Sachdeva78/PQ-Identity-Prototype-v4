@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# E4 (TASKS S57): throwaway 4-validator Hyperledger Besu QBFT network on 127.0.0.1.
+# E4: throwaway 4-validator Hyperledger Besu QBFT network on 127.0.0.1.
 # See docs/v4/E4_SCALE.md. Follows the Besu tutorial "Create a QBFT network"
-# (https://docs.besu-eth.org/private-networks/tutorials/qbft; research/TOOLS_iris_rules_and_feasibility.md 2.4).
+# (https://docs.besu-eth.org/private-networks/tutorials/qbft).
 #
 # Usage: scripts/besu/setup_qbft.sh up|status|down|clean
 #   up      create .scratch-v4/besu/ (config, genesis, node keys) if absent, start 4 nodes,

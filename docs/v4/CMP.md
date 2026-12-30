@@ -5,7 +5,7 @@ Protocol for the comparable benchmark series (DECISIONS D-034). Written 2026-10-
 
 - This file extends the publication copy of `docs/v4/BENCH_PROTOCOL.md`, whose text above
   "## Deviations" has SHA-256
-  `fe4f88284db9c858b30939b994394194d1f9de930fb229587789842b98ad51f8`. Its rules apply unless this
+  `b5e709c7ee2f24d798afa41467a9cb946572da24dcc5e6229fced232ef060498`. Its rules apply unless this
   file says otherwise. Every cmp runner checks that hash when it starts and refuses if it changed.
   The original experiment snapshot used normative hash
   `d3883a2146e5b0f028f9668376367e7ff7d2406f7096dd87bfddb0aff67fa45f`; that historical hash remains
@@ -313,7 +313,7 @@ Run from the repository root in Git Bash, on AC power, with other work stopped.
   with 1 warm-up block and 5 s settle; wallet sizes 1,000/10 and 4,000/40; output under
   `results/v4/cmp/_smoke/` (gitignored). A smoke run is untimed CPU-heavy work: it holds
   `results/v4/BUSY` (or borrows the window's hold) and the lock `_smoke/SMOKE_LOCK`.
-  `--smoke-no-marker` (for tasks that may not write markers) holds only the smoke lock and
+  `--smoke-no-marker` (for runs that may not write markers) holds only the smoke lock and
   still refuses while a marker exists; `env.json` records which was used. A smoke campaign always
   starts fresh: `cold.ts` and `warm.ts` refuse with `--smoke` when the campaign folder exists.
   `python scripts/cmp/analyze_cmp.py --smoke`.

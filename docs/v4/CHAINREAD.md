@@ -1,15 +1,17 @@
 # Chain-read campaign: protocol and how to run
 
-Protocol addendum for the work-table row "Check the chain-read bottleneck" (DECISIONS D-034).
+Protocol addendum for the chain-read bottleneck check (DECISIONS D-034).
 It extends `docs/v4/BENCH_PROTOCOL.md` (a dated pointer is appended under its Deviations) and
 reuses its rules where this file says so. Written 2026-10-01, revised 2026-10-03 for the fixed
 shared library (`harness/v4/lib/`) and again on 2026-10-03 after the review of the harness, before
-any timed run. Facts, rules and commands only. Labels: [M] measured, [S] estimate from the stated
+any timed run. Labels: [M] measured, [S] estimate from the stated
 arithmetic, [A] assumption.
 
 - Every results file records the SHA-256 of this file above the "Deviations" heading (LF line
   ends; `env.json` `protocol.chainread.normative`) and of the whole file (`protocol.chainread.file`),
-  plus the BENCH_PROTOCOL hashes. Deviations are appended to the last section, dated, before the
+  plus the BENCH_PROTOCOL hashes. The original experiment snapshot used normative hash
+  `b87ebf1ee52d005afb090f413fc37e6cfb1380c82b8de1260f13aa65cba1b1ef`; that historical hash remains
+  in the recorded results. Deviations are appended to the last section, dated, before the
   affected run.
 - Nothing in `packages/`, `onchain/contracts/v4/`, `harness/v4/scale.ts`, `harness/v4/scale_lib.ts`,
   `harness/v4/bench/` or `results/v4/scale/` changes. Every client variant and read plan is built at
@@ -61,7 +63,7 @@ measures them. Predictions, fixed before the data and reported whatever the resu
 - E-WSL (primary): WSL2 Ubuntu 24.04 clone `~/pqid-v4`, 8 vCPUs. Toolchain of D-034: Node 24.21.0
   by its absolute nvm path, Anvil 1.5.1 copied from the local `pqid-v4` Docker image
   (`~/pqid-tools/anvil-1.5.1/anvil`), Besu 26.9.0 from the sha256-recorded Windows download, Linux
-  Temurin JDK 25.0.4.1+1 (download approved in D-034, sha256 checked), all set up by
+  Temurin JDK 25.0.4.1+1 (D-034, sha256 checked), all set up by
   `scripts/wsl/besu_wsl_setup.sh`.
 - Pinned topology in E-WSL: after the unpinned pre-generation, every thread of the harness on
   CPU 0, Anvil on CPU 1, the four Besu JVMs on CPUs 4-7, CPUs 2-3 free (`taskset -a -cp`). Every
@@ -236,8 +238,8 @@ A violation is an error record, never a timing (section 10).
   during the window. Every runner refuses to start while RUNNING or BUSY exists. A smoke run is
   untimed but CPU-heavy, so it holds `results/v4/BUSY` the same way (`markers.ts run --kind BUSY`;
   in WSL also only the Windows copy, so R0's `scale.ts --dry`, which reads only RUNNING, still runs).
-- Operator conditions (`--confirm-quiet`, recorded): AC power; other applications closed (on
-  Windows other programs can raise the timer resolution, which would move H1); no other agent
+- Run conditions (`--confirm-quiet`, recorded): AC power; other applications closed (on
+  Windows other programs can raise the timer resolution, which would move H1); no other
   jobs, builds, tests or chain nodes; during the WSL campaign nothing runs on Windows (the WSL
   quiet reading cannot see Windows load).
 - Settle: 600 s with nothing running after set-up and pinning, before S1 (BENCH_PROTOCOL warm
@@ -297,7 +299,7 @@ A violation is an error record, never a timing (section 10).
 `results/v4/chainread/<campaign>/<target>/` (smoke: `results/v4/chainread/_smoke/...`):
 - `env.json`: environment (no usernames, hostnames or home paths), versions, git HEAD, protocol
   hashes, harness and source hashes, E4 source comparison, seeds, ports, target facts, workload,
-  pinning read-back, settle, operator conditions, marker, counts, status.
+  pinning read-back, settle, run conditions, marker, counts, status.
 - `schedule.json` (with `streamUse`), `equivalence.json`, `passes.jsonl` (status, stop reason,
   power, quiet reading, affinity before and after, clock per pass), `errors.jsonl`.
 - `s1_raw.jsonl.gz`, `s2_fresh.jsonl.gz`, `s3_reads.jsonl.gz`, `s4_verifier.jsonl.gz`,

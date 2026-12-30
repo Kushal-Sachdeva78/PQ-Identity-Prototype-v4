@@ -18,7 +18,7 @@ import type { RekeyProbe } from "./rekey_probe.ts";
 
 /**
  * Ceremony follow-up (docs/v4/CEREMONY_FOLLOWUP.md). After the multi-party
- * ceremony (ceremony/HANDOFF_STEPS.md), from the repository root on Windows (Git Bash):
+ * ceremony (ceremony/PROCEDURE.md), from the repository root on Windows (Git Bash):
  *
  *   bash scripts/ceremony/followup.sh --check-only --external <i[,j]>   (first: verify and keys only, minutes)
  *   bash scripts/ceremony/followup.sh --external <i[,j]>                (real run, about 1 h 40 min [S])
@@ -249,7 +249,7 @@ export function parseOptions(argv: readonly string[], now: Date = new Date()): O
   if (dry && /^ceremony/.test(o.label)) throw new Error("--label: the dry run never uses a ceremony label");
   if (o.steps.includes("install") && !(o.steps.includes("verify") && o.steps.includes("keys"))) throw new Error("--steps: install runs only together with verify and keys (an unverified key is never installed)");
   if (o.steps.includes("mutation") && !o.steps.includes("suite") && o.baselineRel === null) throw new Error("--steps: mutation without suite needs --baseline <this key's security_suite.json>");
-  if (!dry && o.steps.includes("verify") && o.external.length === 0) throw new Error("--external <index[,index]> is required: the contribution(s) made by people outside the project on their own computers (ceremony/HANDOFF_STEPS.md)");
+  if (!dry && o.steps.includes("verify") && o.external.length === 0) throw new Error("--external <index[,index]> is required: the contribution(s) made by people outside the project on their own computers (ceremony/PROCEDURE.md)");
   return o;
 }
 
@@ -536,7 +536,7 @@ export function loadInputs(o: Pick<Options, "mode" | "dry" | "finalDirRel">): Ce
   const transcriptRel = `${o.finalDirRel}/ceremony_transcript.json`;
   if (!fs.existsSync(abs(transcriptRel))) {
     throw new Error(
-      o.dry ? `${transcriptRel} missing: run \`node ceremony/rehearse.mjs\` first (it writes the gitignored rehearsal outputs)` : `${transcriptRel} missing: the ceremony is finished when ceremony/HANDOFF_STEPS.md step 4 (finalize) has run`
+      o.dry ? `${transcriptRel} missing: run \`node ceremony/rehearse.mjs\` first (it writes the gitignored rehearsal outputs)` : `${transcriptRel} missing: the ceremony is finished when ceremony/PROCEDURE.md step 4 (finalize) has run`
     );
   }
   const t = readJson<L.CeremonyTranscript>(transcriptRel);

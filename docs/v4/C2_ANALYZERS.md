@@ -1,8 +1,6 @@
 # C2: static analyzers on v2, v3, v4 and the revocation-gadget harnesses
 
-Embargo (DECISIONS D-008): the v3 revocation-gadget soundness issue is named only
-neutrally here. The per-tool verdict on that issue, with reasons, is in
-`private/C2_tool_verdicts.md` (gitignored).
+The v3 revocation-gadget soundness issue mentioned below is described in `docs/CIRCUIT_V3.md`.
 
 ## Tools and runs
 
@@ -38,8 +36,8 @@ Picus runs (wall-clock limit set by `timeout`):
   - v4: 1 intermediate-signal warning, on `nonceSq` (the deliberate nonce-binding square,
     route R1-e and mutation row G17);
   - harnesses (plain and fixed): notes only, no warnings.
-- Neither tool, as run, flags the revocation-gadget soundness issue (details under
-  embargo). The finding came from the R1CS-level attack method (attacker generator plus
+- Neither tool, as run, flags the revocation-gadget soundness issue
+  (`docs/CIRCUIT_V3.md`). The finding came from the R1CS-level attack method (attacker generator plus
   real R1CS, `harness/v4/r1cs_tools.ts`) and route A3-E of the v3 suite.
 
 ## Follow-ups
@@ -47,7 +45,7 @@ Picus runs (wall-clock limit set by `timeout`):
 - A Linux CI job with cvc5 finite-field Picus, to rerun `--strong` without the Windows z3
   limit.
 - A Picus harness that exposes the gadget's decision as an output would turn the default
-  check into a meaningful one; not done in this round (tool research, not needed for v4,
+  check into a meaningful one; not done (not needed for v4,
   whose IMT gadget replaces the SMT).
 
 ## Provenance note (2026-10-01)

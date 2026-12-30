@@ -391,7 +391,7 @@ export function checkTranscript(t: CeremonyTranscript, ctx: TranscriptContext): 
       )
     );
   } else {
-    out.push({ id: "contributions.distinctContributors", status: "skipped", detail: "rehearsal: one operator plays every contributor" });
+    out.push({ id: "contributions.distinctContributors", status: "skipped", detail: "rehearsal: one machine plays every contributor" });
   }
   out.push(
     chk(
@@ -468,7 +468,7 @@ export function checkTranscript(t: CeremonyTranscript, ctx: TranscriptContext): 
     out.push({ id: "beacon.plannedBeforeLastContribution", status: "skipped", detail: "rehearsal dummy beacon has no plan" });
   } else {
     out.push(chk("beacon.plannedBeforeLastContribution", plannedT !== null && lastT !== null && plannedT < lastT, `plan recorded ${src.plannedAtUtc ?? "?"}; last contribution accepted ${lastT === null ? "?" : new Date(lastT).toISOString()}`));
-    out.push(chk("beacon.plannedBeforeFirstContribution", plannedT !== null && firstT !== null && plannedT < firstT, `plan recorded ${src.plannedAtUtc ?? "?"}; first contribution accepted ${firstT === null ? "?" : new Date(firstT).toISOString()} (HANDOFF_STEPS step 2 fixes it before anyone contributes)`, "warn"));
+    out.push(chk("beacon.plannedBeforeFirstContribution", plannedT !== null && firstT !== null && plannedT < firstT, `plan recorded ${src.plannedAtUtc ?? "?"}; first contribution accepted ${firstT === null ? "?" : new Date(firstT).toISOString()} (PROCEDURE step 2 fixes it before anyone contributes)`, "warn"));
   }
   if (src.kind === "drand") {
     // The round time comes from the pinned default network, not from the transcript's own field.
@@ -732,7 +732,7 @@ export function addPinEntries(text: string, entries: Record<string, PinEntry>): 
  * zkey, marked binary) are not checked.
  */
 export function crProblems(files: ReadonlyArray<{ rel: string; bytes: Uint8Array }>): string[] {
-  return files.filter((f) => /\.(json|sol)$/i.test(f.rel) && f.bytes.includes(13)).map((f) => `${f.rel} contains CR bytes (CRLF line ends); normalize it to LF in the ceremony folder, then re-run the kit audit (HANDOFF_STEPS step 5) and the follow-up`);
+  return files.filter((f) => /\.(json|sol)$/i.test(f.rel) && f.bytes.includes(13)).map((f) => `${f.rel} contains CR bytes (CRLF line ends); normalize it to LF in the ceremony folder, then re-run the kit audit (PROCEDURE step 5) and the follow-up`);
 }
 
 /**

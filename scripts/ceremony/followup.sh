@@ -3,7 +3,7 @@
 # host, from any folder; it changes to the repository root. Driver:
 # harness/v4/ceremony/followup.ts (this script only checks the basics and passes the arguments on).
 #
-# After the ceremony (ceremony/HANDOFF_STEPS.md steps 1 to 5 done, ceremony/v4/final/ present):
+# After the ceremony (ceremony/PROCEDURE.md steps 1 to 5 done, ceremony/v4/final/ present):
 # 1. Check only (first; verify and key checks on the ceremony outputs, writes only under
 #    results/v4/ceremony/_smoke/, holds results/v4/BUSY, a few minutes; not a result):
 #      bash scripts/ceremony/followup.sh --check-only --external <index[,index]>

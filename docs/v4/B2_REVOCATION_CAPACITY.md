@@ -31,7 +31,7 @@ Both sides take the same private credID limbs and pay for their own key derivati
   Num2Bits(d) on lowIndex, two LessThan(252).
 - SMT: the same Num2Bits(128) limb checks, key = Poseidon(credIDHi, credIDLo) as in v3,
   circomlib `SMTVerifier(d)` with fnc = 1, enabled = 1, value = 0, plus the v3 revocation-gadget
-  fix (details under embargo, D-008).
+  fix (`isOld0` constrained to 0 or 1; `docs/CIRCUIT_V3.md`).
 - "bare" variants: tree part only, key as a public input (public inputs `key`, `root`).
 
 | Gadget | Variant | Constraints --O2 | Constraints --O1 (non-linear + linear) |

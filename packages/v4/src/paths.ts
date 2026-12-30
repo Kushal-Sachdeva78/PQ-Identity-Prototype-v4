@@ -38,8 +38,8 @@ export const PINS_V4 = path.join(REPO_ROOT, "setup", "pins_v4.json");
 /** Committed Hermez 2^15 file, pinned in setup/pins.json (read-only for v4). */
 export const PTAU = PTAU_FILE;
 /**
- * Hermez 2^16 file, for when the circuit outgrows 2^15 (TASKS S23). Not committed and
- * never downloaded by a script: the operator fetches it and checks its published hash.
+ * Hermez 2^16 file, for when the circuit outgrows 2^15. Not committed and
+ * never downloaded by a script: fetch it by hand and check its published hash.
  */
 export const PTAU_16 = path.join(REPO_ROOT, "setup", "ptau", "powersOfTau28_hez_final_16.ptau");
 

@@ -119,7 +119,7 @@ export const PIN_KEYS = Object.freeze({
 
 export const CMP_PROTOCOL_REL = "docs/v4/CMP.md";
 /** Publication BENCH_PROTOCOL.md text above "## Deviations" (checked at every start). */
-export const BENCH_PROTOCOL_NORMATIVE_SHA256 = "fe4f88284db9c858b30939b994394194d1f9de930fb229587789842b98ad51f8";
+export const BENCH_PROTOCOL_NORMATIVE_SHA256 = "b5e709c7ee2f24d798afa41467a9cb946572da24dcc5e6229fced232ef060498";
 
 /** SHA-256 of a protocol file above its "## Deviations" heading (LF line ends), and of the whole file. */
 export function normativeSha(fileRel: string): { normative: string; file: string } {

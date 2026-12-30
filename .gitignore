@@ -64,7 +64,7 @@ results/_bench_*.log
 
 # ---------------------------------------------------------------------------
 # v4 working copy additions (2026-09-27)
-# Private research (embargoed material) never enters git.
+# Local notes.
 private/
 # Benchmark staging and throwaway ceremony rehearsal output.
 results/v4/bench/_tmp/

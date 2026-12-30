@@ -1,9 +1,9 @@
 # Ceremony follow-up: replacing the development key
 
-What to run after the multi-party ceremony (`ceremony/HANDOFF_STEPS.md`). Written
+What to run after the multi-party ceremony (`ceremony/PROCEDURE.md`). Written
 2026-10-01 to 2026-10-03, before the ceremony.
 
-- Kit and the ceremony itself: `ceremony/README.md`, `ceremony/HANDOFF_STEPS.md` (run by hand
+- Kit and the ceremony itself: `ceremony/README.md`, `ceremony/PROCEDURE.md` (run by hand
   by the coordinator; the follow-up contacts no one and publishes nothing).
 - Entry: `scripts/ceremony/followup.sh` (Git Bash, Windows host). Driver:
   `harness/v4/ceremony/followup.ts`. Pure rules: `harness/v4/ceremony/followup_lib.ts`. Key checks in
@@ -19,9 +19,9 @@ What to run after the multi-party ceremony (`ceremony/HANDOFF_STEPS.md`). Writte
 
 | Check | How | Expected |
 |---|---|---|
-| Ceremony finished | `ceremony/v4/final/` | `ceremony_transcript.json`, `credential_auth_v4_final.zkey`, `verification_key.json`, `Groth16Verifier.sol` (HANDOFF_STEPS step 4) |
+| Ceremony finished | `ceremony/v4/final/` | `ceremony_transcript.json`, `credential_auth_v4_final.zkey`, `verification_key.json`, `Groth16Verifier.sol` (PROCEDURE step 4) |
 | At least three contributors, including one external | transcript, plus the coordinator's declaration | 3 or more non-beacon contributions under 3 or more distinct names; the coordinator names the index of each contribution made by a person outside the project on their own computer (`--external 2` or `--external 2,3`) |
-| Kit audit passed | HANDOFF_STEPS step 5 | `[audit] ALL CHECKS PASSED` |
+| Kit audit passed | PROCEDURE step 5 | `[audit] ALL CHECKS PASSED` |
 | Check-only run passed | `followup.sh --check-only --external <i>` | `followup.sh: PASS` (or REVIEW with only warnings a person has looked at) |
 | Follow-up code committed | the driver checks `git status` (read only) | nothing uncommitted under `followup_lib.ts` `CODE_PATHS`; otherwise the real run refuses |
 | Ports recorded | DECISIONS D-041 | 8800 (suite) and 8801 to 8899 (mutation, one per defence; 8801 to 8859 for the 59 defences) |
@@ -209,7 +209,7 @@ unverified key is never installed, and the suite and mutation steps never run af
 - A second run on the same day gets `_r2`, `_r3` (results and log folders are never reused).
 - Logs pass through the free-text filter of `harness/v4/bench/lib.ts` (`sanitize`).
 - Contributor names are in the transcript, inside the zkey and in `audit.log` and `zkey_verify.log`
-  (snarkjs prints them). They are public by the contributors' consent (HANDOFF_STEPS step 0) and
+  (snarkjs prints them). They are public by the contributors' consent (PROCEDURE step 0) and
   stay out of anonymised builds (open point 3).
 
 ## Which series use the ceremony key
@@ -424,7 +424,7 @@ bash scripts/ceremony/followup.sh --dev-rerun
 
 1. Closed: the Roles table of `ceremony/README.md` says "at least three, including at least one
    external".
-2. Closed: `ceremony/HANDOFF_STEPS.md` step 7 names the new `setup/pins_v4_ceremony.json` and asks
+2. Closed: `ceremony/PROCEDURE.md` step 7 names the new `setup/pins_v4_ceremony.json` and asks
    for the external contribution indexes.
 3. Anonymised copies: the installed transcript copy and the zkey carry contributor names, and
    `setup/pins_v4_ceremony.json` and `setup/key_spec_v4_ceremony.json` pin that key. Choose which

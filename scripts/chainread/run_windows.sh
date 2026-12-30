@@ -92,7 +92,7 @@ if [ -z "${PQID_MARKER_TOKEN:-}" ]; then
   KIND=RUNNING; NOTE="chain-read campaign (docs/v4/CHAINREAD.md)"
   [ "$SMOKE" = 1 ] && { KIND=BUSY; NOTE="chain-read smoke (untimed)"; }
   exec node --import tsx harness/v4/lib/markers.ts run --kind "$KIND" --campaign "$CAMPAIGN" \
-    --runner scripts/chainread/run_windows.sh --owner "operator" --note "$NOTE" \
+    --runner scripts/chainread/run_windows.sh --owner "local" --note "$NOTE" \
     -- "$BASH_WIN" "$SELF" "${ORIG_ARGS[@]}"
 fi
 

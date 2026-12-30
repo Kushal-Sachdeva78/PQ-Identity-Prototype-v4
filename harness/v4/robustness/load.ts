@@ -299,7 +299,7 @@ async function main(argv: string[]): Promise<number> {
   let markerRecord: unknown = "none (smoke run; markers checked free; no RUNNING marker)";
   if (smoke) assertMarkersFree(roots, "RUNNING");
   else {
-    const h = acquireMarker({ kind: "RUNNING", campaign: `robustness/load/${campaign}`, runner: "harness/v4/robustness/load.ts", owner: "operator", roots });
+    const h = acquireMarker({ kind: "RUNNING", campaign: `robustness/load/${campaign}`, runner: "harness/v4/robustness/load.ts", owner: "local", roots });
     release = () => h.release();
     markerRecord = { held: h.record, copies: h.copies };
   }
