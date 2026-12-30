@@ -430,5 +430,4 @@ avoiding 05:20 to 05:40 IST for the warm series.
 
 ## Deviations
 
-- None yet. On 2026-12-30 the wording above was tidied; no measurement rule, endpoint, count or seed
-  changed.
+- None yet.

@@ -118,5 +118,3 @@ adapter was added before any measured run. The failure is itself an integration
 result and remains reportable; the later variant must not be called a passed
 shipped-native path. The adapter records only its input/output key names and action,
 never witness material or proof coordinates.
-
-On 2026-12-30 the wording above was tidied; no rule, count or setting changed.

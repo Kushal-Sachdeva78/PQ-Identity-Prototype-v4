@@ -1,6 +1,6 @@
 {
   "schema": "pqid-publication-provenance/v1",
-  "note": "Original digests describe the local research snapshot. Publication digests identify this distribution. Comment, message-text and metadata normalization, updated entry documentation and portable launch helpers are packaging changes. Historical measurements, original recorded hashes and setup pins are retained; this record does not claim experimental reruns.",
+  "note": "Original digests describe the local research snapshot. Publication digests identify this distribution. Wording, comment and metadata normalization, updated entry documentation and portable launch helpers are packaging changes. Historical measurements, original recorded hashes and setup pins are retained; this record does not claim experimental reruns.",
   "files": [
     {
       "path": ".dockerignore",
@@ -65,7 +65,7 @@
     {
       "path": "3.7/experiments/native/PROTOCOL.md",
       "originalSha256": "668c981732721231fda0e821b270096400d97c6d4ba292ade5b8956ef82d338f",
-      "publicationSha256": "525a69c7567573140aff0580cd257e1009266e4a9d2f213ad122e5ae25c93b38"
+      "publicationSha256": "ab8bf53bee008c2b8a5d6ea22fa130043aa8d7b7f7142d53464ba4c72a79da66"
     },
     {
       "path": "3.7/experiments/native/RESULTS.md",
@@ -985,12 +985,12 @@
     {
       "path": "docs/v4/CMP.md",
       "originalSha256": "399f1fa364a94fa29f86f8c85a8059b776271b262f8bbf9d319a11ef9b17acc3",
-      "publicationSha256": "0ac0a229a02b548170a3def08b30be7a790c3bfabbc26d9538b6007c4ec68de1"
+      "publicationSha256": "6d550a886f067eb2c7f13434adc4b78d0daba2ccfe33d7dc38c47d750d36ec19"
     },
     {
       "path": "docs/v4/E2E.md",
       "originalSha256": "636860826bf662951cf6e11f8c2e39af99fdba6f7fbcc65c1c3e671bb81a176a",
-      "publicationSha256": "4d8cd618e9e5ee3fc3b0bf68b5c93f0fea39a3b10880713e4744a4926cdb3ce0"
+      "publicationSha256": "22ea2d0b92daa175aa74d34986929722429d85ac78c9e524ae73cf4e80ffab59"
     },
     {
       "path": "docs/v4/E4_SCALE.md",
@@ -1015,7 +1015,7 @@
     {
       "path": "docs/v4/ROBUSTNESS.md",
       "originalSha256": "7e8a6c21c77b6b62c1a5ff46883f5545820f06c8e35e236a164f083c5cc7c233",
-      "publicationSha256": "011595ce6bec8866cebaad47dacc151688e63404c13a0e1ca99d591b79f43b03"
+      "publicationSha256": "79dc5e85994a727de181d40d7a02bbaeebdc299322783d4ce881d2437abba5fd"
     },
     {
       "path": "docs/v4/ROUTES.md",
@@ -2050,7 +2050,7 @@
     {
       "path": "README.md",
       "originalSha256": "9b133cc88ca7f86c380c46a8319965438aac44228b47cdb1547f2a26c050d929",
-      "publicationSha256": "6af6864cdb4c0b0b01b226a63c320a8e5eb6144448e770fc1ddd0821c40722be"
+      "publicationSha256": "b17c02e881f9bbbb96250176f6cd464a07917edc37b29e79d445ce30e88a9525"
     },
     {
       "path": "RELEASE_CHECKS.md",
@@ -2060,7 +2060,7 @@
     {
       "path": "REPRODUCE.md",
       "originalSha256": "3ab092a13af1aa769bdeae3cd7c974dc74dba33ea9eae3cb6eb8b20c8c8ab64a",
-      "publicationSha256": "6bdaf6a4b75351973992a8c3ccd1c575f789e65d76b157de6cbe3a5802fafa5e"
+      "publicationSha256": "e525428f43a70fe797d14ebd17d578533cd61275a835d0f6118e4b2b0a26fb90"
     },
     {
       "path": "results/baseline.json",

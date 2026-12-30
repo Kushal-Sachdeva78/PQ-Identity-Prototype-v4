@@ -518,11 +518,6 @@ first (header of this file).
 
 ## Deviations
 
-### 2026-12-30: wording only
-
-The wording above this heading was tidied. No target, property, reference, budget, seed or watchdog
-setting changed. Results recorded before this date carry the hash of the earlier text.
-
 ### 2026-10-03: harness corrections after the fz1 triage (before fz2)
 
 The fz1 triage (DECISIONS entry of 2026-10-03) found four defects in the fuzz harness, not

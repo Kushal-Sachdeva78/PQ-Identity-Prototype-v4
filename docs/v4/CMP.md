@@ -343,4 +343,4 @@ Run from the repository root in Git Bash, on AC power, with other work stopped.
 
 ## Deviations
 
-- None yet. On 2026-12-30 the wording above was tidied; no rule, condition, count or seed changed.
+- None yet.
