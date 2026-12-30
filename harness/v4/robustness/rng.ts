@@ -1,5 +1,5 @@
 /**
- * Seeded generator for the robustness row (DECISIONS D-034: an in-repo seeded generator, no
+ * Seeded generator for the robustness series (DECISIONS D-034: an in-repo seeded generator, no
  * property-testing package). Deterministic on every platform: 32-bit integer arithmetic only
  * (Math.imul, >>> 0), no Math.random, no time, no crypto randomness.
  *

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statistics of the load test "verifier library under concurrent load" (robustness row,
+"""Statistics of the load test "verifier library under concurrent load" (robustness series,
 DECISIONS D-034; protocol docs/v4/ROBUSTNESS.md section 3.9). numpy only.
 
 Reads results/v4/robustness/load/<campaign>/ (runs.jsonl, hostile.jsonl, correctness.jsonl,

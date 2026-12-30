@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // solc command-line shim over the repository's pinned solc-js 0.8.28 (node_modules/solc), so
 // forge can compile the RegistriesV4 fuzz and invariant tests without downloading a native solc
-// (DECISIONS D-034: no downloads for the robustness row). It is the compiler the v4 ledger uses
+// (DECISIONS D-034: no downloads for the robustness series). It is the compiler the v4 ledger uses
 // (packages/v4/src/ledger.ts compileSolidityV4: solc-js 0.8.28, optimizer 200).
 //
 // Supported subset of the solc CLI, which is what forge calls:

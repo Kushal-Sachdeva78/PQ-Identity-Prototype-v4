@@ -486,7 +486,7 @@
             "field": "conditions.2.phases.prove.median"
           }
         ],
-        "note": "path found by key search (schema not fixed when this generator was written); confirm",
+        "note": "path found by key search",
         "counts": {}
       }
     },

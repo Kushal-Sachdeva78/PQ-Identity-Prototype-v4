@@ -11,7 +11,7 @@ import { assertQuiesced, collectControls } from "../harness/bench_env.ts";
 import { prove } from "@pqid/wallet/prove";
 
 /**
- * M8: upgrade the paper's on-chain gas figure from [A] (~2–3×10⁵, analytical)
+ * Upgrades the paper's on-chain gas figure from [A] (~2–3×10⁵, analytical)
  * to [M]. Deploys the snarkJS-exported Groth16Verifier to a local Anvil node,
  * calls verifyProof with a REAL proof, and records:
  *   - staticCall result (must be true)

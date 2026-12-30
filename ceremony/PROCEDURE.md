@@ -1,7 +1,7 @@
 # v4 ceremony: the coordinator's steps and the contributors' steps
 
-For the frozen v4 circuit, after the IRIS snapshot. The coordinator runs these steps by hand; no
-script contacts anyone or publishes anything. Background and design: `ceremony/README.md`.
+For the frozen v4 circuit, after the IRIS snapshot. The coordinator runs these steps by hand.
+Background and design: `ceremony/README.md`.
 All coordinator commands run in PowerShell from the repository folder.
 Handout and incoming files live in sibling folders outside the repo (`..\ceremony_handouts`,
 `..\ceremony_incoming`) so they are never committed.
@@ -149,7 +149,7 @@ node ceremony/coordinator.mjs audit --transcript ceremony/v4/final/ceremony_tran
 | `ceremony/v4/ceremony_state.json` | small | the coordinator log | optional; no secrets |
 
 - Order: the repository first, any separate release later.
-- Anonymous builds (IRIS): the transcript holds contributor names; keep it out of anonymised material.
+- The transcript holds contributor names; leave it out of anonymised copies.
 
 ## 7. After the ceremony: replace the development key
 

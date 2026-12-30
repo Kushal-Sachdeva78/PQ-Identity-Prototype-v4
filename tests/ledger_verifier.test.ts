@@ -8,7 +8,7 @@ import { Ledger, startAnvil, type AnvilHandle } from "@pqid/ledger";
 import { Verifier, type Presentation } from "@pqid/verifier";
 
 /**
- * M6 + M7 acceptance: registries on a local EVM, did:pq resolution, and the
+ * Registries on a local EVM, did:pq resolution, and the
  * verifier's resolve + equality + Groth16.verify + nonce pipeline, including
  * the reject paths (stale nonce, wrong revocation root).
  */
@@ -76,7 +76,7 @@ afterAll(() => {
   anvil?.stop();
 });
 
-describe("ledger + did:pq resolver (M7)", () => {
+describe("ledger + did:pq resolver", () => {
   it("resolves a registered DID Document end-to-end from the EVM", async () => {
     const doc = await ledger.resolveDid(issuer.did);
     expect(doc.id).toBe(issuer.did);
@@ -92,7 +92,7 @@ describe("ledger + did:pq resolver (M7)", () => {
   });
 });
 
-describe("verifier (M6)", () => {
+describe("verifier", () => {
   it("accepts a valid presentation (all 7 checks pass)", async () => {
     const nonce = verifier.newSessionNonce();
     const presentation = await makePresentation(nonce);

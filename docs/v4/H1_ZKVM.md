@@ -24,11 +24,11 @@
 - Controls: the honest input is accepted; a tampered signature, an under-age holder (threshold
   21) and a wrong holder secret are refused (`$.controls`).
 - Cost [M] (3 runs, CPU prover, succinct receipts; not a Phase D series): user cycles
-  <!--ledger:vFourZkvmUserCycles-->3,874,248 (total <!--ledger:vFourZkvmTotalCycles-->4,325,376, <!--ledger:vFourZkvmSegments-->5 segments);
-  proving median <!--ledger:vFourZkvmProveMedianS-->909 s; receipt <!--ledger:vFourZkvmReceiptBytes-->223,762 B;
-  verification median <!--ledger:vFourZkvmVerifyMedianMs-->11.6 ms.
-- For comparison on the same laptop: v4 Groth16 cold proving median <!--ledger:vFourBenchColdProveMedianMs-->1090 ms (snarkJS,
-  Windows) and <!--ledger:vFourBenchWslColdRsProveMedianMs-->159 ms (rapidsnark, WSL2); the two statements differ (v4 also
+  3,874,248 (total 4,325,376, 5 segments);
+  proving median 909 s; receipt 223,762 B;
+  verification median 11.6 ms.
+- For comparison on the same laptop: v4 Groth16 cold proving median 1090 ms (snarkJS,
+  Windows) and 159 ms (rapidsnark, WSL2); the two statements differ (v4 also
   proves issuance-tree membership and non-revocation; H1 verifies the ML-DSA signature itself).
 
 ## Assumptions compared (with sources)
@@ -55,7 +55,7 @@ https://dev.risczero.com/api/zkvm/install.
 
 ## Provenance note (2026-10-01)
 
-- `results/v4/h1/zkvm_mldsa.json` (the six vFourZkvm* ledger keys) records neither the time of
+- `results/v4/h1/zkvm_mldsa.json` (the source of the six values above) records neither the time of
   the measurement nor the code version: it has no timestamp and no sha256 of the guest, host or
   fixture code. `results/v4/h1/env.json` says "3 proving runs on 2026-09-29", a date without a
   time or zone.

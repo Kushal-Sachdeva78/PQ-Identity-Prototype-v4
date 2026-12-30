@@ -117,7 +117,7 @@ describe("--dev-rerun output paths", () => {
     expect(() => L.fixcheckDirs("2026-10", () => false)).toThrow(/YYYY-MM-DD/);
   });
 
-  it("never the ledger-cited dev results, the mutation folders, the frozen series or setup/", () => {
+  it("never the cited dev results, the mutation folders, the frozen series or setup/", () => {
     for (const p of [
       L.DEV_SUITE_REL,
       L.DEV_ATTACK_MATRIX_REL,
@@ -364,7 +364,7 @@ describe("--dev-rerun labels", () => {
   it("purpose, expected outcome and next steps: a difference is review and is never dropped", () => {
     expect(L.FIXCHECK_PURPOSE).toMatch(/^D-034: .*dev run 10 and campaign 5$/);
     expect(L.FIXCHECK_EXPECTED).toMatch(/any difference is review/);
-    expect(L.fixcheckNext("results/v4/fixcheck/2026-10-04", "verification/v4/fixcheck_2026-10-04", "review", full).join(" ")).toMatch(/REVIEW: .*nothing here is hidden/);
+    expect(L.fixcheckNext("results/v4/fixcheck/2026-10-04", "verification/v4/fixcheck_2026-10-04", "review", full).join(" ")).toMatch(/REVIEW: .*no timed series until every difference is settled/);
     expect(L.fixcheckNext("o", "l", "pass", full)[0]).toBe("commit o/ and l/ (whatever the status: the record of the D-034 rerun is kept)");
     expect(L.fixcheckNext("o", "l", "pass", full)[1]).toMatch(/^every verdict and every mutation row equals the dev runs: record it in DECISIONS/);
     expect(L.fixcheckNext("o", "l", "fail", full).join(" ")).toMatch(/^commit .*FAIL: /);

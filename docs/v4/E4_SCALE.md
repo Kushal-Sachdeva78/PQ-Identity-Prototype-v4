@@ -159,9 +159,8 @@ Notes:
   `static-nodes.json` and disables discovery instead (also: no UDP socket).
 - Observed on this host: each java.exe listens only on 127.0.0.1 (one RPC and one P2P TCP port),
   no UDP sockets, about 440 MB working set per node, 2 s block interval, 3 peers per node.
-- Firewall: all sockets are loopback-only, so no inbound rule should be needed. Whether Windows
-  showed a firewall dialog on the desktop cannot be checked from the command line; check once
-  when running `up` in the quiet window and answer "Cancel" / do not allow public networks if asked.
+- Firewall: all sockets are loopback-only, so no inbound rule should be needed. If Windows
+  shows a firewall dialog while `up` runs, choose "Cancel" and do not allow public networks.
 - `down` stops the nodes (MSYS `kill`, then `taskkill /F /T` on the Windows pid if needed) and
   warns if an RPC port still answers. `clean` = `down` + delete `.scratch-v4/besu/`.
 - SECURITY: `generate-blockchain-config` writes the 4 validator node PRIVATE keys to
@@ -237,7 +236,7 @@ a mutation campaign and other jobs used the CPU, and while v4 sources were being
   batch stall; E4 measures both as shipped; the chainId checks are not removed by any variant.
   The no-stall variant is reported only with its label (client variant, not shipped: the harness
   sets ethers batchStallTime to 0 for this pass; Windows host, unpinned (D-021); cause of any
-  difference not established; loopback, same host), in the ledger keys `vFourScaleVerifierNoStall*`
+  difference not established; loopback, same host), under the names `vFourScaleVerifierNoStall*`
   (`verifier.json`; `vFourScaleVerifierNoStallMinMs` next to the as-shipped
   `vFourScaleVerifierMinMs`) and `vFourScaleAnvilNoStall*Ms`, `vFourScaleBesuNoStall*Ms`
   (`besu.json`, the six reads; their as-shipped counterparts are `vFourScaleAnvil*Ms`,

@@ -17,7 +17,7 @@ import { robustnessRoot, protocolRecord, assertCommitted, budgetDeviation } from
 import { errClass, errMsg, type FuzzCase, type FuzzTarget, type CaseOutcome, type Violation } from "./fuzz_types.ts";
 
 /**
- * Fuzz runner of the robustness row (DECISIONS D-034; pre-registration in docs/v4/ROBUSTNESS.md).
+ * Fuzz runner of the robustness series (DECISIONS D-034; pre-registration in docs/v4/ROBUSTNESS.md).
  *
  *   node --import tsx harness/v4/robustness/fuzz.ts --campaign <name> [--targets all|pure|chain|T-a,T-b]
  *        [--coverage] [--windows-repo <dir>] [--deviation "<text>" --scale <f> --case-cap-sec <s> --target-cap-min <m>]

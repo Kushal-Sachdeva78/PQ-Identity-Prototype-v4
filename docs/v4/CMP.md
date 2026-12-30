@@ -5,7 +5,7 @@ Protocol for the comparable benchmark series (DECISIONS D-034). Written 2026-10-
 
 - This file extends the publication copy of `docs/v4/BENCH_PROTOCOL.md`, whose text above
   "## Deviations" has SHA-256
-  `b5e709c7ee2f24d798afa41467a9cb946572da24dcc5e6229fced232ef060498`. Its rules apply unless this
+  `09eb923c7fc3e89ed8efbd467365846dda32bc2bd120ef4d2c1104ad95cb7b34`. Its rules apply unless this
   file says otherwise. Every cmp runner checks that hash when it starts and refuses if it changed.
   The original experiment snapshot used normative hash
   `d3883a2146e5b0f028f9668376367e7ff7d2406f7096dd87bfddb0aff67fa45f`; that historical hash remains
@@ -14,8 +14,8 @@ Protocol for the comparable benchmark series (DECISIONS D-034). Written 2026-10-
 - Every cmp campaign records the SHA-256 of this file above "## Deviations" (`env.json`,
   `cmpProtocolSha256`, LF line ends) and refuses to resume if it changed. Deviations are appended
   to the last section, dated, before the affected run.
-- Existing campaigns, summaries, ledger keys and claims are not changed or replaced. Results of
-  this series get new ledger keys.
+- Existing campaigns, summaries and reported values are not changed or replaced. Results of
+  this series are reported under new names.
 - Code: `harness/v4/cmp/` (`spec.ts`, `build_v2_o2.ts`, `inputs.ts`, `eddsa_fixture.ts`,
   `wallet_data.ts`, `child_wallet.ts`, `child_curve.ts`, `cold.ts`, `warm.ts`, `runner.ts`,
   `log_scrub.ts`, `smoke_reset.ts`). Analysis: `scripts/cmp/analyze_cmp.py`. Window script:
@@ -221,7 +221,7 @@ Protocol for the comparable benchmark series (DECISIONS D-034). Written 2026-10-
   the build, `inputs.ts` and smoke runs hold `results/v4/BUSY`; every runner refuses while either
   exists. The window script holds ONE `results/v4/bench/RUNNING` around warm_cmp, wallet_cmp and
   cold_cmp (`markers.ts run`; the runners borrow it through `PQID_MARKER_TOKEN`), so no other work
-  can start between them. While RUNNING exists: only editing files or reading on the web (docs/BENCHMARK_POLICY.md).
+  can start between them. While RUNNING exists, the machine gets light use only (docs/BENCHMARK_POLICY.md).
 - Before the window, set by hand (no v4 code changes system settings): sleep and standby "Never"
   on AC, lid close "Do nothing", Windows Update paused, nothing else running (no tests,
   builds or WSL work).
@@ -270,7 +270,7 @@ Protocol for the comparable benchmark series (DECISIONS D-034). Written 2026-10-
 
 ## Reporting
 
-- New ledger keys only (a "Cmp" infix); the existing keys stay as they are.
+- New value names only (a "Cmp" infix); the existing ones stay as they are.
 - Which series a table, figure, pack or criterion cites (D-029, D-032) changes only by a DECISIONS
   entry written before the cmp analysis is read.
 - v4 rows carry their key label; rows made with the dev key say "dev". The summary label names the
@@ -325,7 +325,7 @@ Run from the repository root in Git Bash, on AC power, with other work stopped.
   `results/v4/BUSY`, then the analysis and the private-string check of `_smoke/`; logs in
   `results/v4/cmp/_smoke/logs/`. `PQID_CMP_WITH_CURVE=1` includes the curve condition;
   `PQID_CMP_SMOKE_NO_MARKER=1` passes `--smoke-no-marker`.
-- Smoke numbers are never quoted, never enter the claims ledger, and may be deleted.
+- Smoke numbers are never quoted and may be deleted.
 
 ## Known limits [A]
 

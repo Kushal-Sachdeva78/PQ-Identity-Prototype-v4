@@ -15,7 +15,7 @@ arithmetic, [A] assumption.
   affected run.
 - Nothing in `packages/`, `onchain/contracts/v4/`, `harness/v4/scale.ts`, `harness/v4/scale_lib.ts`,
   `harness/v4/bench/` or `results/v4/scale/` changes. Every client variant and read plan is built at
-  run time in the harness. The existing E4 results and ledger keys stay as they are.
+  run time in the harness. The existing E4 results stay as they are.
 
 ## 1. Purpose and pre-registered predictions
 
@@ -431,6 +431,6 @@ start; cr_win about 1.6 h. Total about 3.5 h.
 - 2026-10-04 (after the campaigns; provenance audit): `summary.json` and `cross_env.json` now record
   `generatedBy`, `generatedUtc`, the sha256 of `scripts/chainread/analyze.py` and each analysed
   target's measured start and end (from its env.json). The analysis was rerun for cr_wsl, cr_win
-  and the cross comparison; every earlier field is identical, so the 670 chain-read ledger keys keep
-  their values and only their recorded file sha256 and commit changed.
+  and the cross comparison; every earlier field is identical, so the 670 reported chain-read values
+  are unchanged and only the recorded file sha256 and commit differ.
 

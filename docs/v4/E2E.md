@@ -61,7 +61,7 @@ recorded). The chain is reached over JSON-RPC.
   `staticNetwork`, Node's global HTTP agent options). The harness asserts the shipped provider
   options and refuses otherwise. No client variant is part of this series: there is no `--client`
   option (D-034: variants such as no batch stall are "variant, not shipped" and belong to the
-  chain-read row).
+  chain-read series).
 - Prover: snarkJS (the wallet default) is required. rapidsnark (`--prover rapidsnark`,
   `PQID_RAPIDSNARK`, WSL only) is optional and gets its own campaigns.
 - Key: the run's key spec (`--key-spec <repo-relative JSON>`); every artifact is hashed and checked
@@ -342,7 +342,7 @@ recorded). The chain is reached over JSON-RPC.
   warm-up + 3 blocks by default, settle 5 s; no postponing; Node and Anvil versions not enforced;
   any key; output under `<results root>/_smoke/` (the folder carries its own ignore file); no marker
   held.
-- Smoke numbers are never quoted and never enter the claims ledger.
+- Smoke numbers are never quoted.
 
 ## 15. Devices
 
@@ -355,8 +355,7 @@ recorded). The chain is reached over JSON-RPC.
   `harness/v4/e2e/testnet_check.ts` with the same endpoint, chain id and caps, and for an internet
   endpoint asks for a typed YES before anything is sent. It scrubs user name, host name and home
   paths from the logs before it packs them. An iPhone cannot run the full presentation with the
-  current code (no Node runtime). Steps: `docs/v4/A4_TESTNET.md`. Device results stay out of the
-  IRIS submission material (D-031).
+  current code (no Node runtime). Steps: `docs/v4/A4_TESTNET.md` (D-031).
 
 ## 16. Known limits [A]
 
@@ -384,7 +383,7 @@ recorded). The chain is reached over JSON-RPC.
 - S8 is not Phase D `wp`: it adds the snarkJS import (cold), the zkey and witness hashes and the
   shape check of the shipped `proveV4`; any comparison with Phase D is labelled cross-environment
   and different work. `aux.zkeySha256Ms` estimates the zkey-hash share [S].
-- The chain-read row also measures wallet registry reads on WSL loopback with the same toolchain.
+- The chain-read series also measures wallet registry reads on WSL loopback with the same toolchain.
 - Dev key until the ceremony key replaces it.
 
 ## Commands

@@ -13,7 +13,7 @@ import { summarize, timeSyncMs, type SampleSummary } from "@pqid/common/stats";
 const { Client } = pgPkg;
 
 /**
- * M9: centralized classical baseline for Table VI — OAuth2-style bearer
+ * Centralized classical baseline for Table VI — OAuth2-style bearer
  * tokens + ECDSA P-256 + a PostgreSQL-backed PII store, all MEASURED [M]
  * (the paper's baseline column was reference/analytical [A]).
  *

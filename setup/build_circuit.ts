@@ -6,9 +6,9 @@ import { hostMeta } from "@pqid/common/meta";
 
 /**
  * Compile circuits/credential_auth.circom with the pinned circom 2.2.3 binary
- * and record the REAL constraint/wire/input counts (no targets, no tuning).
- * The paper claims 21,434 constraints / 21,472 wires / 5 public / 41 private;
- * divergences are recorded in RESULTS.md, not papered over.
+ * and record the measured constraint/wire/input counts.
+ * The paper reports 21,434 constraints / 21,472 wires / 5 public / 41 private;
+ * differences are recorded in RESULTS.md.
  */
 function circomBinary(): string {
   const win = path.join(REPO_ROOT, "tools", "circom.exe");

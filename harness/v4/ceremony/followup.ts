@@ -71,7 +71,7 @@ import type { RekeyProbe } from "./rekey_probe.ts";
  *
  * Exit codes: 0 pass, 1 fail, 2 usage, 3 refused before the start (nothing written), 4 stopped
  * after the start (a refusal during the run; the run folder and logs exist), 5 review
- * (finished; a difference from the dev-key run needs a person to look).
+ * (finished; a difference from the dev-key run needs a manual check).
  */
 
 type StepName = "verify" | "keys" | "install" | "suite" | "mutation";
@@ -108,7 +108,7 @@ const fileRec = (r: string) => ({ file: r, sha256: shaOrNull(r) });
 /**
  * The output rule of a run kind, applied to every run output before it is written (records,
  * logs, configs, probes, tables, the folders): the post-fix rerun writes only under
- * results/v4/fixcheck/<run>/ and verification/v4/fixcheck_<run>/ and never a ledger-cited path
+ * results/v4/fixcheck/<run>/ and verification/v4/fixcheck_<run>/ and never a path with cited results
  * (L.assertFixcheckOutput, which throws). The ceremony modes have no such rule (null).
  */
 export function outputGuardFor(kind: L.RunKind): ((rel: string) => string) | null {
@@ -271,7 +271,7 @@ export interface RunDirs {
 /** Names only; nothing is created here. */
 export function runDirs(o: Pick<Options, "kind" | "label" | "date">): RunDirs {
   if (o.kind === "devrerun") {
-    // results/v4/fixcheck/<date>[_rN]/ and verification/v4/fixcheck_<date>[_rN]/, never a ledger-cited path
+    // results/v4/fixcheck/<date>[_rN]/ and verification/v4/fixcheck_<date>[_rN]/, never a path with cited results
     const f = L.fixcheckDirs(o.date, (r) => fs.existsSync(abs(r)));
     return { runId: `fixcheck_${f.name}`, out: L.assertFixcheckOutput(f.out), logs: L.assertFixcheckOutput(f.logs), keyDir: L.KEY_DIR_REL, pinsRel: L.DEV_PINS_REL, specRel: null };
   }

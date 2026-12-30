@@ -1,6 +1,5 @@
-# Never send these into an image: private material, git history, local tools, scratch and
-# build output. Docker matches a bare pattern at the context root only, so the private
-# folders are also listed with **/. Build from the publication folder.
+# Keep local files, git history, tools, scratch and build output out of the image. Docker
+# matches a bare pattern at the context root only, so private/ is also listed with **/.
 .git
 .git/
 private/

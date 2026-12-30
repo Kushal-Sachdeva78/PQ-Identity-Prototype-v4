@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { mulberry32, shuffle } from "../bench/lib.ts";
 
 /**
- * Pure helpers of the load test "verifier library under concurrent load" (robustness row,
+ * Pure helpers of the load test "verifier library under concurrent load" (robustness series,
  * DECISIONS D-034; protocol in docs/v4/ROBUSTNESS.md section 3). No I/O except the Linux
  * /proc readers at the end and ClockWatch (timers only). Unit-tested in tests/v4/robustness_load.test.ts.
  */

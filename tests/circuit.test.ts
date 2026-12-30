@@ -18,9 +18,8 @@ import { RevocationTree, SMT_DEPTH } from "@pqid/revocation";
 import { buildCircuitInput, type PublicInputs, type PrivateInputs } from "@pqid/wallet/witness";
 
 /**
- * Circuit witness correctness + SMT membership/non-membership parity tests
- * (M2/M3 acceptance). Uses constant fixtures only; proving uses the pinned
- * zkey from setup/out.
+ * Circuit witness correctness + SMT membership/non-membership parity tests.
+ * Uses constant fixtures only; proving uses the pinned zkey from setup/out.
  */
 const FIXTURE_PK_ISSUER = Buffer.alloc(1312, 0xa7); // deterministic stand-in key bytes
 const HOLDER_SECRET = 123456789n;

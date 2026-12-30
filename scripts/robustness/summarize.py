@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Index of the robustness row's results (DECISIONS D-034; docs/v4/ROBUSTNESS.md section 8).
+"""Index of the robustness series' results (DECISIONS D-034; docs/v4/ROBUSTNESS.md section 8).
 
 Reads the per-campaign summaries the runners and analyze_load.py wrote:
   results/v4/robustness/fuzz/<campaign>/summary.json          (harness/v4/robustness/fuzz.ts)

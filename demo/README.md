@@ -7,5 +7,4 @@
   revocation then no presentation.
 - Recorded fallback: `python demo/record_mp4.py` renders `demo/out/transcript.txt` (written by
   the live run) as `demo/v4_demo_fallback.mp4` (1280x720, H.264, needs ffmpeg). The screen shows
-  program output only, no timings (performance numbers come from Phase D) and no names.
-- Slides and the spoken script are not in this repository.
+  program output only, without timings (performance numbers come from Phase D).

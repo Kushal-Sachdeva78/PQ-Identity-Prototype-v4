@@ -80,7 +80,7 @@ function main(): void {
       subSecondCoreRapidsnark: coreRapidsnark < 1000,
       subSecondCoreSnarkjs: coreSnarkjs < 1000,
       qualifier:
-        "the sub-second claim holds ONLY for the native (rapidsnark) prover path; the snarkJS-path total must always carry that qualifier",
+        "the sub-second claim holds only for the native (rapidsnark) prover path, not for the snarkJS path",
     },
     paperClaim: {
       manuscriptVersion: "V6.6",

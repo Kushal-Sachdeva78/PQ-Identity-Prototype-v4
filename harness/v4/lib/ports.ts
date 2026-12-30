@@ -12,9 +12,9 @@ export const PORTS = Object.freeze({
   chainReadAnvilWsl: 8770,
   /** Chain-read campaign, Anvil on the Windows host. */
   chainReadAnvilWindows: 8771,
-  /** Verifier load test (robustness row). */
+  /** Verifier load test (robustness series). */
   loadTest: 8780,
-  /** Fuzzing (robustness row). */
+  /** Fuzzing (robustness series). */
   fuzzing: 8781,
   /** End-to-end presentation series. */
   endToEnd: 8790,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Drivers of the robustness row (DECISIONS D-034; docs/v4/ROBUSTNESS.md). Run from Git Bash on
+# Drivers of the robustness series (DECISIONS D-034; docs/v4/ROBUSTNESS.md). Run from Git Bash on
 # the Windows host (the primary environment), from the repository root.
 #
 #   bash scripts/robustness/run_robustness.sh fuzz  --campaign <name>
@@ -150,7 +150,7 @@ if [ "$INNER" = 0 ] && [ "$MODE" != smoke ]; then
   mkdir -p "$LOGS"
   echo "# robustness $MODE $CAMPAIGN started $(stamp); HEAD $(GIT_OPTIONAL_LOCKS=0 git rev-parse HEAD); node $("$NODE_BIN" --version)" >> "$STEPS"
   "${TSX[@]}" harness/v4/lib/markers.ts run --kind "$KIND" --campaign "robustness/$MODE/$CAMPAIGN" \
-    --runner scripts/robustness/run_robustness.sh --owner "local" --note "robustness row ($MODE), docs/v4/ROBUSTNESS.md" \
+    --runner scripts/robustness/run_robustness.sh --owner "local" --note "robustness series ($MODE), docs/v4/ROBUSTNESS.md" \
     -- "$(bash_path)" "$SELF" "$MODE" "${ORIG_ARGS[@]}" --inner
   rc=$?
   echo "   $(stamp) marker released; inner exit $rc" >> "$STEPS"

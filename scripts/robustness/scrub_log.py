@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scrub a driver log in place (robustness row; scripts/robustness/run_robustness.sh).
+"""Scrub a driver log in place (robustness series; scripts/robustness/run_robustness.sh).
 
 Usage: python scripts/robustness/scrub_log.py <log file> <needle>=<tag> [<needle>=<tag> ...]
 

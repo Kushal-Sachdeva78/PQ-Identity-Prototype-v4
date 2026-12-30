@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { REPO_ROOT, sha256FileHex, sanitize, opt } from "../bench/lib.ts";
 
 /**
- * Results root of the robustness row (DECISIONS D-034): results/v4/robustness/.
+ * Results root of the robustness series (DECISIONS D-034): results/v4/robustness/.
  * Smoke runs write only under results/v4/robustness/_smoke/, which is ignored by git twice: by
  * the line `results/v4/robustness/_smoke/` in the repository .gitignore and by a one-line
  * `.gitignore` ("*") that the runners place inside _smoke/ itself, so smoke output can never be
@@ -27,7 +27,7 @@ export function robustnessRoot(smoke: boolean): string {
 export const ROBUSTNESS_DOC = path.join(REPO_ROOT, "docs", "v4", "ROBUSTNESS.md");
 
 /**
- * SHA-256 of docs/v4/ROBUSTNESS.md (the row's protocol and pre-registration) above
+ * SHA-256 of docs/v4/ROBUSTNESS.md (the protocol and pre-registration of the series) above
  * "## Deviations" with LF line ends (`normative`), and of the whole file (`file`).
  */
 export function robustnessProtocolSha(): { normative: string; file: string } {
@@ -49,7 +49,7 @@ export function protocolRecord(smoke: boolean): { normative: string; file: strin
 }
 
 /**
- * What a full (non-smoke) run of this row requires to be committed and unchanged against HEAD:
+ * What a full (non-smoke) run of this series requires to be committed and unchanged against HEAD:
  * the protocol, the harness and its helpers, the drivers, the forge tests and configuration, and
  * the code under test. A pre-registered hash only means something when git recorded the text.
  */

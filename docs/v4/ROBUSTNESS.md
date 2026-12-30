@@ -27,7 +27,7 @@ Labels: [M] measured, [S] estimate from the stated arithmetic, [A] assumption.
   file changes. Existing helpers are imported read-only (`harness/v4/scale_lib.ts`,
   `harness/v4/bench/lib.ts`, `guard.ts`, `harness/v4/r1cs_tools.ts`, `harness/v4/lib/`).
 - Load-test and fuzz results never enter the attack-matrix counts.
-- Smoke output (`results/v4/robustness/_smoke/`) is never quoted and never enters the ledger.
+- Smoke output (`results/v4/robustness/_smoke/`) is never quoted.
 
 ## 1. Purpose
 
@@ -35,7 +35,7 @@ E4 measured the verifier one presentation at a time in one process (`results/v4/
 Concurrency, latency percentiles under load, error rate under load, the cost of hostile replies,
 the session-store limit and exactly-once under load were not measured. Hostile input was tested
 by example only (security suite, `tests/v4/*`); nothing generated inputs, and the randomised IMT
-tests are unseeded. This row adds both.
+tests are unseeded. This series adds both.
 
 Code-reading hypotheses, stated before the data and reported whatever the runs show (they are
 hypotheses, not findings, until a full campaign records them):
@@ -92,7 +92,7 @@ need a shared atomic consume).
   comparison across the two is labelled cross-environment (D-032). On Linux the driver requires
   `PQID_NODE` (the Node binary) and `PQID_ANVIL_DIR` (the directory of that Anvil, put first on
   PATH, so `packages/ledger` startAnvil finds it; packages unchanged) and `PQID_WINDOWS_REPO`
-  for the marker. The clone must first be brought to the committed state of this row.
+  for the marker. The clone must first be brought to the committed state of this series.
 - Toolchain checks: the driver checks Node and Anvil of its OS before a full fuzz or load step,
   and `load.ts` refuses a full run itself unless `process.version` and `anvil --version` (the
   binary startAnvil uses) match the toolchain of its OS (win32: v24.18.0 and 1.5.1; linux:
@@ -116,7 +116,7 @@ need a shared atomic consume).
 - cachedReads: `harness/v4/scale_lib.ts` cachedLedger over a second traced `LedgerV4.connect`. It
   is a harness read cache, "variant, not shipped"; its numbers are never reported as verifier
   capacity. No other client variant.
-- If the chain-read row later changes the shipped client, the asShipped cells need a new campaign.
+- If the chain-read series later changes the shipped client, the asShipped cells need a new campaign.
 
 ### 3.4 Levels (pre-registered)
 
@@ -476,8 +476,8 @@ figure is reported.
   fuzzing; such a fix gets tests, the security suite and the mutation campaign again before any
   timed series, and a DECISIONS entry (D-034). A circuit finding falls under the B7 freeze and the
   re-key rule and is decided separately.
-- Tests are never weakened. A failure that has no fix stays in `results/` and on the task list; it is never
-  added as a skipped or expected-fail test. Confirmed and fixed failures become regression
+- A failure that has no fix stays in `results/` as an open failure. It is never added as a skipped or
+  expected-fail test, and no test is loosened to make it pass. Confirmed and fixed failures become regression
   fixtures under `tests/v4/`.
 - Every free-text field goes through `sanitize` (no repo path, home, temp, user or host name).
 
@@ -496,7 +496,7 @@ results/v4/robustness/
 
 ## 9. Commands
 
-Run from the repository root in Git Bash on the Windows host. Full runs need this row committed
+Run from the repository root in Git Bash on the Windows host. Full runs need this series committed
 first (header of this file).
 
 1. Smoke of every runner (a few minutes; no marker; refuses while one exists):

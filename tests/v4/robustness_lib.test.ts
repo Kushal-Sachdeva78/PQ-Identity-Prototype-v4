@@ -31,7 +31,7 @@ import { assertCommitted, budgetDeviation, checkCommitted, COMMITTED_PATHS } fro
 import { SEEDS } from "../../harness/v4/lib/seeds.ts";
 
 /**
- * Unit tests of the robustness row's in-repo seeded generator and its references
+ * Unit tests of the robustness series' in-repo seeded generator and its references
  * (DECISIONS D-034; docs/v4/ROBUSTNESS.md). The references are checked against independent
  * facts (known CRC values, Date.UTC, hand-made cases), not against the package code they judge.
  */

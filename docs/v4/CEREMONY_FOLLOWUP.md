@@ -4,7 +4,7 @@ What to run after the multi-party ceremony (`ceremony/PROCEDURE.md`). Written
 2026-10-01 to 2026-10-03, before the ceremony.
 
 - Kit and the ceremony itself: `ceremony/README.md`, `ceremony/PROCEDURE.md` (run by hand
-  by the coordinator; the follow-up contacts no one and publishes nothing).
+  by the coordinator).
 - Entry: `scripts/ceremony/followup.sh` (Git Bash, Windows host). Driver:
   `harness/v4/ceremony/followup.ts`. Pure rules: `harness/v4/ceremony/followup_lib.ts`. Key checks in
   a child process: `harness/v4/ceremony/key_checks.ts`. Rekey loader: `harness/v4/ceremony/rekey.mjs`
@@ -22,7 +22,7 @@ What to run after the multi-party ceremony (`ceremony/PROCEDURE.md`). Written
 | Ceremony finished | `ceremony/v4/final/` | `ceremony_transcript.json`, `credential_auth_v4_final.zkey`, `verification_key.json`, `Groth16Verifier.sol` (PROCEDURE step 4) |
 | At least three contributors, including one external | transcript, plus the coordinator's declaration | 3 or more non-beacon contributions under 3 or more distinct names; the coordinator names the index of each contribution made by a person outside the project on their own computer (`--external 2` or `--external 2,3`) |
 | Kit audit passed | PROCEDURE step 5 | `[audit] ALL CHECKS PASSED` |
-| Check-only run passed | `followup.sh --check-only --external <i>` | `followup.sh: PASS` (or REVIEW with only warnings a person has looked at) |
+| Check-only run passed | `followup.sh --check-only --external <i>` | `followup.sh: PASS` (or REVIEW with only warnings, each checked by hand) |
 | Follow-up code committed | the driver checks `git status` (read only) | nothing uncommitted under `followup_lib.ts` `CODE_PATHS`; otherwise the real run refuses |
 | Ports recorded | DECISIONS D-041 | 8800 (suite) and 8801 to 8899 (mutation, one per defence; 8801 to 8859 for the 59 defences) |
 | No other work | `results/v4/bench/RUNNING`, `results/v4/BUSY` | neither exists; nothing else CPU-heavy runs (the follow-up holds `results/v4/BUSY`) |
@@ -218,7 +218,7 @@ unverified key is never installed, and the suite and mutation steps never run af
 |---|---|---|---|
 | C1 security suite | Windows | dev (run 10, `results/v4/security_suite.json`) | re-run by this follow-up into its dated folder |
 | C3 mutation campaign | Windows | dev (campaign 5, `results/v4/mutation.json`) | re-run by this follow-up (circuit mutants keep throwaway keys) |
-| Phase D `warm`, `cold_v4` (`results/v4/bench/`) | Windows snarkJS | dev key | stay as they are (ledger-cited, labelled dev key); the v4 rows of `cold_cmp` and `warm_cmp` are the post-ceremony repeat (D-034) |
+| Phase D `warm`, `cold_v4` (`results/v4/bench/`) | Windows snarkJS | dev key | stay as they are (cited, labelled dev key); the v4 rows of `cold_cmp` and `warm_cmp` are the post-ceremony repeat (D-034) |
 | Phase D `cold_v2v3` | Windows snarkJS | no v4 key | not affected |
 | Phase D `warm_wsl`, `cold_rs_wsl` (`results/v4/bench_wsl/`) | WSL snarkJS and rapidsnark | dev key | stay as they are; the WSL v4 Phase D repeat (D-034) uses the ceremony key, but no runner takes a non-dev key with rapidsnark in WSL yet (open point 5) |
 | cmp `cold_cmp`, `warm_cmp` | Windows snarkJS | not run yet | v4 condition with the ceremony key |
@@ -427,8 +427,8 @@ bash scripts/ceremony/followup.sh --dev-rerun
 2. Closed: `ceremony/PROCEDURE.md` step 7 names the new `setup/pins_v4_ceremony.json` and asks
    for the external contribution indexes.
 3. Anonymised copies: the installed transcript copy and the zkey carry contributor names, and
-   `setup/pins_v4_ceremony.json` and `setup/key_spec_v4_ceremony.json` pin that key. Choose which
-   of these files an anonymised copy may contain before one is made.
+   `setup/pins_v4_ceremony.json` and `setup/key_spec_v4_ceremony.json` pin that key. An
+   anonymised copy has to account for these files.
 4. The suite's fixed "dev key" label text and the dev beacon of route T1 (frozen harness).
 5. No runner for the WSL v4 Phase D repeat with a non-dev key: the Phase D runners name the dev
    key (`harness/v4/bench/lib.ts`, `inputs.lock.json`), and the cmp runners are snarkJS on Windows.

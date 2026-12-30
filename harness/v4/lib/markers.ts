@@ -12,8 +12,8 @@ import { REPO_ROOT, sanitize, utcNow, opt, flag } from "../bench/lib.ts";
  *   repository through its /mnt/c path (pass that path explicitly).
  * - results/v4/BUSY: held by untimed but CPU-heavy work (fuzzing, builds).
  * - Every runner refuses to start while either marker exists, in any repository it checks.
- *   A marker is never replaced automatically, even when it looks stale: a person removes a
- *   stale marker after checking that nothing runs (the pid inside a marker written from WSL
+ *   A marker is never replaced automatically, even when it looks stale: remove a stale
+ *   marker by hand after checking that nothing runs (the pid inside a marker written from WSL
  *   cannot be checked from Windows, or the other way round).
  *
  * The marker records who and when without usernames, hostnames or paths: campaign, runner

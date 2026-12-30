@@ -19,7 +19,7 @@ import { buildFixtureTree } from "./fixture.ts";
  * Groth16 proof verifies AND the verifier accepts — both verifier-side checks
  * (on-chain pk_issuer resolution + Groth16.verify) pass by construction.
  *
- * This probe EXISTS TO DOCUMENT the gap honestly (it is the paper's stated
+ * This probe documents the gap (it is the paper's stated
  * wallet-honesty assumption, with in-circuit Dilithium verification or TEE
  * attestation as the [F] mitigations). A PASS here means the gap reproduces
  * exactly as the paper describes.

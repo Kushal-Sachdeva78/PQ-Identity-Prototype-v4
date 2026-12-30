@@ -147,7 +147,7 @@ Clock: `process.hrtime.bigint()` (monotonic, ns), reported in ms.
 ## Quiet machine
 
 - While a timed series runs, `results/v4/bench/RUNNING` exists (created at the start, removed at
-  the end or on interrupt). Rule (docs/BENCHMARK_POLICY.md): light use only (editing files, reading on the web); no builds,
+  the end or on interrupt). Rule (docs/BENCHMARK_POLICY.md): light use only; no builds,
   tests, compiles, LaTeX runs or analyses. A runner refuses to start while a live runner holds
   the marker; a stale marker (dead pid) is replaced.
 - Guard reading (`guard.ts`): machine-wide CPU busy percent from `os.cpus()` tick counters over
@@ -220,7 +220,7 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
   `cold_campaign.ts --smoke --campaign cold_v4 --versions v4`;
   `cold_campaign.ts --smoke --campaign cold_v2v3 --versions v2,v3 --provers snarkjs`;
   `python scripts/bench/analyze.py --smoke`.
-- Smoke numbers are never quoted, never enter the claims ledger, and may be deleted.
+- Smoke numbers are never quoted and may be deleted.
 
 ## Known limits [A]
 
@@ -266,7 +266,7 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
     WSL runner passes `--windows-repo <the /mnt/c path of the Windows repository>`. Untimed
     CPU-heavy work holds `results/v4/BUSY`. A runner built on `markers.ts` refuses to start while
     either marker exists in any repository it checks. Unlike the "Quiet machine" rule above, a stale
-    marker is never replaced automatically; a person removes it after checking that nothing runs (a
+    marker is never replaced automatically; it is removed by hand after checking that nothing runs (a
     pid written from WSL cannot be checked from Windows). Creation is exclusive (O_EXCL, also on
     /mnt/c). `markers.ts run` holds a marker across a multi-step driver; a runner it starts uses
     that marker through `PQID_MARKER_TOKEN` and gets the Windows path in `PQID_WINDOWS_REPO`. A
@@ -300,7 +300,7 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
         ports of committed code (`ports.ts`), minus the runner's own ports; a foreign listener makes
         the reading busy. A gap of more than 1 s between wall-clock and monotonic time over the
         window (host suspend, VM pause or clock step) also makes it busy.
-    - The comparable-benchmark row and any Phase D repeat keep the guard.ts rule unchanged: guard.ts
+    - The comparable-benchmark series and any Phase D repeat keep the guard.ts rule unchanged: guard.ts
       itself (frozen runners) or the `guardTs` verdict, which replays the guard.ts rule on the same
       window.
     - `machineWideQuiesced` (guard.ts CPU formula, every platform) is recorded as the like-for-like
@@ -402,9 +402,9 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
     phase, other sizes, series, settle or CPUs, or source drift.
   - A failed step is resumed in the same campaign with `--from <step>`. Its incomplete output is
     moved aside as `<name>.failed-<UTC>`, kept and never analysed.
-  - Existing E4 files, ledger keys and campaigns are unchanged.
+  - Existing E4 files, reported values and campaigns are unchanged.
 
-- 2026-10-03: robustness row (DECISIONS D-034 and the new D-038 entry). The timed load test
+- 2026-10-03: robustness series (DECISIONS D-034 and the new D-038 entry). The timed load test
   "verifier library under concurrent load" (`harness/v4/robustness/load.ts`; Anvil on
   127.0.0.1:8780; seed robustness.load 20261021) runs under its own protocol,
   `docs/v4/ROBUSTNESS.md` section 3. Each campaign records that file's normative SHA-256 (text above
@@ -453,8 +453,8 @@ Run from the repo root in a normal terminal, on AC power, with other work stoppe
   - A non-smoke run needs the ceremony key spec, or --allow-dev-key with every record labelled "dev
     key".
 
-- 2026-10-03: comparable benchmark series (cmp; DECISIONS D-040, D-034 row "Make benchmarks
-  comparable"). Addendum `docs/v4/CMP.md`. Its SHA-256 above its own "## Deviations" heading (LF
+- 2026-10-03: comparable benchmark series (cmp; DECISIONS D-040 and
+  D-034). Addendum `docs/v4/CMP.md`. Its SHA-256 above its own "## Deviations" heading (LF
   line ends) is `b978cea6d3d43a1e21f7e30fd096699672134bd67b880dade08a3df1b1e7b84d` as written. Every
   cmp `env.json` records it as `cmpProtocolSha256`, and the runners refuse to resume if it changes.
   The addendum extends the text above (normative SHA-256

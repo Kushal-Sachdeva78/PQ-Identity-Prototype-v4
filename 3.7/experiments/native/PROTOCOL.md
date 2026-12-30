@@ -91,8 +91,8 @@ sum of separately measured medians is presented as a full trace.
   elapsed time. Report measured counts and errors explicitly.
 - Original C5 still reports its original cold snarkJS failure. These are warm,
   development-key, instrumented exploratory results, under different conditions.
-- No writes to frozen results, packages, setup keys or earlier document versions. Windows/WSL source equality is checked before running, sources
-  and pins are hashed again after running. No git commits or external transactions.
+- Frozen results, packages, setup keys and earlier document versions are not written to. Windows/WSL source equality is checked before running;
+  sources and pins are hashed again after running. The runs use only the local Anvil chain and leave the repository history unchanged.
 
 ## Run records
 

@@ -17,7 +17,7 @@ import { circuitRoute, heldOf } from "../harness/v4/suite_lib.ts";
  * credentials; an adult proves age >= 18 (accepted); a minor's honest wallet refuses; a
  * malicious wallet with a forged birth date cannot satisfy the circuit; a captured reply is
  * replayed (rejected); the adult's credential is revoked and, after the next epoch, the
- * adult can no longer authenticate. Every line printed is program output (facts only);
+ * adult can no longer authenticate. Every line printed is program output;
  * the transcript goes to demo/out/transcript.txt for the recorded fallback
  * (demo/record_mp4.sh). The v4 key is the dev key.
  */

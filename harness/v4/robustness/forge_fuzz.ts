@@ -10,7 +10,7 @@ import { SEEDS } from "../lib/seeds.ts";
 import { robustnessRoot, protocolRecord, assertCommitted, budgetDeviation } from "./common.ts";
 
 /**
- * Forge fuzz and invariant tests of onchain/contracts/v4/RegistriesV4.sol (robustness row,
+ * Forge fuzz and invariant tests of onchain/contracts/v4/RegistriesV4.sol (robustness series,
  * DECISIONS D-034; docs/v4/ROBUSTNESS.md section 6). Untimed; a full campaign holds
  * results/v4/BUSY. Seed robustness.forgeFuzz 20261024.
  *

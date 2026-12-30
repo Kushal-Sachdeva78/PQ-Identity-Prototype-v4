@@ -165,7 +165,7 @@ produce a Groth16 proof that **the verifier accepts** — both verifier-side che
 `harness/malicious_wallet_probe.ts` demonstrates this concretely: with
 `dangerouslySkipOffCircuitChecks: true`, a forged credential yields an accepted proof
 (`results/malicious_probe.json` → `forgedProofAccepted: true`). This is **not a bug** — it is
-the paper's stated Assumption 5 reproduced honestly. The mitigations are future work `[F]`:
+the paper's stated Assumption 5, reproduced as described. The mitigations are future work `[F]`:
 
 - **in-circuit ML-DSA verification** — estimated in the millions of R1CS constraints, currently
   impractical; or

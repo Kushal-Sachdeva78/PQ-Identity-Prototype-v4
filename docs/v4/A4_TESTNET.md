@@ -127,8 +127,7 @@ unset PQID_E2E_RPC_URL PQID_E2E_FUNDER_KEY
   fixture (birth date 19840315), the holder secret never leaves the process, and no presentation
   is posted.
 - A faucet that needs a sign-in or a mainnet balance can link the funder address, and through it
-  these transactions, to you. Decide one of: keep the testnet campaign folders out of the
-  anonymised IRIS export (recommended), or use a faucet without sign-in.
+  these transactions, to you. A faucet without sign-in avoids that.
 - The RPC provider sees your IP address and every request (which registry is read, when).
 
 ## 6. Devices (D-031)
@@ -136,7 +135,7 @@ unset PQID_E2E_RPC_URL PQID_E2E_FUNDER_KEY
 Emulation is never a device measurement: the orchestrator refuses a non-smoke run when the process
 architecture disagrees with the CPU the OS reports, and a non-x64 run needs `--device-label`. A
 GitHub-hosted arm64 runner is a virtual machine; its runs would be labelled
-"CI VM, not a phone". Device results stay out of the IRIS submission material.
+"CI VM, not a phone".
 
 ### 6a. Apple Silicon Mac or ARM64 Linux board (the full series)
 

@@ -8,7 +8,7 @@ import { createWallet, walletCheckCredential, buildProofInput, proveBoth, type H
 import { RevocationTree } from "@pqid/revocation";
 
 /**
- * M4 (issuer) + M5 (wallet dual-prover) acceptance tests.
+ * Issuer and wallet dual-prover tests.
  * Uses the real liboqs ML-DSA-44 via the WSL bridge and the real rapidsnark
  * native prover on byte-identical zkey + witness.
  */
@@ -29,7 +29,7 @@ beforeAll(async () => {
   });
 }, 300_000);
 
-describe("issuer (M4)", () => {
+describe("issuer", () => {
   it("credID == SHA3-256(cred ‖ pk_issuer)", () => {
     const expected = sha3_256(
       canonicalJsonBytes(vc.credential),
@@ -60,7 +60,7 @@ describe("issuer (M4)", () => {
   });
 });
 
-describe("wallet off-circuit checks (M5)", () => {
+describe("wallet off-circuit checks", () => {
   it("accepts a valid credential", () => {
     const res = walletCheckCredential(wallet, vc, issuer.keys.publicKey, policy);
     expect(res).toEqual({
@@ -99,7 +99,7 @@ describe("wallet off-circuit checks (M5)", () => {
   });
 });
 
-describe("dual prover on byte-identical inputs (M5)", () => {
+describe("dual prover on byte-identical inputs", () => {
   it("snarkjs and rapidsnark proofs both verify against the same vkey", async () => {
     const tree = await RevocationTree.create();
     const revoked = JSON.parse(

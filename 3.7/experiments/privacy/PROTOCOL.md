@@ -1,9 +1,9 @@
 # Paired wallet history and stateless midnight policy, protocol v1
 
 Prepared 7 October 2026 IST before measurement. This is a new, reviewer-informed,
-internally selected local experiment, not independent coverage or a security proof. No prior
-result, package, key, circuit or support record is changed. Every write is confined
-to this directory. Failed attempts remain in numbered run directories.
+internally selected local experiment, not independent coverage or a security proof. It writes only
+to this directory and changes no prior result, package, key, circuit or support record.
+Failed attempts remain in numbered run directories.
 
 ## Scope and labels
 
@@ -18,7 +18,8 @@ observed difference, not measured mutual information in a real population.
 ## Variant
 
 The design is taken from paper revision 3.6, Discussion privacy limitations and
-Appendix B's per-holder-history extension. The cited DATE_POLICY_DESIGN.md is absent.
+Appendix B's per-holder-history extension. The design note cited
+there is not part of this repository.
 Generate a separate wallet copy, recording the original/copy hashes and unified
 diff. Relocate imports only, remove the date log, and replace only the date policy:
 accept the current UTC day if the integer second within that day is in

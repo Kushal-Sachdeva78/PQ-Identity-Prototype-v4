@@ -170,10 +170,9 @@ each later one, once per epoch rather than per presentation.
 
 ## Security review
 
-Three internal review rounds ran against v3; this was not an external audit. Each round attacked
-separate areas of the design and re-checked every finding, and round 1 added a completeness pass.
-None found a way to make v3 accept a forged, never-issued, other-holder or other-issuer
-credential after the round-1 fixes.
+v3 went through three internal review rounds; this was not an external audit. None found a way to
+make v3 accept a forged, never-issued, other-holder or other-issuer credential after the round-1
+fixes.
 
 - **Round 1 (27 findings).** Fixed:
   - the `isOld0` revocation forgery (critical);

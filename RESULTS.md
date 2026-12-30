@@ -100,7 +100,7 @@ PostgreSQL PostgreSQL 18.4 (Ubuntu 18.4-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu
 | native (rapidsnark, cold) | **390.3 ms** | 425.4–505.4 ms | **true** |
 | snarkJS | 2227 ms | 2262.1–2342.1 ms | false |
 
-V6.6 §VI-C reports the measured core breakdown (≈0.31 s cool / ≈0.39 s sustained, native path) and an ≈0.34–0.51 s e2e total [S]. the sub-second claim holds ONLY for the native (rapidsnark) prover path; the snarkJS-path total must always carry that qualifier. Source: `results/e2e_latency.json` (each component labeled).
+V6.6 §VI-C reports the measured core breakdown (≈0.31 s cool / ≈0.39 s sustained, native path) and an ≈0.34–0.51 s e2e total [S]. the sub-second claim holds only for the native (rapidsnark) prover path, not for the snarkJS path. Source: `results/e2e_latency.json` (each component labeled).
 
 ## Soundness evidence
 

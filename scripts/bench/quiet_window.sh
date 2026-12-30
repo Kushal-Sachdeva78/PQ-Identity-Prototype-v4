@@ -5,7 +5,7 @@
 # verification/v4/qw_<step>.log; the step list with exit codes and times goes to
 # verification/v4/quiet_window.log. A failed step is recorded and the next step still runs
 # (each runner guards its own preconditions). While a bench runner holds
-# results/v4/bench/RUNNING, other work must be limited to editing files (docs/BENCHMARK_POLICY.md).
+# results/v4/bench/RUNNING, the machine gets light use only (docs/BENCHMARK_POLICY.md).
 #
 # Usage: bash scripts/bench/quiet_window.sh [--from STEP]
 set -u

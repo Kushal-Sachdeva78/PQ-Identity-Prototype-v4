@@ -71,7 +71,7 @@ import {
 } from "./load_lib.ts";
 
 /**
- * Load test "verifier library under concurrent load" (robustness row, DECISIONS D-034;
+ * Load test "verifier library under concurrent load" (robustness series, DECISIONS D-034;
  * protocol and pre-registered levels in docs/v4/ROBUSTNESS.md section 3). A timed series: a
  * full campaign holds results/v4/bench/RUNNING for its whole length and refuses to start while
  * RUNNING or BUSY exists, or while the protocol, harness or code under test is not committed.

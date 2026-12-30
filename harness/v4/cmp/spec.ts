@@ -16,7 +16,7 @@ import {
 import { SEEDS, assertUnusedSeed } from "../lib/seeds.ts";
 
 /**
- * Comparable benchmark series ("cmp", DECISIONS D-034 row "Make benchmarks comparable";
+ * Comparable benchmark series ("cmp", DECISIONS D-034 and D-040;
  * protocol addendum docs/v4/CMP.md). Paths, conditions, seeds and the checks every cmp
  * script shares. Nothing here writes a file.
  *
@@ -119,7 +119,7 @@ export const PIN_KEYS = Object.freeze({
 
 export const CMP_PROTOCOL_REL = "docs/v4/CMP.md";
 /** Publication BENCH_PROTOCOL.md text above "## Deviations" (checked at every start). */
-export const BENCH_PROTOCOL_NORMATIVE_SHA256 = "b5e709c7ee2f24d798afa41467a9cb946572da24dcc5e6229fced232ef060498";
+export const BENCH_PROTOCOL_NORMATIVE_SHA256 = "09eb923c7fc3e89ed8efbd467365846dda32bc2bd120ef4d2c1104ad95cb7b34";
 
 /** SHA-256 of a protocol file above its "## Deviations" heading (LF line ends), and of the whole file. */
 export function normativeSha(fileRel: string): { normative: string; file: string } {
@@ -168,7 +168,7 @@ export const CMP_SEEDS = Object.freeze({
   wallet: SEEDS.comparable.walletRebuilds,
   warm: SEEDS.comparable.warm,
 });
-// registered in D-034 for this row and not used by an earlier series (throws when the module loads otherwise)
+// registered in D-034 for this series and not used by an earlier series (throws when the module loads otherwise)
 for (const s of Object.values(CMP_SEEDS)) {
   if (assertUnusedSeed(s).row !== "comparable") throw new Error(`seed ${s} is not a comparable-benchmark seed of D-034`);
 }

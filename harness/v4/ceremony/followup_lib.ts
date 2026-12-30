@@ -501,8 +501,7 @@ export function failed(checks: readonly Check[]): Check[] {
 
 /**
  * The contribution list for records: index, hash, declared role and the coordinator's checks.
- * Names are left out (they are in the transcript and inside the zkey; whether to publish them is
- * decided separately, and anonymised builds must not carry them).
+ * Names are left out; they are in the transcript and inside the zkey.
  */
 export function contributionsForRecord(t: CeremonyTranscript, external: readonly number[]) {
   return (t.contributions ?? []).map((c) => ({
@@ -822,7 +821,7 @@ export function keyUsers(label: string): KeyUse[] {
   return [
     { series: "C1 security suite", where: "Windows", keyBefore: "dev (results/v4/security_suite.json, run 10)", afterCeremony: `re-run by this follow-up with the ${label} key`, how: "harness/v4/ceremony/followup.ts suite step (new dated folder under results/v4/ceremony/)" },
     { series: "C3 mutation campaign", where: "Windows", keyBefore: "dev (results/v4/mutation.json, campaign 5)", afterCeremony: `re-run by this follow-up; verifier, wallet, registry and governance mutants use the ${label} key, circuit mutants keep their throwaway keys`, how: "harness/v4/ceremony/followup.ts mutation step" },
-    { series: "Phase D warm, cold_v4 (results/v4/bench/)", where: "Windows snarkJS", keyBefore: "dev key", afterCeremony: "stay as they are (ledger-cited, labelled dev key); the v4 rows of cold_cmp and warm_cmp are the post-ceremony repeat (D-034)", how: "no rerun of the frozen runners (harness/v4/bench/lib.ts names the dev key)" },
+    { series: "Phase D warm, cold_v4 (results/v4/bench/)", where: "Windows snarkJS", keyBefore: "dev key", afterCeremony: "stay as they are (cited, labelled dev key); the v4 rows of cold_cmp and warm_cmp are the post-ceremony repeat (D-034)", how: "no rerun of the frozen runners (harness/v4/bench/lib.ts names the dev key)" },
     { series: "Phase D cold_v2v3", where: "Windows snarkJS", keyBefore: "no v4 key", afterCeremony: "not affected", how: "-" },
     { series: "Phase D warm_wsl, cold_rs_wsl (results/v4/bench_wsl/)", where: "WSL snarkJS and rapidsnark", keyBefore: "dev key", afterCeremony: `stay as they are; the WSL v4 Phase D repeat (D-034) uses the ${label} key`, how: "needs a runner that takes a non-dev key and rapidsnark in WSL (open: the frozen runners name the dev key; the cmp runners are snarkJS on Windows only)" },
     { series: "cmp cold_cmp, warm_cmp (results/v4/cmp/prove/)", where: "Windows snarkJS", keyBefore: "not run yet", afterCeremony: `v4 condition uses the ${label} key`, how: `node --import tsx harness/v4/cmp/inputs.ts ${shellJoin(cmpKeyFlags(label))} (then the same with --check); ${envText} bash scripts/cmp/quiet_window_cmp.sh` },
@@ -840,7 +839,7 @@ export function keyUsers(label: string): KeyUse[] {
 // ------------------------------------------------------------------ suite verdicts
 
 /**
- * harness/v4/security_suite.ts is frozen (ledger-cited) and writes a fixed label text that says
+ * harness/v4/security_suite.ts is frozen (its results are cited) and writes a fixed label text that says
  * "dev key", and its route T1 derives a trapdoor from the dev key's beacon (0102...1f20). Under
  * the rekey loader the authoritative fields are keyLabel and artifacts.zkey; the public-beacon
  * check for the new key's own beacon is the follow-up's keys step.
@@ -1202,7 +1201,7 @@ export type StepStatus = "pass" | "review" | "fail" | "skipped";
 
 /**
  * Overall status: fail when any step failed; review when every step passed or was skipped but
- * at least one needs a person to look (for example a verdict that differs from the dev-key run);
+ * at least one needs a manual check (for example a verdict that differs from the dev-key run);
  * pass otherwise. A run with every step skipped is "skipped".
  */
 export function overallStatus(steps: Readonly<Record<string, StepStatus>>): StepStatus {
@@ -1353,7 +1352,7 @@ export function fixcheckNext(out: string, logs: string, status: string, scope: F
     return [...common, `PARTIAL post-fix rerun (${partial}): D-034 is not met until the suite step and the full mutation step (every defence, no --only) have passed on the same committed code; a partial pass is not the D-034 rerun`];
   }
   const p = partial ? ` (partial: ${partial})` : "";
-  if (status === "review") return [...common, `REVIEW${p}: read suite/vs_dev.json and mutation/vs_dev.json (each difference is listed); a person decides before any timed series; nothing here is hidden or re-run to make it go away`];
+  if (status === "review") return [...common, `REVIEW${p}: read suite/vs_dev.json and mutation/vs_dev.json (each difference is listed); no timed series until every difference is settled`];
   return [...common, `FAIL${p}: read the log folder; no timed series until a rerun passes or the failure is explained in DECISIONS`];
 }
 
@@ -1507,7 +1506,7 @@ export function fixcheckDirs(date: string, exists: (rel: string) => boolean): { 
 }
 
 /**
- * Ledger-cited dev-key results and frozen-runner outputs. A post-fix rerun never writes there:
+ * Cited dev-key results and frozen-runner outputs. A post-fix rerun never writes there:
  * results/v4/security_suite.json, attack_matrix.json, everything named results/v4/mutation*
  * (mutation.json, mutation_progress.json, mutation/, the run folders), results/v4/scale/,
  * results/v4/bench*, and the pins and key files under setup/.
